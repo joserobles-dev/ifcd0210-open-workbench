@@ -58,3 +58,8 @@ Interfaz guiada paso a paso mediante formularios estructurados y *checklists* (a
 Al iniciar la nueva conversación, pega este documento completo y dime:
 1. Actualiza `.ai/agents/CONTEXT_RULES.md` y `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` para incluir explícitamente el estándar **WCAG 2.1/2.2 Nivel AAA**.
 2. Genera la arquitectura de archivos y el primer código funcional del **MVP 1 en `src/frontend/`**.
+
+---
+
+6. **Cobertura Integral del Currículo BOE (IFCD0210):** Todos los contenidos oficiales (incluyendo XML/XSD, hojas de estilo `@media print`, validación W3C, POO, transacciones ACID, servicios distribuidos y juegos de pruebas) deben estar presentes en el código o en la documentación didáctica `/docs`.
+7. **Internacionalización Nativa (i18n):** Interfaz y documentación trilingüe con **Catalán (`ca`) como idioma principal por defecto**, más **Castellano (`es`)** e **Inglés (`en`)**, actualizando dinámicamente el atributo `lang` del DOM para lectores de pantalla.
