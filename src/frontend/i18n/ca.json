@@ -84,5 +84,9 @@
   "help_wcag_aria": "Permet que una persona cega navegui pel teu web amb un lector de pantalla i teclat (tecla Tab). Comprovar-ho: Intenta usar tot el teu web sense tocar el ratolí.",
   "help_owasp_xss": "Evita que un atacant escrigui codi maliciós dins d'un formulari (com el nom o un comentari) per robar dades als teus visitants. Comprovar-ho: Mai insereixis text d'usuari directament amb innerHTML sense netejar-lo abans.",
   "help_owasp_secrets": "Evita pujar contrasenyes o claus API privades a GitHub (els robots les roben en segons). Comprovar-ho: Revisa que el teu fitxer .env estigui dins de .gitignore abans de fer git push.",
-  "help_gdpr_zeropii": "T'estalvia multes legals de protecció de dades (RGPD/LOPDGDD). Si no demanes noms reals, DNI ni correus personals, no tens responsabilitat sobre dades sensibles. Comprovar-ho: Usa àlies anònims i demana consentiment explícit per a enllaços externs."
+  "help_gdpr_zeropii": "T'estalvia multes legals de protecció de dades (RGPD/LOPDGDD). Si no demanes noms reals, DNI ni correus personals, no tens responsabilitat sobre dades sensibles. Comprovar-ho: Usa àlies anònims i demana consentiment explícit per a enllaços externs.",
+  "cr_realworld_title": "Per a què serveix això a la vida real?",
+  "cr_realworld_desc": "Quan dissenyes o programes un web per a un client, és molt habitual que a meitat del projecte et demani canvis per WhatsApp ('ja que hi ets, posa'm una botiga'). Si acceptes sense mesurar hores, treballes gratis i arribes tard. Aquest formulari et permet negociar professionalment què treus de l'entrega actual per encabir el nou canvi, i genera un document XML com a prova formal.",
+  "ats_realworld_title": "Per a què serveix això a la vida real?",
+  "ats_realworld_desc": "Les empreses reben centenars de currículums en PDF que no demostren si saps treballar de debò. Aquest radar connecta el teu treball real (webs accessibles, segures i bona gestió de canvis) amb empreses i recruiters que filtren per fets verificables, sense que hagis d'exposar les teves dades personals."
 }

@@ -84,5 +84,9 @@
   "help_wcag_aria": "Permite que una persona ciega navegue por tu web con un lector de pantalla y teclado (tecla Tab). Cómo comprobarlo: Intenta usar toda tu web sin tocar el ratón.",
   "help_owasp_xss": "Evita que un atacante escriba código malicioso dentro de un formulario (como el nombre o un comentario) para robar datos a tus visitantes. Cómo comprobarlo: Nunca insertes texto de usuario directamente con innerHTML sin limpiarlo antes.",
   "help_owasp_secrets": "Evita subir contraseñas o claves API privadas a GitHub (los bots las roban en segundos). Cómo comprobarlo: Revisa que tu archivo .env esté dentro de .gitignore antes de hacer git push.",
-  "help_gdpr_zeropii": "Te ahorra multas legales de protección de datos (RGPD/LOPDGDD). Si no pides nombres reales, DNI ni correos personales, no tienes responsabilidad sobre datos sensibles. Cómo comprobarlo: Usa alias anónimos y pide consentimiento explícito para enlaces externos."
+  "help_gdpr_zeropii": "Te ahorra multas legales de protección de datos (RGPD/LOPDGDD). Si no pides nombres reales, DNI ni correos personales, no tienes responsabilidad sobre datos sensibles. Cómo comprobarlo: Usa alias anónimos y pide consentimiento explícito para enlaces externos.",
+  "cr_realworld_title": "¿Para qué sirve esto en la vida real?",
+  "cr_realworld_desc": "Cuando diseñas o programas una web para un cliente, es muy habitual que a mitad del proyecto te pida cambios por WhatsApp ('ya que estás, ponme una tienda'). Si aceptas sin medir horas, trabajas gratis y entregas tarde. Este formulario te permite negociar profesionalmente qué sacas de la entrega actual para encajar el nuevo cambio, y genera un archivo XML como prueba formal.",
+  "ats_realworld_title": "¿Para qué sirve esto en la vida real?",
+  "ats_realworld_desc": "Las empresas reciben cientos de currículums en PDF que no demuestran si sabes trabajar de verdad. Este radar conecta tu trabajo real (webs accesibles, seguras y buena gestión de cambios) con empresas y recruiters que filtran por hechos verificables, sin que tengas que exponer tus datos personales."
 }

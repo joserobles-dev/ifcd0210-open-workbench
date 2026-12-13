@@ -127,7 +127,14 @@ export function renderChangeRequestModule(container, i18n, identity) {
                 </button>
               </div>
             </article>
-
+            <aside class="realworld-callout" aria-labelledby="cr-realworld-heading">
+              <h2 id="cr-realworld-heading" class="realworld-callout-title">
+                ${sanitizeText(i18n.t('cr_realworld_title'))}
+              </h2>
+              <p class="realworld-callout-text">
+                ${sanitizeText(i18n.t('cr_realworld_desc'))}
+              </p>
+            </aside>
           `
         )
         .join('')

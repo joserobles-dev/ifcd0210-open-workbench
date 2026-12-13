@@ -120,6 +120,15 @@ export function renderAtsRadarModule(container, i18n, identity) {
 
       <div id="ats-results-list" aria-live="polite"></div>
     </section>
+    <aside class="realworld-callout" aria-labelledby="ats-realworld-heading">
+      <h2 id="ats-realworld-heading" class="realworld-callout-title">
+        ${sanitizeText(i18n.t('ats_realworld_title'))}
+      </h2>
+      <p class="realworld-callout-text">
+        ${sanitizeText(i18n.t('ats_realworld_desc'))}
+      </p>
+    </aside>
+
   `;
 
   const skillSelect = document.getElementById('ats-filter-skill');

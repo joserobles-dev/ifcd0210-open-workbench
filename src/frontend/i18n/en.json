@@ -84,5 +84,9 @@
   "help_wcag_aria": "Allows blind users to navigate your site using a screen reader and keyboard (Tab key). How to verify: Try using your entire website without touching the mouse.",
   "help_owasp_xss": "Prevents attackers from typing malicious code inside a form (like a name or comment) to steal visitor data. How to verify: Never inject user text directly via innerHTML without sanitizing it first.",
   "help_owasp_secrets": "Prevents uploading passwords or private API keys to GitHub (bots steal them in seconds). How to verify: Check that your .env file is listed inside .gitignore before running git push.",
-  "help_gdpr_zeropii": "Saves you from data protection legal fines (GDPR). If you do not collect real names, IDs, or personal emails, you carry zero liability for sensitive data. How to verify: Use anonymous aliases and require explicit consent for external links."
+  "help_gdpr_zeropii": "Saves you from data protection legal fines (GDPR). If you do not collect real names, IDs, or personal emails, you carry zero liability for sensitive data. How to verify: Use anonymous aliases and require explicit consent for external links.",
+  "cr_realworld_title": "What is this for in real life?",
+  "cr_realworld_desc": "When designing or building a website for a client, they often ask for mid-project changes via chat ('while you are at it, add an online store'). Accepting without estimating hours means working for free and missing deadlines. This form helps you negotiate professionally what leaves the current delivery to fit the new request, generating an XML file as formal proof.",
+  "ats_realworld_title": "What is this for in real life?",
+  "ats_realworld_desc": "Companies receive hundreds of PDF resumes that do not prove whether you can actually deliver real work. This radar connects your verified engineering habits (accessible, secure sites and proper change management) with employers filtering by real evidence, without exposing your personal data."
 }
