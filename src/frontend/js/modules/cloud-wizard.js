@@ -9,20 +9,15 @@ const CHECKLIST_KEYS = [
   'chk_gdpr_zeropii',
 ];
 
-function buildMasterPrompt(projectName, projectGoal, identityAlias) {
-  const safeName = projectName.trim() || 'Proyecto IFCD0210';
-  const safeGoal = projectGoal.trim() || 'Aplicación web modular accesible y segura.';
+function buildMasterPrompt(projectName, projectGoal, identityAlias, i18n) {
+  const safeName = projectName.trim() || 'IFCD0210 Project';
+  const safeGoal = projectGoal.trim() || 'Accessible & secure modular web app.';
 
-  return `Actúa como Arquitecto de Software Senior. Vamos a desarrollar "${safeName}".
-Objetivo funcional: ${safeGoal}
-Autor (Identidad Zero-PII): ${identityAlias}
-
-REGLAS OBLIGATORIAS DE INGENIERÍA (Guardrails):
-1. Arquitectura: Aplica principios SOLID, DRY y separación estricta de capas (Contrato OpenAPI 3.1).
-2. Accesibilidad: Cumplimiento estricto WCAG 2.2 Nivel AAA (contraste >= 7:1, foco visible, HTML5 semántico, ARIA).
-3. Seguridad: Protección OWASP Top 10 (sanitización anti-XSS, CSP estricta, cero secretos hardcodeados).
-4. Privacidad: Cumplimiento RGPD/LOPDGDD bajo principio Zero-PII (cero datos personales reales).
-5. Entregable: Genera primero los casos de uso, el diagrama de flujo y el código modular comentado.`;
+  return i18n
+    .t('wiz_prompt_template')
+    .replace('{name}', safeName)
+    .replace('{goal}', safeGoal)
+    .replace('{alias}', identityAlias);
 }
 
 export function renderCloudWizard(container, i18n, identity) {
@@ -42,7 +37,8 @@ export function renderCloudWizard(container, i18n, identity) {
   const initialPrompt = buildMasterPrompt(
     savedState.projectName,
     savedState.projectGoal,
-    identity.alias
+    identity.alias,
+    i18n
   );
 
   container.innerHTML = `
@@ -130,7 +126,8 @@ export function renderCloudWizard(container, i18n, identity) {
     const promptText = buildMasterPrompt(
       savedState.projectName,
       savedState.projectGoal,
-      identity.alias
+      identity.alias,
+      i18n
     );
     outputBox.textContent = promptText;
   });
