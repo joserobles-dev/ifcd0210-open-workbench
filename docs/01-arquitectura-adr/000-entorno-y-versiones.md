@@ -15,7 +15,7 @@
 | **PowerShell / Git Bash** | `7.x` / `2.x` | Automatización de scripts y protocolo *Zero-Trace* en equipos compartidos. |
 | **Node.js (LTS)** | `>= 20.x` *(Preparado para MVP 1.5 / MVP 2)* | Ejecución de *Test Harnesses*, linters y futuro backend/React. |
 | **Docker & Compose** | `>= 26.x` *(Preparado para MVP 2 / MVP 3)* | Contenerización reproducible en 1 comando (App + PostgreSQL + RabbitMQ). |
-
+|**npm install -g pnpm / pnpm -v**|registrando el uso de pnpm como gestor de paquetes seguro frente a ataques de cadena de suministro (OWASP A08).|
 ---
 
 ## 2. Editor y Extensiones Estandarizadas (`.vscode/extensions.json`)
