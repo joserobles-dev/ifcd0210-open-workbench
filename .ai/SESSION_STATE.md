@@ -63,3 +63,9 @@ Al iniciar la nueva conversación, pega este documento completo y dime:
 
 6. **Cobertura Integral del Currículo BOE (IFCD0210):** Todos los contenidos oficiales (incluyendo XML/XSD, hojas de estilo `@media print`, validación W3C, POO, transacciones ACID, servicios distribuidos y juegos de pruebas) deben estar presentes en el código o en la documentación didáctica `/docs`.
 7. **Internacionalización Nativa (i18n):** Interfaz y documentación trilingüe con **Catalán (`ca`) como idioma principal por defecto**, más **Castellano (`es`)** e **Inglés (`en`)**, actualizando dinámicamente el atributo `lang` del DOM para lectores de pantalla.
+
+---
+
+### E. Motor de Filtrado y Búsqueda ATS Basado en Evidencias (Bidireccional)
+- **Para Recruiters/CTOs:** Buscador facetado sobre perfiles anónimos (`Zero-PII`) filtrando por *hard skills* verificadas en GitHub, métricas de ingeniería (tests, ADRs, resolución de *Change Requests*), idioma del vídeo-pitch (`ca`/`es`/`en`) y exportación estándar XML/JSON.
+- **Para Alumnos:** Simulador de *ATS Match Score* frente a retos/ofertas que indica qué evidencias técnicas le faltan al alumno para maximizar su visibilidad ante empleadores.
