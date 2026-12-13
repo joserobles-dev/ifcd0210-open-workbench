@@ -5,6 +5,7 @@
 [![License: MIT](https://shields.io)](LICENSE)
 [![Security: OWASP Top 10](https://shields.io)](#seguridad-y-privacidad-por-diseño)
 [![Privacy: Zero-PII / GDPR](https://shields.io)](#seguridad-y-privacidad-por-diseño)
+[![CI Audit](https://github.com)](https://github.com)
 
 ---
 
