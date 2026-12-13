@@ -18,5 +18,13 @@
   "identity_label": "Àlies Anònim Actiu:",
   "wcag_badge": "Accessibilitat: WCAG 2.2 AAA",
   "owasp_badge": "Seguretat: OWASP Top 10 Actiu",
-  "legal_notice": "Avís Legal (RGPD/LOPDGDD): Aquesta plataforma és una eina educativa de codi obert (Llicència MIT) operada sota principi Zero-PII. No es garanteix disponibilitat comercial (SLA 0%). Cada usuari és responsable dels enllaços externs que comparteixi."
+  "legal_notice": "Avís Legal (RGPD/LOPDGDD): Aquesta plataforma és una eina educativa de codi obert (Llicència MIT) operada sota principi Zero-PII. No es garanteix disponibilitat comercial (SLA 0%). Cada usuari és responsable dels enllaços externs que comparteixi.",
+  "view_wizard_title": "01. Consola Guiada (Wizard Cloud Style)",
+  "view_wizard_desc": "Pas 0 actiu: Defineix el propòsit tècnic i els criteris WCAG AAA / OWASP abans d'escriure codi.",
+  "view_kanban_title": "02. Tauler Scrum i Auditoria de Commits",
+  "view_kanban_desc": "Seguiment de tasques de l'Sprint i verificació d'autoria al repositori GitHub.",
+  "view_cr_title": "03. Gestió de Canvis de Client (Change Requests)",
+  "view_cr_desc": "Simulador del Triangle de Ferro: avalua l'impacte en temps i abast quan el client canvia d'opinió.",
+  "view_ats_title": "04. Radar ATS Basat en Evidències",
+  "view_ats_desc": "Filtrat bidireccional de perfils anònims verificats per competències tècniques i soft skills."
 }
