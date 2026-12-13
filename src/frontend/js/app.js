@@ -3,6 +3,8 @@ import { getOrCreateAnonymousIdentity, updateActiveRole } from './modules/identi
 import { sanitizeText } from './core/sanitizer.js';
 import { renderCloudWizard } from './modules/cloud-wizard.js';
 import { renderChangeRequestModule } from './modules/change-request.js';
+import { renderAtsRadarModule } from './modules/ats-radar.js';
+
 
 
 const i18n = new I18nEngine();
@@ -19,6 +21,10 @@ function renderCurrentView() {
   }
   if (safeView === 'change-req') {
     renderChangeRequestModule(container, i18n, getOrCreateAnonymousIdentity());
+    return;
+  }
+  if (safeView === 'ats') {
+    renderAtsRadarModule(container, i18n, getOrCreateAnonymousIdentity());
     return;
   }
 

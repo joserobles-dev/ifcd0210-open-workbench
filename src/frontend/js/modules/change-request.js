@@ -113,20 +113,21 @@ export function renderChangeRequestModule(container, i18n, identity) {
       : crList
         .map(
           (item, index) => `
-            <article class="checklist-item" style="flex-direction: column; align-items: stretch; margin-bottom: 0.75rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <article class="checklist-item audit-card">
+              <div class="audit-card-header">
                 <strong>${sanitizeText(item.id)} · ${sanitizeText(item.title)}</strong>
                 <span class="mono-data">${sanitizeText(String(item.impactEvaluation.estimatedHours))}h</span>
               </div>
-              <p style="margin: 0.25rem 0;">${sanitizeText(item.description)}</p>
-              <p class="mono-data" style="margin: 0.25rem 0;">${sanitizeText(statusLabels[item.status] || item.status)}</p>
-              <p style="margin: 0.25rem 0;"><em>${sanitizeText(item.impactEvaluation.technicalRationale)}</em></p>
-              <div class="no-print" style="margin-top: 0.5rem;">
+              <p class="audit-card-text">${sanitizeText(item.description)}</p>
+              <p class="audit-card-text mono-data">${sanitizeText(statusLabels[item.status] || item.status)}</p>
+              <p class="audit-card-text"><em>${sanitizeText(item.impactEvaluation.technicalRationale)}</em></p>
+              <div class="no-print audit-card-actions">
                 <button type="button" class="btn btn-export-xml" data-cr-index="${index}">
                   ${sanitizeText(i18n.t('cr_btn_xml'))}
                 </button>
               </div>
             </article>
+
           `
         )
         .join('')

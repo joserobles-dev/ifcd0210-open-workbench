@@ -1,12 +1,12 @@
 import { StorageRepository } from '../core/storage.js';
 import { sanitizeText } from '../core/sanitizer.js';
 
-const CHECKLIST_KEYS = [
-  'chk_wcag_contrast',
-  'chk_wcag_aria',
-  'chk_owasp_xss',
-  'chk_owasp_secrets',
-  'chk_gdpr_zeropii',
+const CHECKLIST_ITEMS = [
+  { key: 'chk_wcag_contrast', helpKey: 'help_wcag_contrast' },
+  { key: 'chk_wcag_aria', helpKey: 'help_wcag_aria' },
+  { key: 'chk_owasp_xss', helpKey: 'help_owasp_xss' },
+  { key: 'chk_owasp_secrets', helpKey: 'help_owasp_secrets' },
+  { key: 'chk_gdpr_zeropii', helpKey: 'help_gdpr_zeropii' },
 ];
 
 function buildMasterPrompt(projectName, projectGoal, identityAlias, i18n) {
@@ -28,8 +28,8 @@ export function renderCloudWizard(container, i18n, identity) {
   });
 
   const calculateScore = () => {
-    const total = CHECKLIST_KEYS.length;
-    const checkedCount = CHECKLIST_KEYS.filter((k) => Boolean(savedState.checks[k])).length;
+    const total = CHECKLIST_ITEMS.length;
+    const checkedCount = CHECKLIST_ITEMS.filter((item) => Boolean(savedState.checks[item.key])).length;
     return Math.round((checkedCount / total) * 100);
   };
 
@@ -42,6 +42,16 @@ export function renderCloudWizard(container, i18n, identity) {
   );
 
   container.innerHTML = `
+    <!-- BLOQUE EDUCATIVO: ¿Para qué sirve esto en la vida real? -->
+    <aside class="realworld-callout" aria-labelledby="wiz-realworld-heading">
+      <h2 id="wiz-realworld-heading" class="realworld-callout-title">
+        ${sanitizeText(i18n.t('wiz_realworld_title'))}
+      </h2>
+      <p class="realworld-callout-text">
+        ${sanitizeText(i18n.t('wiz_realworld_desc'))}
+      </p>
+    </aside>
+
     <!-- PASO 0: Generador de Prompt IA Controlado -->
     <section class="panel-card" aria-labelledby="wiz-step0-heading">
       <div class="wizard-step-header">
@@ -80,7 +90,7 @@ export function renderCloudWizard(container, i18n, identity) {
       <pre id="wiz-prompt-output" class="prompt-output-box" tabindex="0">${sanitizeText(initialPrompt)}</pre>
     </section>
 
-    <!-- PASO 1: Checklist Interactivo OWASP + WCAG AAA -->
+    <!-- PASO 1: Checklist Interactivo OWASP + WCAG AAA con Ayuda Paso a Paso -->
     <section class="panel-card" aria-labelledby="wiz-step1-heading">
       <div class="wizard-step-header">
         <h2 id="wiz-step1-heading">${sanitizeText(i18n.t('wiz_step1_title'))}</h2>
@@ -88,17 +98,23 @@ export function renderCloudWizard(container, i18n, identity) {
       </div>
 
       <ul class="checklist-group">
-        ${CHECKLIST_KEYS.map(
-    (key) => `
-          <li class="checklist-item">
-            <input
-              type="checkbox"
-              id="chk-${key}"
-              class="checklist-checkbox"
-              data-check-key="${key}"
-              ${savedState.checks[key] ? 'checked' : ''}
-            />
-            <label for="chk-${key}">${sanitizeText(i18n.t(key))}</label>
+        ${CHECKLIST_ITEMS.map(
+    (item) => `
+          <li class="checklist-item checklist-item-stacked">
+            <div class="checklist-row-main">
+              <input
+                type="checkbox"
+                id="chk-${item.key}"
+                class="checklist-checkbox"
+                data-check-key="${item.key}"
+                ${savedState.checks[item.key] ? 'checked' : ''}
+              />
+              <label for="chk-${item.key}">${sanitizeText(i18n.t(item.key))}</label>
+            </div>
+            <details class="help-details no-print">
+              <summary class="help-summary">${sanitizeText(i18n.t('wiz_help_toggle'))}</summary>
+              <p class="help-content">${sanitizeText(i18n.t(item.helpKey))}</p>
+            </details>
           </li>
         `
   ).join('')}
@@ -111,7 +127,6 @@ export function renderCloudWizard(container, i18n, identity) {
     </section>
   `;
 
-  // Eventos del formulario de Prompt
   const form = document.getElementById('wizard-prompt-form');
   const nameInput = document.getElementById('wiz-proj-name');
   const goalInput = document.getElementById('wiz-proj-goal');
@@ -123,16 +138,14 @@ export function renderCloudWizard(container, i18n, identity) {
     savedState.projectGoal = goalInput.value;
     StorageRepository.set('wizard_state', savedState);
 
-    const promptText = buildMasterPrompt(
+    outputBox.textContent = buildMasterPrompt(
       savedState.projectName,
       savedState.projectGoal,
       identity.alias,
       i18n
     );
-    outputBox.textContent = promptText;
   });
 
-  // Botón copiar al portapapeles accesible
   const copyBtn = document.getElementById('wiz-copy-btn');
   const copyStatus = document.getElementById('wiz-copy-status');
   copyBtn.addEventListener('click', async () => {
@@ -148,7 +161,6 @@ export function renderCloudWizard(container, i18n, identity) {
     }
   });
 
-  // Eventos del Checklist en vivo
   const checkboxes = container.querySelectorAll('.checklist-checkbox');
   const scoreDisplay = document.getElementById('wiz-live-score');
 

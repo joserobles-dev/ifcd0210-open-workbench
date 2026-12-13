@@ -129,3 +129,104 @@
 [hidden] {
   display: none !important;
 }
+
+/* Utilidades de Layout para Tarjetas de Auditoría y Filtros ATS (CSP Compliant) */
+.audit-card {
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 0.75rem;
+}
+
+.audit-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audit-card-text {
+  margin: 0.25rem 0;
+}
+
+.audit-card-actions {
+  margin-top: 0.5rem;
+}
+
+.ats-filters-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.ats-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.ats-tip-text {
+  margin-top: 0.75rem;
+}
+
+.ats-range-input {
+  min-height: 44px;
+}
+
+/* Bloque Didáctico "¿Para qué sirve esto?" y Desplegables de Ayuda (WCAG AAA) */
+.realworld-callout {
+  background-color: var(--accent-tint);
+  border-left: 4px solid var(--accent-primary);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.realworld-callout-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.realworld-callout-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.checklist-item-stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.checklist-row-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.help-details {
+  margin-top: 0.5rem;
+  margin-left: 2.1rem;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+}
+
+.help-summary {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--accent-primary);
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.help-content {
+  margin: 0.5rem 0 0.25rem 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
