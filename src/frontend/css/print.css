@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Print Stylesheet (@media print) – Requisito BOE IFCD0210 (UF1841)
+   Optimiza la salida para informes de auditoría y fichas de candidatos ATS
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .skip-link,
+  .sidebar,
+  .topbar-controls,
+  .no-print {
+    display: none !important;
+  }
+
+  .workbench-grid {
+    display: block !important;
+  }
+
+  .topbar {
+    border-bottom: 2px solid #000000;
+    padding: 0 0 8pt 0;
+  }
+
+  .panel-card,
+  .inspector-panel {
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 12pt;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+}

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Design Tokens: Tactile Engineering Console (WCAG 2.2 Level AAA)
+   Contraste mínimo garantizado >= 7:1 en texto normal y controles
+   ========================================================================== */
+
+:root {
+  /* Superficies (Papel técnico editorial y bloques de alta precisión) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --bg-code: #0f172a;
+
+  /* Tipografía de alto contraste (AAA > 9:1) */
+  --text-primary: #0f172a;
+  /* Contraste 17.9:1 sobre blanco */
+  --text-secondary: #1e293b;
+  /* Contraste 14.6:1 sobre blanco */
+  --text-muted: #334155;
+  /* Contraste 10.3:1 sobre blanco (Sigue siendo AAA) */
+  --text-inverse: #ffffff;
+
+  /* Color de Marca: Verde Esmeralda Técnico ("La Violeta Engineering") */
+  --accent-primary: #0b4f3f;
+  /* Contraste 9.35:1 con texto blanco (AAA) */
+  --accent-hover: #06372c;
+  /* Contraste 12.6:1 con texto blanco (AAA) */
+  --accent-tint: #e6f4f0;
+  /* Fondo suave con texto --accent-primary (8.4:1 AAA) */
+
+  /* Estados Semánticos (Siempre acompañados de icono y texto) */
+  --status-ok-bg: #e6f4ea;
+  --status-ok-text: #0d4b26;
+  /* Contraste 9.1:1 (AAA) */
+  --status-warn-bg: #fef3c7;
+  --status-warn-text: #78350f;
+  /* Contraste 8.2:1 (AAA) */
+  --status-err-bg: #fee2e2;
+  --status-err-text: #7f1d1d;
+  /* Contraste 8.9:1 (AAA) */
+
+  /* Bordes y Foco de Teclado */
+  --border-subtle: #cbd5e1;
+  --border-strong: #0f172a;
+  --focus-ring: #b45309;
+  /* Anillo de foco visible de alto contraste */
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+
+  /* Espaciado y Geometría Táctil */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --header-height: 60px;
+  --sidebar-width: 260px;
+  --inspector-width: 300px;
+}
+
+/* Foco de teclado universal (Requisito crítico WCAG 2.2 AAA) */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Enlace de salto directo al contenido para lectores de pantalla y teclado */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  padding: 12px 16px;
+  font-weight: 700;
+  z-index: 1000;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}

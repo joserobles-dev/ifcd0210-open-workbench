@@ -1,0 +1,22 @@
+{
+  "skip_to_main": "Salta al contingut principal",
+  "app_title": "IFCD0210 Open Workbench",
+  "role_label": "Rol actiu:",
+  "role_student": "Alumnat (Agència Simulada)",
+  "role_teacher": "Professorat (Client / Auditor)",
+  "role_recruiter": "Empresa / Recruiter (Radar ATS)",
+  "lang_label": "Idioma:",
+  "btn_print": "Imprimir Informe",
+  "nav_title": "Consola d'Enginyeria",
+  "nav_wizard": "01. Consola Guiada (Wizard)",
+  "nav_kanban": "02. Tauler Scrum i Commits",
+  "nav_change_req": "03. Canvis de Client (CR)",
+  "nav_ats": "04. Radar ATS (Evidències)",
+  "hero_heading": "Consola d'Operacions d'Enginyeria Web",
+  "hero_desc": "Entorn simulat d'empresa per al Certificat Professional IFCD0210 (CIFO Barcelona La Violeta). Sense recollida de dades personals (Zero-PII).",
+  "inspector_title": "Telemetria i Identitat Zero-PII",
+  "identity_label": "Àlies Anònim Actiu:",
+  "wcag_badge": "Accessibilitat: WCAG 2.2 AAA",
+  "owasp_badge": "Seguretat: OWASP Top 10 Actiu",
+  "legal_notice": "Avís Legal (RGPD/LOPDGDD): Aquesta plataforma és una eina educativa de codi obert (Llicència MIT) operada sota principi Zero-PII. No es garanteix disponibilitat comercial (SLA 0%). Cada usuari és responsable dels enllaços externs que comparteixi."
+}
