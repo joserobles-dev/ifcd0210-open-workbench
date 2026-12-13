@@ -1,71 +1,59 @@
 # ESTADO MAESTRO DEL PROYECTO: IFCD0210 Open Workbench
 
-## 1. Identidad del Proyecto y Contexto Académico
-- **Nombre del Repositorio:** `ifcd0210-open-workbench` (Licencia MIT, Público).
-- **URL GitHub:** `https://github.com`
-- **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench`
-- **Contexto:** "Doble Curso" en paralelo al Certificado de Profesionalidad Nivel 3 **IFCD0210** (*Desarrollo de aplicaciones con tecnologías web*) en el **CIFO Barcelona La Violeta** (Plaça del Comte de Sert, Barcelona).
-  - **MF0491_3 (Programación web entorno cliente):** 15/12/2026 – 15/02/2027 (UF1841 Marcas, UF1842 Guion/Componentes, UF1843 Usabilidad/Accesibilidad).
-  - **MF0492_3 (Programación web entorno servidor):** 15/02/2027 – 29/04/2027 (UF1844 Servidor, UF1845 Datos, UF1846 Distribuidas).
-  - **MF0493_3 (Implantación aplicaciones web):** 29/04/2027 – 24/05/2027.
-- **Objetivo Estratégico:** Superar el currículo oficial (actualizando el BOE de 2011 a estándares modernos de industria) construyendo un producto real con estándares empresariales (SOLID, DRY, Arquitectura Hexagonal, OWASP, WCAG AAA, Docker, CI/CD, ROI) que demuestre empleabilidad real ante profesores con empresa propia, *recruiters* y la dirección del CIFO.
+- **Última actualización:** 2026-12-13 (Sprint 0 + MVP 1 Core + CI Pipeline Completados)
+- **Repositorio Oficial:** `https://github.com` (Licencia MIT, Público)
+- **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench` (Aislado por SSH `github-cifo` + protocolo *Zero-Trace* en `D:\.ssh_portable`)
 
 ---
 
-## 2. Ecosistema Funcional Completo (Visión del Producto)
+## 1. Contexto Académico y Visión Estratégica ("Doble Curso")
+Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesionalidad Nivel 3 IFCD0210** (*Desarrollo de aplicaciones con tecnologías web*) en el **CIFO Barcelona La Violeta** (15/12/2026 – 24/05/2027):
+- **MF0491_3 (Cliente):** 15/12/2026 – 15/02/2027 (UF1841 Marcas, UF1842 Guion/Componentes, UF1843 Usabilidad/Accesibilidad).
+- **MF0492_3 (Servidor):** 15/02/2027 – 29/04/2027 (UF1844 Servidor, UF1845 Datos, UF1846 Distribuidas).
+- **MF0493_3 (Implantación):** 29/04/2027 – 24/05/2027.
 
-### A. Portal del Alumno ("Consola de Ingeniería Estilo AWS" / Agencia Simulada)
-Interfaz guiada paso a paso mediante formularios estructurados y *checklists* (accesible incluso para perfiles no programadores) que obliga y enseña a trabajar como una empresa proveedora real:
-1. **Fase 0 – Producto, Análisis e IA:** Asistente guiado para estructurar *prompts* de IA, definir Historias de Usuario, casos de uso, diagramas UML/Mermaid y análisis funcional antes de escribir código.
-2. **Fase 1 – Desarrollo, Scrum y Equipo:** Tablero Kanban/Scrum integrado. Conexión con API de GitHub para auditar *commits* reales, ramas y evolución del equipo (demostrando autoría real y evolución de versiones *releases*).
-3. **Fase 2 – Calidad, Testing y Seguridad:** *Checklists* interactivos obligatorios (OWASP Top 10, WCAG AAA, Responsive) y registro de *Test Harnesses* superados.
-4. **Fase 3 – Producción, Monitorización y Soporte:** Panel de estado (*Health Checks* de URLs desplegadas), visor de logs/errores (código y BBDD) y sistema de *releases* ("ya tenemos la última versión, descárgatela").
-5. **Gestión del Cambio ("El Cliente Cambia de Opinión"):** Formulario de *Change Request* donde el alumno evalúa peticiones de cambio de profesores/clientes aplicando el triángulo de hierro (impacto en tiempo, alcance y viabilidad técnica) para decidir si entra en el MVP actual, va al *Backlog* o se rechaza técnicamente.
-
-### B. Portal del Profesorado ("Cliente y Auditor")
-- Evalúa proyectos mediante métricas objetivas y rúbricas técnicas.
-- Actúa como "cliente real" abriendo tickets de incidencias/bugs o solicitando cambios de requisitos a mitad de Sprint.
-- Puede recomendar perfiles destacados a empresas colaboradoras.
-
-### C. Portal de Empresas y Recruiters ("Contratación sin Entrevista Tradicional")
-- **Retos y Microproyectos:** Empresas o CTOs publican problemas reales para evaluar cómo trabajan los alumnos en un entorno simulado, ahorrándose procesos de selección largos y periodos de prueba a ciegas.
-- **Evaluación de Soft Skills:** Integración de vídeo-presentaciones (enlaces a YouTube no listado) donde el alumno explica su perfil, defiende su arquitectura y relata cómo resolvió problemas técnicos o de equipo.
-- **Auditoría de Veracidad:** Acceso a métricas verificables (historial real de commits, tiempos de respuesta a tickets, calidad de documentación).
-
-### D. Ecosistema Didáctico Replicable ("El Proyecto que Enseña")
-- **Docs-as-Code:** Toda decisión técnica, error resuelto (*Post-Mortem*), principio de ingeniería (SOLID, DRY, Arquitectura Hexagonal, colas RabbitMQ, transacciones ACID) y guía de herramientas se documenta paso a paso en `/docs` para que cualquiera pueda replicar el proyecto y aprender cómo se construyó.
+**Objetivo:** Superar el currículo oficial (actualizando el BOE de 2011 a estándares modernos de industria) construyendo un ecosistema Open Source replicable que funciona como simulador de empresa real:
+- **Alumnado (Agencia Simulada):** Opera proyectos mediante una consola guiada estilo Cloud.
+- **Profesorado (Cliente / Auditor):** Evalúa evidencias, abre incidencias y solicita cambios de alcance (*Change Requests*).
+- **Empresas / Recruiters:** Auditan talento mediante evidencias técnicas verificables y vídeo-pitch en YouTube no listado (*Radar ATS*).
 
 ---
 
-## 3. Requisitos Innegociables (Guardrails Técnicos y Legales)
-1. **Accesibilidad Máxima (WCAG 2.1 / 2.2 Nivel AAA):** Contraste de color AAA (mínimo 7:1 en texto normal), navegación completa por teclado, foco visible de alto contraste, etiquetas semánticas HTML5 + atributos ARIA rigurosos y lenguaje claro.
-2. **Seguridad por Diseño (OWASP Top 10):** Sanitización estricta contra XSS, Content Security Policy (CSP), consultas parametrizadas anti-SQLi, RBAC (Alumno / Profesor / Recruiter), *Rate Limiting* y prohibición absoluta de subir secretos/claves al repositorio.
-3. **Privacidad Radical (RGPD / LOPDGDD / APDCAT - Zero-PII):** Cero recogida de datos personales (ni nombre real, DNI, teléfono o email personal). Identidad basada en alias y hashes aleatorios generados localmente. Enlaces externos opcionales (YouTube, LinkedIn, GitHub) bajo responsabilidad exclusiva del usuario mediante consentimiento explícito no premarcado.
-4. **Marco Legal Educativo (AS-IS):** Aviso legal claro indicando entorno de aprendizaje sin ánimo de lucro, sin garantía comercial de disponibilidad (SLA 0%) y exención de responsabilidad sobre contenidos de terceros.
-5. **Coste Cero:** 100% software libre / Open Source y capas gratuitas.
+## 2. Guardrails e Innegociables de Ingeniería
+1. **Filosofía Pedagógica ("De No-Programador a Ingeniero"):** Toda pantalla incluye un bloque *"¿Para qué sirve esto en la vida real?"* y desplegables nativos (`<details>`) explicando conceptos técnicos a perfiles no programadores (ej. diseñadores gráficos).
+2. **Accesibilidad Máxima (WCAG 2.2 Nivel AAA):** Contraste >= 7:1, foco de teclado visible, HTML5 semántico, ARIA riguroso.
+3. **Seguridad por Diseño (OWASP Top 10):** Sanitización anti-XSS (`sanitizer.js`), política CSP estricta sin estilos ni scripts inline, `pnpm` contra ataques de cadena de suministro, mínimo privilegio en GitHub Actions y cero secretos en el repositorio.
+4. **Privacidad Radical (RGPD / LOPDGDD / APDCAT - Zero-PII):** Cero datos personales reales; identidad anónima generada con `crypto.getRandomValues` (`dev-violeta-XXXX#hash`) y aviso legal educativo *AS-IS* (SLA 0%).
+5. **Internacionalización Nativa (i18n):** Trilingüe con **Catalán (`ca`)** por defecto, **Castellano (`es`)** e **Inglés (`en`)**, actualizando dinámicamente `<html lang="">`.
+6. **Cobertura Integral del BOE (IFCD0210):** Incluye exportación **XML UTF-8**, hoja de impresión **`@media print`**, validación W3C y contrato **OpenAPI 3.1** (*Contract-First*).
+7. **Coste Cero:** 100% software libre y capas gratuitas.
 
 ---
 
-## 4. Hoja de Ruta Iterativa (Control de Alcance)
-- **Sprint 0 (Completado):** Estructura de carpetas empresarial, cuenta GitHub aislada por SSH (`github-cifo`), entorno portátil en disco `D:` con protocolo *Zero-Trace* (`D:\.ssh_portable`), `README.md`, `01-analisis-funcional-mvp.md`, `ADR-001`, `Skill #01` y `CONTEXT_RULES.md`.
-- **MVP 1 (MF0491_3 – Cliente):** Interfaz completa de Consola estilo Cloud en HTML5/CSS3/JS Vanilla modular (WCAG AAA + anti-XSS), generador de identidad anónima (`LocalStorage`), *Wizard* paso a paso, tablero Kanban, checklist OWASP/WCAG y formulario de *Change Request*.
-- **MVP 2 (MF0492_3 – Servidor):** Backend en Arquitectura Hexagonal (Node.js/TS), PostgreSQL con transacciones ACID, RBAC, integración real con API de GitHub y colas de eventos gratuitas (RabbitMQ).
-- **MVP 3 (MF0493_3 – Implantación):** Auditoría OWASP Top 10, despliegue reproducible en 1 comando con `docker-compose`, CI/CD con GitHub Actions (*Test Harnesses*) y dossier ejecutivo de ROI y viabilidad para presentar al CIFO.
+## 3. Arquitectura Construida y Verificada (Estado Actual)
+- **Documentación y Contratos (`/docs`):**
+  - `docs/00-vision-negocio/01-analisis-funcional-mvp.md`
+  - `docs/01-arquitectura-adr/000-entorno-y-versiones.md` (Node v24.12.0, Docker 29.10.1, Git 2.39.2, pnpm 10)
+  - `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` (Modernización frente al BOE 2011)
+  - `docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md`
+  - `docs/02-skills-guias/01-git-multicuenta-portatil.md`
+  - `docs/02-skills-guias/02-arquitectura-frontend-explicada.md`
+  - `docs/02-skills-guias/03-github-actions-ci-cd.md`
+  - `docs/03-api-contract/openapi.yaml` (Contrato API 3.1 válido)
+- **Reglas y Skills de IA (`/.ai`):**
+  - `.ai/agents/CONTEXT_RULES.md` (8 reglas estrictas de arquitectura, seguridad y pedagogía)
+  - `.ai/skills/ui-design-system.md` (Estética *Tactile Engineering Console* WCAG AAA)
+- **Aplicación Frontend Funcional (`src/frontend/` - MVP 1 Completo):**
+  - `index.html`, `css/` (`tokens.css`, `layout.css`, `components.css`, `print.css`), `i18n/` (`ca.json`, `es.json`, `en.json`).
+  - `js/core/` (`sanitizer.js`, `storage.js`, `i18n-engine.js`) y `js/app.js`.
+  - `js/modules/`: `identity.js` (Zero-PII), `cloud-wizard.js` (Generador Prompt IA + Checklist OWASP/WCAG en vivo), `scrum-kanban.js` (Tablero 4 columnas + Releases), `change-request.js` (Triángulo de hierro + exportación XML), `ats-radar.js` (Buscador facetado + Match Score en tiempo real).
+- **Calidad y DevOps (`/tests` y `/.github`):**
+  - `tests/harnesses/audit-frontend.mjs` (`pnpm test` ejecutando auditoría automatizada).
+  - `.github/workflows/ci.yml` (Pipeline CI activo y en verde `✅` en cada push a `main`).
 
 ---
 
-## 5. Instrucción para Reanudar la Próxima Sesión
-Al iniciar la nueva conversación, pega este documento completo y dime:
-1. Actualiza `.ai/agents/CONTEXT_RULES.md` y `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` para incluir explícitamente el estándar **WCAG 2.1/2.2 Nivel AAA**.
-2. Genera la arquitectura de archivos y el primer código funcional del **MVP 1 en `src/frontend/`**.
-
----
-
-6. **Cobertura Integral del Currículo BOE (IFCD0210):** Todos los contenidos oficiales (incluyendo XML/XSD, hojas de estilo `@media print`, validación W3C, POO, transacciones ACID, servicios distribuidos y juegos de pruebas) deben estar presentes en el código o en la documentación didáctica `/docs`.
-7. **Internacionalización Nativa (i18n):** Interfaz y documentación trilingüe con **Catalán (`ca`) como idioma principal por defecto**, más **Castellano (`es`)** e **Inglés (`en`)**, actualizando dinámicamente el atributo `lang` del DOM para lectores de pantalla.
-
----
-
-### E. Motor de Filtrado y Búsqueda ATS Basado en Evidencias (Bidireccional)
-- **Para Recruiters/CTOs:** Buscador facetado sobre perfiles anónimos (`Zero-PII`) filtrando por *hard skills* verificadas en GitHub, métricas de ingeniería (tests, ADRs, resolución de *Change Requests*), idioma del vídeo-pitch (`ca`/`es`/`en`) y exportación estándar XML/JSON.
-- **Para Alumnos:** Simulador de *ATS Match Score* frente a retos/ofertas que indica qué evidencias técnicas le faltan al alumno para maximizar su visibilidad ante empleadores.
+## 4. Próximos Pasos (A partir del inicio de curso el 15/12/2026)
+1. **Conectar contenido oficial del aula (MF0491_3):** Mapear los ejercicios y prácticas que pida el docente de UF1841, UF1842 y UF1843 dentro de nuestro flujo profesional (ramas Git, PRs, documentación y mejoras al MVP 1).
+2. **Ampliar Test Harnesses:** Añadir validación de esquema XSD para los XML exportados y pruebas unitarias de lógica de negocio (`sanitizer.js`, cálculo de *Match Score*).
+3. **Evolución Post-Módulo (Febrero 2027):** Migrar la capa visual a **React.js + TypeScript + PWA** (V1.5) manteniendo intacto el contrato OpenAPI, antes de arrancar el Backend en el MF0492_3.
