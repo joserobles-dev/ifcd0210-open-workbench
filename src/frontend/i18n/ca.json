@@ -88,5 +88,22 @@
   "cr_realworld_title": "Per a què serveix això a la vida real?",
   "cr_realworld_desc": "Quan dissenyes o programes un web per a un client, és molt habitual que a meitat del projecte et demani canvis per WhatsApp ('ja que hi ets, posa'm una botiga'). Si acceptes sense mesurar hores, treballes gratis i arribes tard. Aquest formulari et permet negociar professionalment què treus de l'entrega actual per encabir el nou canvi, i genera un document XML com a prova formal.",
   "ats_realworld_title": "Per a què serveix això a la vida real?",
-  "ats_realworld_desc": "Les empreses reben centenars de currículums en PDF que no demostren si saps treballar de debò. Aquest radar connecta el teu treball real (webs accessibles, segures i bona gestió de canvis) amb empreses i recruiters que filtren per fets verificables, sense que hagis d'exposar les teves dades personals."
+  "ats_realworld_desc": "Les empreses reben centenars de currículums en PDF que no demostren si saps treballar de debò. Aquest radar connecta el teu treball real (webs accessibles, segures i bona gestió de canvis) amb empreses i recruiters que filtren per fets verificables, sense que hagis d'exposar les teves dades personals.",
+  "kb_badge": "SCRUM & RELEASES · FLUX D'EMPRESA",
+  "kb_realworld_title": "Per a què serveix això a la vida real?",
+  "kb_realworld_desc": "A les empreses de programari no s'entrega tot el darrer dia. El treball es divideix en tasques petites (Kanban) perquè el client i l'equip vegin avanços cada setmana. Quan un grup de tasques passa revisió, publiques una 'Release' (nova versió oficial) demostrant constància i ordre.",
+  "kb_add_title": "Afegir Nova Tasca a l'Sprint",
+  "kb_task_placeholder": "Ex: Maquetar formulari de contacte accessible (WCAG AAA)",
+  "kb_btn_add": "Afegir a Pendent",
+  "kb_col_todo": "Pendent",
+  "kb_col_doing": "En curs",
+  "kb_col_review": "Revisió (QA)",
+  "kb_col_done": "Fet",
+  "kb_btn_prev": "← Enrere",
+  "kb_btn_next": "Avançar →",
+  "kb_rel_title": "Publicar Nova Release (Entrega al Client)",
+  "kb_rel_ver_placeholder": "Ex: v0.1.0-mvp1",
+  "kb_rel_notes_placeholder": "Ex: Primera versió funcional amb estructura HTML5 semàntica i selector d'idioma.",
+  "kb_btn_publish_rel": "Publicar Release Oficial",
+  "kb_rel_history": "Historial de Releases Publicades"
 }

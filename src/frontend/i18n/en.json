@@ -88,5 +88,22 @@
   "cr_realworld_title": "What is this for in real life?",
   "cr_realworld_desc": "When designing or building a website for a client, they often ask for mid-project changes via chat ('while you are at it, add an online store'). Accepting without estimating hours means working for free and missing deadlines. This form helps you negotiate professionally what leaves the current delivery to fit the new request, generating an XML file as formal proof.",
   "ats_realworld_title": "What is this for in real life?",
-  "ats_realworld_desc": "Companies receive hundreds of PDF resumes that do not prove whether you can actually deliver real work. This radar connects your verified engineering habits (accessible, secure sites and proper change management) with employers filtering by real evidence, without exposing your personal data."
+  "ats_realworld_desc": "Companies receive hundreds of PDF resumes that do not prove whether you can actually deliver real work. This radar connects your verified engineering habits (accessible, secure sites and proper change management) with employers filtering by real evidence, without exposing your personal data.",
+  "kb_badge": "SCRUM & RELEASES · ENTERPRISE FLOW",
+  "kb_realworld_title": "What is this for in real life?",
+  "kb_realworld_desc": "In software companies, work is never delivered all at once on the final day. Tasks are broken down into small cards (Kanban) so clients and teams see weekly progress. Once tasks pass review, you publish a 'Release' (official version) proving consistency and discipline.",
+  "kb_add_title": "Add New Sprint Task",
+  "kb_task_placeholder": "Ex: Build accessible contact form (WCAG AAA)",
+  "kb_btn_add": "Add to To-Do",
+  "kb_col_todo": "To Do",
+  "kb_col_doing": "In Progress",
+  "kb_col_review": "Review (QA)",
+  "kb_col_done": "Done",
+  "kb_btn_prev": "← Back",
+  "kb_btn_next": "Advance →",
+  "kb_rel_title": "Publish New Release (Client Delivery)",
+  "kb_rel_ver_placeholder": "Ex: v0.1.0-mvp1",
+  "kb_rel_notes_placeholder": "Ex: First working version with semantic HTML5 structure and language switcher.",
+  "kb_btn_publish_rel": "Publish Official Release",
+  "kb_rel_history": "Published Releases History"
 }

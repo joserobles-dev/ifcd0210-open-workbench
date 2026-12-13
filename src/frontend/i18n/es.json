@@ -88,5 +88,22 @@
   "cr_realworld_title": "¿Para qué sirve esto en la vida real?",
   "cr_realworld_desc": "Cuando diseñas o programas una web para un cliente, es muy habitual que a mitad del proyecto te pida cambios por WhatsApp ('ya que estás, ponme una tienda'). Si aceptas sin medir horas, trabajas gratis y entregas tarde. Este formulario te permite negociar profesionalmente qué sacas de la entrega actual para encajar el nuevo cambio, y genera un archivo XML como prueba formal.",
   "ats_realworld_title": "¿Para qué sirve esto en la vida real?",
-  "ats_realworld_desc": "Las empresas reciben cientos de currículums en PDF que no demuestran si sabes trabajar de verdad. Este radar conecta tu trabajo real (webs accesibles, seguras y buena gestión de cambios) con empresas y recruiters que filtran por hechos verificables, sin que tengas que exponer tus datos personales."
+  "ats_realworld_desc": "Las empresas reciben cientos de currículums en PDF que no demuestran si sabes trabajar de verdad. Este radar conecta tu trabajo real (webs accesibles, seguras y buena gestión de cambios) con empresas y recruiters que filtran por hechos verificables, sin que tengas que exponer tus datos personales.",
+  "kb_badge": "SCRUM & RELEASES · FLUJO DE EMPRESA",
+  "kb_realworld_title": "¿Para qué sirve esto en la vida real?",
+  "kb_realworld_desc": "En las empresas de software no se entrega todo el último día. El trabajo se divide en tareas pequeñas (Kanban) para que el cliente y el equipo vean avances cada semana. Cuando un grupo de tareas pasa revisión, publicas una 'Release' (nueva versión oficial) demostrando constancia y orden.",
+  "kb_add_title": "Añadir Nueva Tarea al Sprint",
+  "kb_task_placeholder": "Ej: Maquetar formulario de contacto accesible (WCAG AAA)",
+  "kb_btn_add": "Añadir a Pendiente",
+  "kb_col_todo": "Pendiente",
+  "kb_col_doing": "En curso",
+  "kb_col_review": "Revisión (QA)",
+  "kb_col_done": "Hecho",
+  "kb_btn_prev": "← Atrás",
+  "kb_btn_next": "Avanzar →",
+  "kb_rel_title": "Publicar Nueva Release (Entrega al Cliente)",
+  "kb_rel_ver_placeholder": "Ej: v0.1.0-mvp1",
+  "kb_rel_notes_placeholder": "Ej: Primera versión funcional con estructura HTML5 semántica y selector de idioma.",
+  "kb_btn_publish_rel": "Publicar Release Oficial",
+  "kb_rel_history": "Historial de Releases Publicadas"
 }
