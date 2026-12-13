@@ -24,12 +24,23 @@ El currículo oficial del certificado **IFCD0210** (BOE, 2011) establece bases s
 
 Este repositorio está diseñado como un **curso práctico replicable**, incluso para perfiles no programadores:
 
-- 📂 **`docs/00-vision-negocio/`**: Análisis funcional, *User Personas*, alcance por MVPs y gestión del cambio.
-- 📂 **`docs/01-arquitectura-adr/`**: *Architecture Decision Records* (justificación técnica de cada decisión frente al temario clásico) y diagramas UML.
-- 📂 **`docs/02-skills-guias/`**: Guías paso a paso replicables (ej. [Skill #01: Git Multi-Cuenta y Entorno Portátil](docs/02-skills-guias/01-git-multicuenta-portatil.md)).
-- 📂 **`.ai/`**: Reglas de contexto (`CONTEXT_RULES.md`), roles de agentes y *skills* para desarrollo asistido por IA bajo control estricto.
-- 📂 **`src/`**: Código fuente desacoplado aplicando principios **SOLID**, **DRY** y Arquitectura Limpia.
-- 📂 **`tests/harnesses/`**: Arneses de validación automática de calidad, accesibilidad y seguridad.
+- 📂 **Guías Didácticas y Skills (`docs/02-skills-guias/`):**
+  1. [Skill #01: Gestión Multi-Cuenta Git/GitHub y Entorno Portátil (Windows)](docs/02-skills-guias/01-git-multicuenta-portatil.md)
+  2. [Skill #02: Arquitectura Frontend Explicada (De No-Programador a Ingeniero)](docs/02-skills-guias/02-arquitectura-frontend-explicada.md)
+  3. [Skill #03: ¿Qué es GitHub Actions (CI/CD) y por qué salva proyectos?](docs/02-skills-guias/03-github-actions-ci-cd.md)
+  4. [Guía Narrativa (Parte 1): De Cero Absoluto a tu Primer Proyecto Web Profesional](docs/02-skills-guias/04-guia-principiantes-parte-1-historia.md)
+  5. [Guía Narrativa (Parte 2): Diccionario de Ingeniería Traducido a la Vida Real](docs/02-skills-guias/05-guia-principiantes-parte-2-diccionario-empresa.md)
+- 📂 **Visión y Análisis Funcional (`docs/00-vision-negocio/`):**
+  - [Análisis Funcional, Alcance por MVPs y Privacidad Zero-PII](docs/00-vision-negocio/01-analisis-funcional-mvp.md)
+- 📂 **Decisiones de Arquitectura (`docs/01-arquitectura-adr/`):**
+  - [ADR-000: Registro Vivo del Entorno, Herramientas y Versiones](docs/01-arquitectura-adr/000-entorno-y-versiones.md)
+  - [ADR-001: Modernización del Stack frente al BOE (RD 1531/2011)](docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md)
+  - [ADR-002: Adopción de OpenAPI 3.1 (Swagger) frente a WSDL/SOAP](docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md)
+- 📂 **Contrato API (`docs/03-api-contract/`):**
+  - [Especificación OpenAPI 3.1.0 (`openapi.yaml`)](docs/03-api-contract/openapi.yaml)
+- 📂 **Reglas de IA y Calidad (`/.ai` y `/tests`):**
+  - [Reglas de Contexto para Agentes IA](.ai/agents/CONTEXT_RULES.md) y [Sistema de Diseño WCAG AAA](.ai/skills/ui-design-system.md).
+  - Arnés de auditoría automática en `tests/harnesses/audit-frontend.mjs` (`pnpm test`).
 
 ---
 
@@ -44,7 +55,7 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
 ## 🚀 Hoja de Ruta (Desarrollo Iterativo)
 
 - [x] **Sprint 0:** Arquitectura del repositorio, privacidad Zero-PII, reglas de agentes IA y Skill #01 (Git portátil).
-- [ ] **MVP 1 (MF0491_3 - Entorno Cliente):** Consola web estilo Cloud, generador de identidad anónima, tablero Kanban, checklist OWASP/WCAG y formulario de *Change Request*.
+- [x] **MVP 1 (MF0491_3 - Entorno Cliente):** Consola web estilo Cloud, generador de identidad anónima, tablero Kanban, checklist OWASP/WCAG y formulario de *Change Request*.
 - [ ] **MVP 2 (MF0492_3 - Entorno Servidor):** Backend en Arquitectura Hexagonal, BBDD relacional con transacciones ACID, integración con API de GitHub y colas de eventos (RabbitMQ).
 - [ ] **MVP 3 (MF0493_3 - Implantación):** Despliegue reproducible en 1 comando con Docker Compose, pipeline CI/CD en GitHub Actions y dossier ejecutivo de ROI.
 
