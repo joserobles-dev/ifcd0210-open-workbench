@@ -26,5 +26,22 @@
   "view_cr_title": "03. Gestió de Canvis de Client (Change Requests)",
   "view_cr_desc": "Simulador del Triangle de Ferro: avalua l'impacte en temps i abast quan el client canvia d'opinió.",
   "view_ats_title": "04. Radar ATS Basat en Evidències",
-  "view_ats_desc": "Filtrat bidireccional de perfils anònims verificats per competències tècniques i soft skills."
+  "view_ats_desc": "Filtrat bidireccional de perfils anònims verificats per competències tècniques i soft skills.",
+  "wiz_step0_badge": "PAS 0 · PRODUCTE I IA",
+  "wiz_step0_title": "Generador de Prompt d'Enginyeria Controlat",
+  "wiz_proj_name": "Nom del Projecte / Microprojecte:",
+  "wiz_proj_placeholder": "Ex: Mobilitat Compartida CIFO La Violeta",
+  "wiz_proj_goal": "Objectiu funcional i problema que resol:",
+  "wiz_goal_placeholder": "Ex: Connectar alumnat per compartir cotxe o rutes a peu des de Metro Vallcarca...",
+  "wiz_btn_generate": "Generar Prompt Mestre IA",
+  "wiz_btn_copy": "Copiar Prompt",
+  "wiz_copied_msg": "Copiat al porta-retalls!",
+  "wiz_step1_badge": "PAS 1 · AUDITORIA EN VIU",
+  "wiz_step1_title": "Checklist Obligatori OWASP Top 10 + WCAG 2.2 AAA",
+  "chk_wcag_contrast": "[WCAG AAA] Contrast de color verificat >= 7:1 i focus de teclat visible.",
+  "chk_wcag_aria": "[WCAG AAA] HTML5 semàntic estricte, atributs ARIA i idioma lang declarat.",
+  "chk_owasp_xss": "[OWASP A03] Totes les entrades d'usuari estan sanititzades contra injecció XSS.",
+  "chk_owasp_secrets": "[OWASP A02] Zero claus privades, tokens o contrasenyes exposades al repositori.",
+  "chk_gdpr_zeropii": "[RGPD Zero-PII] Sense recollida de dades personals reals (nom, DNI o correu personal).",
+  "wiz_score_label": "Puntuació de Qualitat i Seguretat del Projecte:"
 }

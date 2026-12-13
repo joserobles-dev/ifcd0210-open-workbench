@@ -1,6 +1,7 @@
 import { I18nEngine } from './core/i18n-engine.js';
 import { getOrCreateAnonymousIdentity, updateActiveRole } from './modules/identity.js';
 import { sanitizeText } from './core/sanitizer.js';
+import { renderCloudWizard } from './modules/cloud-wizard.js';
 
 const i18n = new I18nEngine();
 let currentView = 'wizard';
@@ -9,14 +10,20 @@ function renderCurrentView() {
   const container = document.getElementById('workspace-view-container');
   const safeView = sanitizeText(currentView);
 
+  // Si estamos en la vista 01 (Wizard), renderizamos el módulo interactivo real
+  if (safeView === 'wizard') {
+    renderCloudWizard(container, i18n, getOrCreateAnonymousIdentity());
+    return;
+  }
+
+  // Vistas provisionales para los módulos pendientes (02, 03 y 04)
   const viewKeys = {
-    wizard: { title: 'view_wizard_title', desc: 'view_wizard_desc' },
     kanban: { title: 'view_kanban_title', desc: 'view_kanban_desc' },
     'change-req': { title: 'view_cr_title', desc: 'view_cr_desc' },
     ats: { title: 'view_ats_title', desc: 'view_ats_desc' },
   };
 
-  const selected = viewKeys[safeView] || viewKeys.wizard;
+  const selected = viewKeys[safeView] || viewKeys.kanban;
 
   container.innerHTML = `
     <section class="panel-card" aria-labelledby="view-title">

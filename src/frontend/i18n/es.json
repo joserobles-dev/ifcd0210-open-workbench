@@ -26,5 +26,22 @@
   "view_cr_title": "03. Gestión de Cambios de Cliente (Change Requests)",
   "view_cr_desc": "Simulador del Triángulo de Hierro: evalúa el impacto en tiempo y alcance cuando el cliente cambia de opinión.",
   "view_ats_title": "04. Radar ATS Basado en Evidencias",
-  "view_ats_desc": "Filtrado bidireccional de perfiles anónimos verificados por competencias técnicas y soft skills."
+  "view_ats_desc": "Filtrado bidireccional de perfiles anónimos verificados por competencias técnicas y soft skills.",
+  "wiz_step0_badge": "PASO 0 · PRODUCTO E IA",
+  "wiz_step0_title": "Generador de Prompt de Ingeniería Controlado",
+  "wiz_proj_name": "Nombre del Proyecto / Microproyecto:",
+  "wiz_proj_placeholder": "Ej: Movilidad Compartida CIFO La Violeta",
+  "wiz_proj_goal": "Objetivo funcional y problema que resuelve:",
+  "wiz_goal_placeholder": "Ej: Conectar alumnado para compartir coche o rutas a pie desde Metro Vallcarca...",
+  "wiz_btn_generate": "Generar Prompt Maestro IA",
+  "wiz_btn_copy": "Copiar Prompt",
+  "wiz_copied_msg": "¡Copiado al portapapeles!",
+  "wiz_step1_badge": "PASO 1 · AUDITORÍA EN VIVO",
+  "wiz_step1_title": "Checklist Obligatorio OWASP Top 10 + WCAG 2.2 AAA",
+  "chk_wcag_contrast": "[WCAG AAA] Contraste de color verificado >= 7:1 y foco de teclado visible.",
+  "chk_wcag_aria": "[WCAG AAA] HTML5 semántico estricto, atributos ARIA e idioma lang declarado.",
+  "chk_owasp_xss": "[OWASP A03] Todas las entradas de usuario están sanitizadas contra inyección XSS.",
+  "chk_owasp_secrets": "[OWASP A02] Cero claves privadas, tokens o contraseñas expuestas en el repositorio.",
+  "chk_gdpr_zeropii": "[RGPD Zero-PII] Sin recogida de datos personales reales (nombre, DNI o correo personal).",
+  "wiz_score_label": "Puntuación de Calidad y Seguridad del Proyecto:"
 }

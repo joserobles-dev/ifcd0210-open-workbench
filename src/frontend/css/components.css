@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Components: Tactile Forms, Cloud Wizard & Live Score Meters (WCAG AAA)
+   ========================================================================== */
+
+.wizard-step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  background-color: var(--accent-tint);
+  color: var(--accent-primary);
+  border: var(--border-width) solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-label {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: var(--border-width-thick) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.prompt-output-box {
+  background-color: var(--bg-code);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width-thick) solid var(--border-strong);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-top: 0.75rem;
+}
+
+/* Checklist Interactivo OWASP + WCAG AAA */
+.checklist-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background-color: var(--bg-surface-alt);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.checklist-item:has(input:checked) {
+  background-color: var(--status-ok-bg);
+  border-color: var(--status-ok-text);
+}
+
+.checklist-checkbox {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.score-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  margin-top: 1.25rem;
+  background-color: var(--bg-surface-alt);
+  border: var(--border-width-thick) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.score-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--accent-primary);
+}

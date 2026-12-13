@@ -26,5 +26,22 @@
   "view_cr_title": "03. Client Change Management (Change Requests)",
   "view_cr_desc": "Iron Triangle simulator: assess time and scope impact when the client changes their mind.",
   "view_ats_title": "04. Evidence-Based ATS Radar",
-  "view_ats_desc": "Bidirectional filtering of anonymous profiles verified by technical and soft skills."
+  "view_ats_desc": "Bidirectional filtering of anonymous profiles verified by technical and soft skills.",
+  "wiz_step0_badge": "STEP 0 · PRODUCT & AI",
+  "wiz_step0_title": "Controlled Engineering Prompt Generator",
+  "wiz_proj_name": "Project / Microproject Name:",
+  "wiz_proj_placeholder": "Ex: Shared Mobility CIFO La Violeta",
+  "wiz_proj_goal": "Functional goal and problem solved:",
+  "wiz_goal_placeholder": "Ex: Connect students for carpooling or walking routes from Vallcarca Metro...",
+  "wiz_btn_generate": "Generate Master AI Prompt",
+  "wiz_btn_copy": "Copy Prompt",
+  "wiz_copied_msg": "Copied to clipboard!",
+  "wiz_step1_badge": "STEP 1 · LIVE AUDIT",
+  "wiz_step1_title": "Mandatory OWASP Top 10 + WCAG 2.2 AAA Checklist",
+  "chk_wcag_contrast": "[WCAG AAA] Verified color contrast >= 7:1 and visible keyboard focus ring.",
+  "chk_wcag_aria": "[WCAG AAA] Strict semantic HTML5, ARIA attributes, and declared lang attribute.",
+  "chk_owasp_xss": "[OWASP A03] All user inputs are sanitized against XSS injection.",
+  "chk_owasp_secrets": "[OWASP A02] Zero private keys, tokens, or passwords exposed in the repository.",
+  "chk_gdpr_zeropii": "[GDPR Zero-PII] No real personal data collected (name, ID, or personal email).",
+  "wiz_score_label": "Project Quality & Security Score:"
 }
