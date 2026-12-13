@@ -1,0 +1,225 @@
+openapi: 3.1.0
+info:
+  title: IFCD0210 Open Workbench API
+  version: 0.1.0-mvp1
+  description: >
+    Contrato API Contract-First para el ecosistema educativo y simulador empresarial IFCD0210.
+    Diseñado bajo principios Zero-PII (RGPD/LOPDGDD), seguridad OWASP Top 10 y accesibilidad WCAG 2.2 AAA.
+  license:
+    name: MIT
+    url: https://opensource.org
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Entorno de Desarrollo Local (MVP 2)
+
+tags:
+  - name: Identity
+    description: Gestión de identidad anónima Zero-PII
+  - name: Projects
+    description: Consola estilo Cloud y auditoría de proyectos del alumnado
+  - name: ChangeRequests
+    description: Gestión de cambios de alcance solicitados por profesores/clientes
+  - name: ATS
+    description: Radar de talento y filtrado basado en evidencias técnicas
+
+paths:
+  /identity/anonymous:
+    post:
+      tags: [Identity]
+      summary: Generar una identidad anónima Zero-PII
+      description: Crea un alias y hash único sin almacenar datos personales identificativos.
+      responses:
+        '201':
+          description: Identidad anónima generada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnonymousIdentity'
+
+  /projects:
+    get:
+      tags: [Projects]
+      summary: Listar proyectos activos en el banco de trabajo
+      responses:
+        '200':
+          description: Lista de proyectos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkbenchProject'
+
+  /projects/{projectId}/change-requests:
+    post:
+      tags: [ChangeRequests]
+      summary: Registrar una petición de cambio de cliente (Change Request)
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeRequestInput'
+      responses:
+        '201':
+          description: Petición de cambio registrada y pendiente de evaluación de viabilidad
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+
+  /ats/candidates:
+    get:
+      tags: [ATS]
+      summary: Filtrar candidatos anónimos por evidencias técnicas (Radar ATS)
+      parameters:
+        - name: skill
+          in: query
+          description: Filtrar por competencia técnica verificada (ej. WCAG-AAA, OWASP, Docker)
+          schema:
+            type: string
+        - name: pitchLang
+          in: query
+          description: Idioma del vídeo-pitch opcional (ca, es, en)
+          schema:
+            type: string
+            enum: [ca, es, en]
+        - name: minQualityScore
+          in: query
+          description: Puntuación mínima de calidad y seguridad (0-100)
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 100
+      responses:
+        '200':
+          description: Lista de perfiles anónimos que cumplen los criterios ATS
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AtsCandidateProfile'
+
+components:
+  schemas:
+    AnonymousIdentity:
+      type: object
+      required: [alias, publicHash, role, createdAt]
+      properties:
+        alias:
+          type: string
+          example: dev-violeta-8492
+        publicHash:
+          type: string
+          example: sha256-9f86d081884c7d65
+        role:
+          type: string
+          enum: [student, teacher_client, recruiter]
+        consentGiven:
+          type: boolean
+          description: Consentimiento explícito no premarcado para enlaces externos opcionales
+
+    WorkbenchProject:
+      type: object
+      required: [id, title, ownerAlias, stage, qualityMetrics]
+      properties:
+        id:
+          type: string
+          example: prj-001
+        title:
+          type: string
+          example: Movilidad Compartida La Violeta
+        ownerAlias:
+          type: string
+          example: dev-violeta-8492
+        stage:
+          type: string
+          enum: [phase0_analysis, phase1_dev, phase2_qa_owasp, phase3_deployed]
+        repoUrl:
+          type: string
+          format: uri
+        deployedUrl:
+          type: string
+          format: uri
+        qualityMetrics:
+          type: object
+          properties:
+            wcagLevel:
+              type: string
+              enum: [None, A, AA, AAA]
+            owaspChecklistScore:
+              type: integer
+              minimum: 0
+              maximum: 100
+            testsPassing:
+              type: boolean
+
+    ChangeRequestInput:
+      type: object
+      required: [requestedByRole, title, description]
+      properties:
+        requestedByRole:
+          type: string
+          enum: [teacher_client, recruiter]
+        title:
+          type: string
+          example: Añadir filtro por horario de bus 124
+        description:
+          type: string
+
+    ChangeRequest:
+      allOf:
+        - $ref: '#/components/schemas/ChangeRequestInput'
+        - type: object
+          required: [id, status, impactEvaluation]
+          properties:
+            id:
+              type: string
+              example: cr-2026-01
+            status:
+              type: string
+              enum: [pending_review, approved_current_sprint, moved_to_backlog, rejected_with_rationale]
+            impactEvaluation:
+              type: object
+              properties:
+                estimatedHours:
+                  type: number
+                technicalRationale:
+                  type: string
+
+    AtsCandidateProfile:
+      type: object
+      required: [alias, verifiedSkills, qualityScore, changeRequestsResolved]
+      properties:
+        alias:
+          type: string
+          example: dev-violeta-8492
+        verifiedSkills:
+          type: array
+          items:
+            type: string
+          example: [HTML5-Semantic, WCAG-AAA, JS-ES6, OWASP-Top10]
+        qualityScore:
+          type: integer
+          example: 94
+        changeRequestsResolved:
+          type: integer
+          example: 3
+        videoPitch:
+          type: object
+          nullable: true
+          properties:
+            unlistedYoutubeUrl:
+              type: string
+              format: uri
+            language:
+              type: string
+              enum: [ca, es, en]
