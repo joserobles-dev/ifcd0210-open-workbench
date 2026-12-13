@@ -44,5 +44,22 @@
   "chk_owasp_secrets": "[OWASP A02] Cero claves privadas, tokens o contraseñas expuestas en el repositorio.",
   "chk_gdpr_zeropii": "[RGPD Zero-PII] Sin recogida de datos personales reales (nombre, DNI o correo personal).",
   "wiz_score_label": "Puntuación de Calidad y Seguridad del Proyecto:",
-  "wiz_prompt_template": "Actúa como Arquitecto de Software Senior. Vamos a desarrollar \"{name}\".\nObjetivo funcional: {goal}\nAutor (Identidad Zero-PII): {alias}\n\nREGLAS OBLIGATORIAS DE INGENIERÍA (Guardrails):\n1. Arquitectura: Aplica principios SOLID, DRY y separación estricta de capas (Contrato OpenAPI 3.1).\n2. Accesibilidad: Cumplimiento estricto WCAG 2.2 Nivel AAA (contraste >= 7:1, foco visible, HTML5 semántico, ARIA).\n3. Seguridad: Protección OWASP Top 10 (sanitización anti-XSS, CSP estricta, cero secretos en el código).\n4. Privacidad: Cumplimiento RGPD/LOPDGDD bajo principio Zero-PII (cero datos personales reales).\n5. Entregable: Genera primero los casos de uso, el diagrama de flujo y el código modular comentado."
+  "wiz_prompt_template": "Actúa como Arquitecto de Software Senior. Vamos a desarrollar \"{name}\".\nObjetivo funcional: {goal}\nAutor (Identidad Zero-PII): {alias}\n\nREGLAS OBLIGATORIAS DE INGENIERÍA (Guardrails):\n1. Arquitectura: Aplica principios SOLID, DRY y separación estricta de capas (Contrato OpenAPI 3.1).\n2. Accesibilidad: Cumplimiento estricto WCAG 2.2 Nivel AAA (contraste >= 7:1, foco visible, HTML5 semántico, ARIA).\n3. Seguridad: Protección OWASP Top 10 (sanitización anti-XSS, CSP estricta, cero secretos en el código).\n4. Privacidad: Cumplimiento RGPD/LOPDGDD bajo principio Zero-PII (cero datos personales reales).\n5. Entregable: Genera primero los casos de uso, el diagrama de flujo y el código modular comentado.",
+  "cr_badge": "GESTIÓN DE CAMBIOS · TRIÁNGULO DE HIERRO",
+  "cr_form_title": "Registrar Petición de Cambio del Cliente / Profesorado",
+  "cr_role_origin": "Origen de la petición:",
+  "cr_req_title": "Título del nuevo requisito o cambio:",
+  "cr_req_placeholder": "Ej: Añadir filtro por horario del bus 124 en tiempo real",
+  "cr_req_desc": "Descripción funcional del cambio solicitado:",
+  "cr_hours_label": "Impacto estimado (Horas de ingeniería):",
+  "cr_decision_label": "Resolución Técnica (Viabilidad):",
+  "cr_status_approved": "Aprobado para el Sprint actual (sacrificando tarea de baja prioridad)",
+  "cr_status_backlog": "Aceptado y movido al Backlog (Próximo MVP)",
+  "cr_status_rejected": "Rechazado técnicamente (inviable en este alcance)",
+  "cr_rationale_label": "Justificación técnica y de alcance (¿Qué sale del Sprint?):",
+  "cr_rationale_placeholder": "Ej: Se mueve la exportación CSV al MVP 2 para absorber estas 6 horas sin afectar la entrega.",
+  "cr_btn_submit": "Registrar y Evaluar Change Request",
+  "cr_list_title": "Historial de Cambios Evaluados (Auditoría)",
+  "cr_empty_list": "Aún no se ha registrado ningún cambio de alcance en este Sprint.",
+  "cr_btn_xml": "Exportar XML (BOE UF1841)"
 }

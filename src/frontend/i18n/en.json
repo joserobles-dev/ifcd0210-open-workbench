@@ -44,5 +44,22 @@
   "chk_owasp_secrets": "[OWASP A02] Zero private keys, tokens, or passwords exposed in the repository.",
   "chk_gdpr_zeropii": "[GDPR Zero-PII] No real personal data collected (name, ID, or personal email).",
   "wiz_score_label": "Project Quality & Security Score:",
-  "wiz_prompt_template": "Act as a Senior Software Architect. We are going to build \"{name}\".\nFunctional goal: {goal}\nAuthor (Zero-PII Identity): {alias}\n\nMANDATORY ENGINEERING RULES (Guardrails):\n1. Architecture: Apply SOLID, DRY principles and strict layer separation (OpenAPI 3.1 Contract).\n2. Accessibility: Strict WCAG 2.2 Level AAA compliance (contrast >= 7:1, visible focus ring, semantic HTML5, ARIA).\n3. Security: OWASP Top 10 protection (anti-XSS sanitization, strict CSP, zero hardcoded secrets).\n4. Privacy: GDPR/LOPDGDD compliance under the Zero-PII principle (zero real personal data).\n5. Deliverable: Generate use cases, flow diagram, and modular commented code first."
+  "wiz_prompt_template": "Act as a Senior Software Architect. We are going to build \"{name}\".\nFunctional goal: {goal}\nAuthor (Zero-PII Identity): {alias}\n\nMANDATORY ENGINEERING RULES (Guardrails):\n1. Architecture: Apply SOLID, DRY principles and strict layer separation (OpenAPI 3.1 Contract).\n2. Accessibility: Strict WCAG 2.2 Level AAA compliance (contrast >= 7:1, visible focus ring, semantic HTML5, ARIA).\n3. Security: OWASP Top 10 protection (anti-XSS sanitization, strict CSP, zero hardcoded secrets).\n4. Privacy: GDPR/LOPDGDD compliance under the Zero-PII principle (zero real personal data).\n5. Deliverable: Generate use cases, flow diagram, and modular commented code first.",
+  "cr_badge": "CHANGE MANAGEMENT · IRON TRIANGLE",
+  "cr_form_title": "Log Client / Teacher Change Request",
+  "cr_role_origin": "Request origin:",
+  "cr_req_title": "New requirement or change title:",
+  "cr_req_placeholder": "Ex: Add real-time bus 124 schedule filter",
+  "cr_req_desc": "Functional description of requested change:",
+  "cr_hours_label": "Estimated impact (Engineering hours):",
+  "cr_decision_label": "Technical Resolution (Feasibility):",
+  "cr_status_approved": "Approved for current Sprint (descaling low-priority task)",
+  "cr_status_backlog": "Accepted & moved to Backlog (Next MVP)",
+  "cr_status_rejected": "Technically rejected (unfeasible within scope)",
+  "cr_rationale_label": "Technical & scope rationale (What leaves the Sprint?):",
+  "cr_rationale_placeholder": "Ex: Moving CSV export to MVP 2 to absorb these 6 hours without delaying delivery.",
+  "cr_btn_submit": "Log & Evaluate Change Request",
+  "cr_list_title": "Evaluated Change History (Audit Log)",
+  "cr_empty_list": "No scope changes have been logged in this Sprint yet.",
+  "cr_btn_xml": "Export XML (BOE UF1841)"
 }

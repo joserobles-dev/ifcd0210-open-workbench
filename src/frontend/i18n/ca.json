@@ -44,5 +44,22 @@
   "chk_owasp_secrets": "[OWASP A02] Zero claus privades, tokens o contrasenyes exposades al repositori.",
   "chk_gdpr_zeropii": "[RGPD Zero-PII] Sense recollida de dades personals reals (nom, DNI o correu personal).",
   "wiz_score_label": "Puntuació de Qualitat i Seguretat del Projecte:",
-  "wiz_prompt_template": "Actua com a Arquitecte de Programari Sènior. Desenvoluparem \"{name}\".\nObjectiu funcional: {goal}\nAutor (Identitat Zero-PII): {alias}\n\nREGLES OBLIGATÒRIES D'ENGINYERIA (Guardrails):\n1. Arquitectura: Aplica principis SOLID, DRY i separació estricta de capes (Contracte OpenAPI 3.1).\n2. Accessibilitat: Compliment estricte WCAG 2.2 Nivell AAA (contrast >= 7:1, focus visible, HTML5 semàntic, ARIA).\n3. Seguretat: Protecció OWASP Top 10 (sanitització anti-XSS, CSP estricta, zero secrets al codi).\n4. Privacitat: Compliment RGPD/LOPDGDD sota principi Zero-PII (zero dades personals reals).\n5. Lliurable: Genera primer els casos d'ús, el diagrama de flux i el codi modular comentat."
+  "wiz_prompt_template": "Actua com a Arquitecte de Programari Sènior. Desenvoluparem \"{name}\".\nObjectiu funcional: {goal}\nAutor (Identitat Zero-PII): {alias}\n\nREGLES OBLIGATÒRIES D'ENGINYERIA (Guardrails):\n1. Arquitectura: Aplica principis SOLID, DRY i separació estricta de capes (Contracte OpenAPI 3.1).\n2. Accessibilitat: Compliment estricte WCAG 2.2 Nivell AAA (contrast >= 7:1, focus visible, HTML5 semàntic, ARIA).\n3. Seguretat: Protecció OWASP Top 10 (sanitització anti-XSS, CSP estricta, zero secrets al codi).\n4. Privacitat: Compliment RGPD/LOPDGDD sota principi Zero-PII (zero dades personals reals).\n5. Lliurable: Genera primer els casos d'ús, el diagrama de flux i el codi modular comentat.",
+  "cr_badge": "GESTIÓ DE CANVIS · TRIANGLE DE FERRO",
+  "cr_form_title": "Registrar Petició de Canvi del Client / Professorat",
+  "cr_role_origin": "Origen de la petició:",
+  "cr_req_title": "Títol del nou requisit o canvi:",
+  "cr_req_placeholder": "Ex: Afegir filtre per horari del bus 124 a temps real",
+  "cr_req_desc": "Descripció funcional del canvi sol·licitat:",
+  "cr_hours_label": "Impacte estimat (Hores d'enginyeria):",
+  "cr_decision_label": "Resolució Tècnica (Viabilitat):",
+  "cr_status_approved": "Aprovat per a l'Sprint actual (sacrificant tasca de baixa prioritat)",
+  "cr_status_backlog": "Acceptat i mogut al Backlog (Pròxim MVP)",
+  "cr_status_rejected": "Rebutjat tècnicament (inviable en aquest abast)",
+  "cr_rationale_label": "Justificació tècnica i d'abast (Què surt de l'Sprint?):",
+  "cr_rationale_placeholder": "Ex: Es mou l'exportació CSV al MVP 2 per absorbir aquestes 6 hores sense afectar l'entrega.",
+  "cr_btn_submit": "Registrar i Avaluar Change Request",
+  "cr_list_title": "Historial de Canvis Avaluats (Auditoria)",
+  "cr_empty_list": "Encara no s'ha registrat cap canvi d'abast en aquest Sprint.",
+  "cr_btn_xml": "Exportar XML (BOE UF1841)"
 }

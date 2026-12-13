@@ -2,6 +2,8 @@ import { I18nEngine } from './core/i18n-engine.js';
 import { getOrCreateAnonymousIdentity, updateActiveRole } from './modules/identity.js';
 import { sanitizeText } from './core/sanitizer.js';
 import { renderCloudWizard } from './modules/cloud-wizard.js';
+import { renderChangeRequestModule } from './modules/change-request.js';
+
 
 const i18n = new I18nEngine();
 let currentView = 'wizard';
@@ -13,6 +15,10 @@ function renderCurrentView() {
   // Si estamos en la vista 01 (Wizard), renderizamos el módulo interactivo real
   if (safeView === 'wizard') {
     renderCloudWizard(container, i18n, getOrCreateAnonymousIdentity());
+    return;
+  }
+  if (safeView === 'change-req') {
+    renderChangeRequestModule(container, i18n, getOrCreateAnonymousIdentity());
     return;
   }
 
