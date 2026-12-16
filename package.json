@@ -6,7 +6,7 @@
   "description": "Ecosistema Open Source y simulador empresarial para el Certificado Profesional IFCD0210",
   "scripts": {
     "test": "node tests/harnesses/audit-frontend.mjs",
-    "start": "pnpm dlx serve src/frontend"
+    "start": "node scripts/dev-server.mjs"
   },
   "license": "MIT"
 }
