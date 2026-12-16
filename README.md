@@ -20,6 +20,26 @@ El currículo oficial del certificado **IFCD0210** (BOE, 2011) establece bases s
 
 ---
 
+## 🚀 Cómo arrancar la aplicación (MVP 1)
+
+> ⚠️ **No abras `src/frontend/index.html` con doble clic.** La aplicación usa módulos ES y `fetch()`, y el navegador los bloquea bajo `file://`. Hay que servirla por HTTP.
+
+Requisitos: **Node.js >= 20** y **pnpm >= 10** (no hay dependencias que instalar).
+
+```powershell
+cd ifcd0210-open-workbench
+pnpm start
+# Abre http://127.0.0.1:3000 en el navegador
+```
+
+Si el puerto 3000 está ocupado: `$env:PORT=8080; pnpm start` (PowerShell).
+
+![Pantalla inicial del MVP 1](docs/04-guia-uso/img/01-wizard.png)
+
+📖 **Guía completa con pantallazos, recorrido por los 4 módulos, diagnóstico de errores y alternativas de arranque:** [Cómo arrancar y usar la aplicación](docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md).
+
+---
+
 ## 🧭 Metodología "Docs-as-Code" e Ingeniería Asistida por IA
 
 Este repositorio está diseñado como un **curso práctico replicable**, incluso para perfiles no programadores:
@@ -30,6 +50,8 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   3. [Skill #03: ¿Qué es GitHub Actions (CI/CD) y por qué salva proyectos?](docs/02-skills-guias/03-github-actions-ci-cd.md)
   4. [Guía Narrativa (Parte 1): De Cero Absoluto a tu Primer Proyecto Web Profesional](docs/02-skills-guias/04-guia-principiantes-parte-1-historia.md)
   5. [Guía Narrativa (Parte 2): Diccionario de Ingeniería Traducido a la Vida Real](docs/02-skills-guias/05-guia-principiantes-parte-2-diccionario-empresa.md)
+- 📂 **Guía de Uso de la Aplicación (`docs/04-guia-uso/`):**
+  - [Cómo arrancar y recorrer la app (MVP 1), con pantallazos y solución de problemas](docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md)
 - 📂 **Visión y Análisis Funcional (`docs/00-vision-negocio/`):**
   - [Análisis Funcional, Alcance por MVPs y Privacidad Zero-PII](docs/00-vision-negocio/01-analisis-funcional-mvp.md)
 - 📂 **Decisiones de Arquitectura (`docs/01-arquitectura-adr/`):**

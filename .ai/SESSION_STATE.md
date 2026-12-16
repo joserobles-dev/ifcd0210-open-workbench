@@ -1,6 +1,6 @@
 # ESTADO MAESTRO DEL PROYECTO: IFCD0210 Open Workbench
 
-- **Última actualización:** 2026-12-13 (Sprint 0 + MVP 1 Core + CI Pipeline Completados)
+- **Última actualización:** 2026-12-16 (Guía de uso con pantallazos + servidor local sin dependencias)
 - **Repositorio Oficial:** `https://github.com` (Licencia MIT, Público)
 - **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench` (Aislado por SSH `github-cifo` + protocolo *Zero-Trace* en `D:\.ssh_portable`)
 
@@ -40,6 +40,9 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
   - `docs/02-skills-guias/02-arquitectura-frontend-explicada.md`
   - `docs/02-skills-guias/03-github-actions-ci-cd.md`
   - `docs/03-api-contract/openapi.yaml` (Contrato API 3.1 válido)
+  - `docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md` (arranque local, recorrido de los 4 módulos y solución de problemas, con pantallazos)
+- **Servidor local de desarrollo (`/scripts`):**
+  - `scripts/dev-server.mjs` (servidor estático nativo de Node.js, sin dependencias; `pnpm start` en `http://127.0.0.1:3000`).
 - **Reglas y Skills de IA (`/.ai`):**
   - `.ai/agents/CONTEXT_RULES.md` (8 reglas estrictas de arquitectura, seguridad y pedagogía)
   - `.ai/skills/ui-design-system.md` (Estética *Tactile Engineering Console* WCAG AAA)
