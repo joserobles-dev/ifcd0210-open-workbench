@@ -58,6 +58,7 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   - [ADR-000: Registro Vivo del Entorno, Herramientas y Versiones](docs/01-arquitectura-adr/000-entorno-y-versiones.md)
   - [ADR-001: Modernización del Stack frente al BOE (RD 1531/2011)](docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md)
   - [ADR-002: Adopción de OpenAPI 3.1 (Swagger) frente a WSDL/SOAP](docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md)
+  - [ADR-003: Briefing de arquitectura con IA, publicación en GitHub y evidencia verificable](docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md)
 - 📂 **Contrato API (`docs/03-api-contract/`):**
   - [Especificación OpenAPI 3.1.0 (`openapi.yaml`)](docs/03-api-contract/openapi.yaml)
 - 📂 **Reglas de IA y Calidad (`/.ai` y `/tests`):**

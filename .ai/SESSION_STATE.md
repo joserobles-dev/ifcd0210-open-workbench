@@ -1,6 +1,6 @@
 # ESTADO MAESTRO DEL PROYECTO: IFCD0210 Open Workbench
 
-- **Última actualización:** 2026-12-16 (Guía de uso con pantallazos + servidor local sin dependencias)
+- **Última actualización:** 2026-12-16 (ADR-003 propuesto + documento de contexto para la sesión de mañana)
 - **Repositorio Oficial:** `https://github.com` (Licencia MIT, Público)
 - **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench` (Aislado por SSH `github-cifo` + protocolo *Zero-Trace* en `D:\.ssh_portable`)
 
@@ -36,6 +36,7 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
   - `docs/01-arquitectura-adr/000-entorno-y-versiones.md` (Node v24.12.0, Docker 29.10.1, Git 2.39.2, pnpm 10)
   - `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` (Modernización frente al BOE 2011)
   - `docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md`
+  - `docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md` (ADR-003 propuesto: briefing guiado, encargos por fase, GitHub App y Evidence Ledger; prioridad P0)
   - `docs/02-skills-guias/01-git-multicuenta-portatil.md`
   - `docs/02-skills-guias/02-arquitectura-frontend-explicada.md`
   - `docs/02-skills-guias/03-github-actions-ci-cd.md`
@@ -46,6 +47,7 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
 - **Reglas y Skills de IA (`/.ai`):**
   - `.ai/agents/CONTEXT_RULES.md` (8 reglas estrictas de arquitectura, seguridad y pedagogía)
   - `.ai/skills/ui-design-system.md` (Estética *Tactile Engineering Console* WCAG AAA)
+  - `.ai/CONTEXTO_2026-12-16.md` (traspaso de la sesión: decisiones D1–D10, estado, agenda y guardrails para continuar sin código)
 - **Aplicación Frontend Funcional (`src/frontend/` - MVP 1 Completo):**
   - `index.html`, `css/` (`tokens.css`, `layout.css`, `components.css`, `print.css`), `i18n/` (`ca.json`, `es.json`, `en.json`).
   - `js/core/` (`sanitizer.js`, `storage.js`, `i18n-engine.js`) y `js/app.js`.
@@ -56,7 +58,17 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
 
 ---
 
-## 4. Próximos Pasos (A partir del inicio de curso el 15/12/2026)
+## 4. Continuidad y Prioridad P0 (Sesión 2026-12-16)
+
+- **Documento de traspaso:** `.ai/CONTEXTO_2026-12-16.md` (leer primero al reanudar).
+- **Decisión P0:** convertir el wizard en un briefing guiado y orientar toda la app a la evidencia profesional verificable y a la publicación en GitHub.
+- **Estado:** ADR-003 propuesto, documentación sin commitear; **no se ha tocado código**.
+- **Próxima sesión (Fase 0, sin código):** validar el ADR-003, congelar el contrato de prompt v1, definir `wizard_state_v2`, listar claves i18n, aprobar el wireframe de las tres pantallas y diseñar el arnés de evals.
+- **Guardrail:** no implementar hasta cerrar la Fase 0.
+
+---
+
+## 5. Próximos Pasos (A partir del inicio de curso el 15/12/2026)
 1. **Conectar contenido oficial del aula (MF0491_3):** Mapear los ejercicios y prácticas que pida el docente de UF1841, UF1842 y UF1843 dentro de nuestro flujo profesional (ramas Git, PRs, documentación y mejoras al MVP 1).
 2. **Ampliar Test Harnesses:** Añadir validación de esquema XSD para los XML exportados y pruebas unitarias de lógica de negocio (`sanitizer.js`, cálculo de *Match Score*).
 3. **Evolución Post-Módulo (Febrero 2027):** Migrar la capa visual a **React.js + TypeScript + PWA** (V1.5) manteniendo intacto el contrato OpenAPI, antes de arrancar el Backend en el MF0492_3.
