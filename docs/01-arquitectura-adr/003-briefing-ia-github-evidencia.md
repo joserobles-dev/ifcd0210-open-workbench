@@ -1,11 +1,13 @@
 # ADR-003: Briefing de arquitectura con IA, publicación en GitHub y evidencia profesional verificable
 
-- **Estado:** Propuesto (pendiente de validación docente antes de implementar).
-- **Fecha:** 2026-12-16.
+- **Estado:** Aceptado con cambios (validación de Fase 0, 2026-12-19). Pendiente de la firma final del docente.
+- **Fecha:** 2026-12-16 · **Última revisión:** 2026-12-19.
 - **Decisores:** Jose Robles (docente/arquitecto) y alumnado piloto.
 - **Prioridad:** **P0 — eje del MVP 1.1, MVP 1.5 y MVP 2.**
 - **Afecta a:** `src/frontend/js/modules/cloud-wizard.js`, `wizard_state`, módulo ATS, roadmap de MVP 2/MVP 3 y futura integración con la plataforma de empleo.
-- **Documentos relacionados:** [Análisis funcional por MVPs](../00-vision-negocio/01-analisis-funcional-mvp.md), [ADR-001: arquitectura y stack](001-arquitectura-y-stack-tecnologico.md), [Contrato OpenAPI](../03-api-contract/openapi.yaml), [Guía de uso](../04-guia-uso/01-como-arrancar-y-usar-la-app.md).
+- **Documentos relacionados:** [Fase 0 — diseño MVP 1.1](../05-diseno-mvp1.1/00-indice-y-decisiones.md), [Análisis funcional por MVPs](../00-vision-negocio/01-analisis-funcional-mvp.md), [ADR-001: arquitectura y stack](001-arquitectura-y-stack-tecnologico.md), [Contrato OpenAPI](../03-api-contract/openapi.yaml), [Guía de uso](../04-guia-uso/01-como-arrancar-y-usar-la-app.md).
+
+> **Cambios de la validación (2026-12-19):** numeración canónica de decisiones = tabla §3 de este ADR (el traspaso `.ai/CONTEXTO_2026-12-16.md` usaba otra); el flujo tiene **cuatro pantallas (0–3)**; `<usuarios>` es bloque de primer nivel; la calidad se compone por compromisos; proveedor por defecto en MVP 1.1 = ninguno (copiar/pegar). Detalle completo en [Fase 0](../05-diseno-mvp1.1/00-indice-y-decisiones.md).
 
 ---
 
@@ -17,7 +19,7 @@ La prioridad absoluta no es que el alumno “use IA”, sino que un recruiter pu
 
 Decisiones ya tomadas en este ADR:
 
-1. **Briefing guiado** en tres pantallas, no un formulario de dos campos.
+1. **Briefing guiado** en cuatro pantallas (0–3), no un formulario de dos campos.
 2. **Cuatro encargos por fase** (explorar, planificar, implementar, revisar), no un prompt gigante.
 3. **Copiar/pegar y descargar `.md`** en MVP 1; **sin claves API en el frontend**.
 4. **Idioma del prompt = idioma de la interfaz**, con términos técnicos estándar en inglés cuando corresponda.
@@ -86,6 +88,19 @@ La app no será un chatbot. Será el **sistema de registro** del trabajo del alu
 | D8 | ¿Integración con la plataforma de empleo? | **SSO + API + webhooks + consentimiento.** | Una sola identidad, datos minimizados y revocables. |
 | D9 | ¿Dónde se guardan las claves de IA? | **Nunca en `localStorage`.** Backend o memoria de sesión con advertencia. | Seguridad y evidencia creíble. |
 | D10 | ¿Qué se publica por defecto? | **Repositorio privado**; el alumno decide hacerlo público. | Privacidad y control del alumnado. |
+
+**Numeración canónica:** las D1–D10 de esta tabla son la referencia oficial. El traspaso `.ai/CONTEXTO_2026-12-16.md` usaba otra numeración para algunas de las mismas decisiones; la tabla de equivalencias está en [00-indice-y-decisiones.md §2](../05-diseno-mvp1.1/00-indice-y-decisiones.md).
+
+**Decisiones de validación (2026-12-19):**
+
+| ID | Decisión | Resolución |
+| :--- | :--- | :--- |
+| V1 | Estado del ADR | Aceptado con cambios; pendiente de firma final del docente. |
+| V2 | Proveedor por defecto del aula en MVP 1.1 | **Ninguno:** copiar/pegar en la IA del alumno. El adaptador real es MVP 2. |
+| V3 | Idioma del prompt | Idioma de la interfaz, sin selector extra (confirma D4). |
+| V4 | Número de pantallas | Cuatro (0–3); las “tres pantallas de briefing” son 0–2 y la 3 es la entrega. |
+| V5 | Parametrización del contrato | Un texto por bloque/fase/idioma; XML y Markdown se derivan del mismo contenido. |
+| V6 | Ubicación de entregables | `docs/05-diseno-mvp1.1/`. |
 
 ---
 
@@ -191,7 +206,9 @@ Nunca debe decir “candidato perfecto” ni inventar experiencia.
 6. **Todo se puede deshacer.** El miedo a romper algo bloquea el aprendizaje.
 7. **La IA no es el producto.** El producto es el criterio del alumno.
 
-### 5.2. Flujo de tres pantallas
+### 5.2. Flujo de cuatro pantallas (0–3)
+
+Las pantallas 0–2 forman el **briefing** propiamente dicho; la pantalla 3 es la **entrega** (el encargo para la IA). Wireframe y estados en [04-wireframe-pantallas.md](../05-diseno-mvp1.1/04-wireframe-pantallas.md).
 
 #### Pantalla 0 — Punto de partida
 
@@ -205,7 +222,7 @@ Nunca debe decir “candidato perfecto” ni inventar experiencia.
 - **Problema en una frase:** “¿Qué dolor o necesidad resuelve?”
 - **Usuarios:** alumnado, profesorado, empresas, público.
 - **Tres acciones clave:** “ver”, “filtrar”, “apuntarse”.
-- **Qué queda fuera:** campo obligatorio para evitar el alcance infinito.
+- **Qué queda fuera:** hay que responder, pero «No lo sé todavía» es una respuesta válida: se pide a la IA que pregunte en lugar de inventar. Evita el alcance infinito.
 - **Plazo o sprint.**
 - Ayuda contextual: “Si no lo sabes, escribe lo que te gustaría conseguir; la IA te ayudará a concretarlo”.
 
@@ -242,7 +259,7 @@ Nunca debe decir “candidato perfecto” ni inventar experiencia.
 
 - WCAG 2.2 AAA, foco visible, navegación por teclado, sin dependencia del color.
 - `aria-live` para la vista previa y los mensajes de validación.
-- Estado versionado: `wizard_state_v2`, con migración desde `wizard_state`.
+- Estado versionado: `wizard_state_v2`, con migración desde `wizard_state` ([esquema completo](../05-diseno-mvp1.1/02-wizard-state-v2.md)).
 - i18n completo en CA/ES/EN; ninguna cadena hardcodeada.
 - CSP intacta: sin estilos ni scripts inline.
 
@@ -267,67 +284,71 @@ Nunca debe decir “candidato perfecto” ni inventar experiencia.
 | Verificación | `<verificacion>` | “Cómo lo revisamos” |
 | Registro de IA | `<registro_ia>` | “La trazabilidad” |
 
-### 6.2. Esqueleto
+> `<usuarios>` es un bloque de primer nivel (en el borrador inicial estaba dentro de `<contexto>`). El contrato congelado, los textos CA/ES/EN de cada fase, los fallbacks y las invariantes están en [01-contrato-prompt-v1.md](../05-diseno-mvp1.1/01-contrato-prompt-v1.md).
+
+### 6.2. Esqueleto (contrato `prompt-contract-v1`, congelado 2026-12-19)
 
 ```xml
 <rol>
-  Actúa como arquitecto web senior y mentor de una persona que empieza.
-  Tu trabajo es ayudarme a decidir, no sustituir mi criterio.
+{{rol}}
 </rol>
 
 <contexto>
-  Proyecto: {{nombre}}.
-  Problema: {{problema}}.
-  Usuarios: {{usuarios}}.
-  Fase: {{fase}}.
+{{ctx_proyecto}}: {{nombre}}
+{{ctx_tipo}}: {{tipo_proyecto}}
+{{ctx_problema}}: {{problema}}
+{{ctx_plazo}}: {{plazo}}
+{{ctx_fase}}: {{fase}} — {{objetivo_fase}}
 </contexto>
 
+<usuarios>
+{{usuarios}}
+</usuarios>
+
 <alcance>
-  <incluye>{{incluye}}</incluye>
-  <excluye>{{excluye}}</excluye>
+{{alcance_incluye}} {{incluye}}
+{{alcance_excluye}} {{excluye}}
 </alcance>
 
 <requisitos>
-  {{requisitos_funcionales}}
+{{requisitos_funcionales}}
 </requisitos>
 
 <calidad>
-  WCAG 2.2 AAA, OWASP Top 10, Zero-PII, responsive y rendimiento razonable.
-  {{requisitos_no_funcionales}}
+{{calidad}}
+{{requisitos_no_funcionales}}
 </calidad>
 
 <restricciones>
-  {{stack}}.
-  Sin dependencias nuevas sin justificarlo.
-  Sin secretos ni datos personales en el código.
+{{stack}}
+{{restricciones_reglas}}
 </restricciones>
 
 <proceso>
-  1. Antes de escribir código, hazme las preguntas necesarias.
-  2. Propón un plan y la estructura de archivos.
-  3. Espera mi aprobación.
-  4. Implementa en pasos pequeños.
-  5. Verifica contra los criterios de aceptación.
+{{proceso_fase}}
 </proceso>
 
 <formato>
-  {{formato_salida}}
+{{formato_fase}}
 </formato>
 
 <criterios>
-  {{criterios_de_aceptacion}}
+{{criterios_de_aceptacion}}
 </criterios>
 
 <verificacion>
-  {{comandos_y_validadores}}
+{{verificacion_base}}
+{{evidencias}}
 </verificacion>
 
 <registro_ia>
-  Modelo, fecha, prompt y resumen de lo aceptado, cambiado o rechazado.
+{{registro_ia}}
 </registro_ia>
 ```
 
-Para modelos que no interpretan XML, el mismo contrato se genera con encabezados Markdown (`## Rol`, `## Contexto`, etc.).
+`<calidad>` incluye siempre accesibilidad, seguridad y privacidad (no negociables); rendimiento y adaptabilidad se añaden si están activos en `quality.preset`.
+
+Para modelos que no interpretan XML (ChatGPT, Gemini, Copilot, otra), el mismo contrato se genera con encabezados Markdown (`## Rol`, `## Contexto`, etc.) y contenido idéntico. Claude usa XML por defecto.
 
 ### 6.3. Un encargo por fase
 
@@ -659,24 +680,27 @@ Rúbrica (0–2 por criterio):
 - No pide ni expone secretos.
 - Explica el siguiente paso en lenguaje llano.
 
-**Umbral:** 12/14 para aprobar. Se ejecutan antes y después de cada cambio del contrato de prompt.
+**Umbral:** 12/14 para aprobar. Se ejecutan antes y después de cada cambio del contrato de prompt. Un 0 en el criterio de accesibilidad/seguridad/privacidad o en el de secretos es NO APTO aunque se llegue a 12. Arnés completo (A1–A14 deterministas + E1–E5 manuales, variantes de formato y plantilla de registro) en [05-arnes-evals.md](../05-diseno-mvp1.1/05-arnes-evals.md).
 
 ---
 
 ## 12. Roadmap y criterios de aceptación
 
-### Fase 0 — Diseño (esta entrega)
+### Fase 0 — Diseño (cerrada el 2026-12-19)
 
-- [x] ADR con decisiones.
-- [x] Especificación de las tres pantallas.
-- [x] Contrato de prompt v1.
-- [x] Cinco briefs de prueba y rúbrica.
-- [ ] Validación docente.
+- [x] ADR con decisiones y numeración unificada (Aceptado con cambios).
+- [x] [Wireframe de las cuatro pantallas (0–3)](../05-diseno-mvp1.1/04-wireframe-pantallas.md).
+- [x] [Contrato `prompt-contract-v1` congelado](../05-diseno-mvp1.1/01-contrato-prompt-v1.md).
+- [x] [Esquema `wizard_state_v2` y migración](../05-diseno-mvp1.1/02-wizard-state-v2.md).
+- [x] [Claves i18n CA/ES/EN y microcopy](../05-diseno-mvp1.1/03-claves-i18n.md).
+- [x] [Cinco briefs de prueba, rúbrica y arnés de evals](../05-diseno-mvp1.1/05-arnes-evals.md).
+- [x] [Criterios de aceptación del MVP 1.1](../05-diseno-mvp1.1/00-indice-y-decisiones.md).
+- [ ] Firma final del docente.
 
 ### Fase 1 — MVP 1.1: Briefing
 
-- Sustituir el formulario actual por el flujo de tres pantallas.
-- Generar prompt estructurado y cuatro fases.
+- Sustituir el formulario actual por el flujo de cuatro pantallas (0–3).
+- Generar el prompt estructurado con 12 bloques y cuatro fases (contrato v1).
 - Copiar, descargar `.md`, guardar en dossier.
 - Migrar `wizard_state`.
 - i18n CA/ES/EN.
@@ -720,12 +744,16 @@ Rúbrica (0–2 por criterio):
 
 ---
 
-## 14. Decisiones abiertas (mínimas)
+## 14. Decisiones abiertas
 
-1. **Proveedor por defecto del aula:** Gemini free o Ollama local. Recomendación: Ollama para privacidad; Gemini para equipos sin hardware.
-2. **Repo privado o público por defecto:** privado, con opción de publicar.
-3. **Verificación docente:** revisión por muestreo + pregunta oral aleatoria.
-4. **Contrato de la plataforma externa:** falta su OpenAPI; se definirá en la fase 4.
+1. **Verificación docente** (muestreo, oral aleatoria o ambas). Recomendación: ambas. No bloquea el MVP 1.1.
+2. **Contrato de la plataforma externa:** falta su OpenAPI; se definirá en la fase 4.
+3. **Umbral de evidencias para la vista de recruiter:** se fija en Fase 3.
+
+Resueltas el 2026-12-19:
+
+- **Proveedor por defecto del aula en MVP 1.1:** ninguno; copiar/pegar en la IA del alumno (el adaptador real es MVP 2). Ver decisión V2 en §3.
+- **Repositorio por defecto:** privado, con opción de publicar (D10).
 
 ---
 
@@ -746,7 +774,20 @@ Rúbrica (0–2 por criterio):
 
 ---
 
-## 16. Conclusión
+## 16. Documentos de diseño del MVP 1.1 (Fase 0)
+
+| Documento | Contenido |
+| :--- | :--- |
+| [00 — Índice, decisiones y criterios de aceptación](../05-diseno-mvp1.1/00-indice-y-decisiones.md) | Numeración canónica, decisiones V1–V6, CA-1…CA-12 y checklist. |
+| [01 — Contrato `prompt-contract-v1`](../05-diseno-mvp1.1/01-contrato-prompt-v1.md) | 12 bloques, esqueleto XML congelado, variante Markdown, encargos por fase y fallbacks. |
+| [02 — `wizard_state_v2`](../05-diseno-mvp1.1/02-wizard-state-v2.md) | Campos, enums, defaults, validación, Zero-PII, migración v1 → v2 y fixtures. |
+| [03 — Claves i18n CA/ES/EN](../05-diseno-mvp1.1/03-claves-i18n.md) | Lista completa de claves, microcopy y deprecaciones. |
+| [04 — Wireframe de pantallas 0–3](../05-diseno-mvp1.1/04-wireframe-pantallas.md) | Jerarquía, estados, teclado, `aria-live` y responsive. |
+| [05 — Arnés de evals](../05-diseno-mvp1.1/05-arnes-evals.md) | A1–A14 deterministas, E1–E5 con IA, rúbrica 0–2 y plantilla de registro. |
+
+---
+
+## 17. Conclusión
 
 La app no debe competir con una IA. Debe ser el lugar donde el alumno **decide, documenta, publica y demuestra**. La IA acelera la ejecución; la evidencia demuestra el criterio.
 

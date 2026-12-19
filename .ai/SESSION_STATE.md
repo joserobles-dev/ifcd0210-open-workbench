@@ -1,6 +1,6 @@
 # ESTADO MAESTRO DEL PROYECTO: IFCD0210 Open Workbench
 
-- **Última actualización:** 2026-12-16 (ADR-003 propuesto + documento de contexto para la sesión de mañana)
+- **Última actualización:** 2026-12-19 (ADR-003 aceptado con cambios + paquete de diseño Fase 0 del MVP 1.1)
 - **Repositorio Oficial:** `https://github.com` (Licencia MIT, Público)
 - **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench` (Aislado por SSH `github-cifo` + protocolo *Zero-Trace* en `D:\.ssh_portable`)
 
@@ -36,7 +36,8 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
   - `docs/01-arquitectura-adr/000-entorno-y-versiones.md` (Node v24.12.0, Docker 29.10.1, Git 2.39.2, pnpm 10)
   - `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` (Modernización frente al BOE 2011)
   - `docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md`
-  - `docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md` (ADR-003 propuesto: briefing guiado, encargos por fase, GitHub App y Evidence Ledger; prioridad P0)
+  - `docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md` (ADR-003 aceptado con cambios: briefing guiado, encargos por fase, GitHub App y Evidence Ledger; prioridad P0)
+  - `docs/05-diseno-mvp1.1/` (Fase 0 del MVP 1.1: índice y criterios de aceptación, contrato `prompt-contract-v1`, `wizard_state_v2`, claves i18n, wireframe 0–3 y arnés de evals)
   - `docs/02-skills-guias/01-git-multicuenta-portatil.md`
   - `docs/02-skills-guias/02-arquitectura-frontend-explicada.md`
   - `docs/02-skills-guias/03-github-actions-ci-cd.md`
@@ -58,13 +59,14 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
 
 ---
 
-## 4. Continuidad y Prioridad P0 (Sesión 2026-12-16)
+## 4. Continuidad y Prioridad P0 (Sesión 2026-12-19)
 
-- **Documento de traspaso:** `.ai/CONTEXTO_2026-12-16.md` (leer primero al reanudar).
+- **Documento de traspaso anterior:** `.ai/CONTEXTO_2026-12-16.md`.
 - **Decisión P0:** convertir el wizard en un briefing guiado y orientar toda la app a la evidencia profesional verificable y a la publicación en GitHub.
-- **Estado:** ADR-003 propuesto, documentación sin commitear; **no se ha tocado código**.
-- **Próxima sesión (Fase 0, sin código):** validar el ADR-003, congelar el contrato de prompt v1, definir `wizard_state_v2`, listar claves i18n, aprobar el wireframe de las tres pantallas y diseñar el arnés de evals.
-- **Guardrail:** no implementar hasta cerrar la Fase 0.
+- **Estado:** ADR-003 **aceptado con cambios** y Fase 0 (diseño) cerrada documentalmente en `docs/05-diseno-mvp1.1/`. **No se ha tocado código de producción.**
+- **Decisiones de validación:** proveedor por defecto del aula en MVP 1.1 = ninguno (copiar/pegar); prompt en el idioma de la interfaz; flujo de 4 pantallas (0–3); contrato parametrizado por bloques.
+- **Próxima sesión (Fase 1, con código tras firma del docente):** implementar `wizard_state_v2` + migración, motor de `prompt-contract-v1`, pantallas 0–3, i18n y arnés de evals (A deterministas en CI + E manuales).
+- **Guardrail:** no implementar hasta la firma final del docente sobre el paquete de Fase 0.
 
 ---
 

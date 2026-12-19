@@ -59,6 +59,9 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   - [ADR-001: Modernización del Stack frente al BOE (RD 1531/2011)](docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md)
   - [ADR-002: Adopción de OpenAPI 3.1 (Swagger) frente a WSDL/SOAP](docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md)
   - [ADR-003: Briefing de arquitectura con IA, publicación en GitHub y evidencia verificable](docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md)
+- 📂 **Diseño del MVP 1.1 — Fase 0 (`docs/05-diseno-mvp1.1/`):**
+  - [Índice, decisiones canónicas y criterios de aceptación](docs/05-diseno-mvp1.1/00-indice-y-decisiones.md)
+  - [Contrato `prompt-contract-v1`](docs/05-diseno-mvp1.1/01-contrato-prompt-v1.md) · [`wizard_state_v2`](docs/05-diseno-mvp1.1/02-wizard-state-v2.md) · [claves i18n CA/ES/EN](docs/05-diseno-mvp1.1/03-claves-i18n.md) · [wireframe de pantallas 0–3](docs/05-diseno-mvp1.1/04-wireframe-pantallas.md) · [arnés de evals](docs/05-diseno-mvp1.1/05-arnes-evals.md)
 - 📂 **Contrato API (`docs/03-api-contract/`):**
   - [Especificación OpenAPI 3.1.0 (`openapi.yaml`)](docs/03-api-contract/openapi.yaml)
 - 📂 **Reglas de IA y Calidad (`/.ai` y `/tests`):**
