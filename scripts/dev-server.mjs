@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Servidor estático mínimo para el MVP 1 (sin dependencias externas).
+ * Servidor estático mínimo para el MVP 1.1 (sin dependencias externas).
  *
  * La aplicación usa módulos ES (`<script type="module">`), `fetch()` para los
  * diccionarios i18n y `localStorage`. Los navegadores bloquean todo eso cuando
@@ -101,7 +101,7 @@ server.on('error', (error) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log('\n🛠️  IFCD0210 Open Workbench (MVP 1 - solo frontend)');
+  console.log('\n🛠️  IFCD0210 Open Workbench (MVP 1.1 - solo frontend)');
   console.log(`   Servidor local: http://${HOST}:${PORT}`);
   console.log('   Pulsa Ctrl+C para detenerlo.\n');
 });
