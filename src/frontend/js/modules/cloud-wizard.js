@@ -834,7 +834,7 @@ export function renderCloudWizard(container, i18n, identity) {
         <p id="brief-stale-note" class="s-field-warn" role="status" hidden>${esc(
           t('brief_s3_stale_note')
         )}</p>
-        <pre id="brief-prompt-preview" class="prompt-output-box" tabindex="0"
+        <pre id="brief-prompt-preview" class="prompt-output-box" role="region" tabindex="0"
           aria-labelledby="brief-preview-heading" aria-describedby="brief-preview-help"></pre>
         <div class="s-preview-notes">${blockNotes}</div>
       </div>

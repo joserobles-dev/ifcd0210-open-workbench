@@ -143,6 +143,7 @@ body {
 .main-workspace {
   padding: 1.5rem 2rem;
   max-width: 960px;
+  min-width: 0;
 }
 
 .panel-card {
@@ -176,6 +177,8 @@ body {
   border: var(--border-width) solid var(--border-subtle);
   border-radius: var(--radius-sm);
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 /* Pie de página Legal (Zero-PII y AS-IS) */
