@@ -1,6 +1,6 @@
 # ESTADO MAESTRO DEL PROYECTO: IFCD0210 Open Workbench
 
-- **Última actualización:** 2026-12-19 (Fase 0 commiteada + paso 1–2 de Fase 1: núcleo `wizard_state_v2`, motor `prompt-contract-v1` y arnés determinista A1–A14 en verde)
+- **Última actualización:** 2026-12-19 (Fase 0 commiteada + pasos 1–3 de Fase 1: núcleo `wizard_state_v2`, motor `prompt-contract-v1`, UI de pantallas 0–3, i18n 356 claves y CSS en verde)
 - **Repositorio Oficial:** `https://github.com` (Licencia MIT, Público)
 - **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench` (Aislado por SSH `github-cifo` + protocolo *Zero-Trace* en `D:\.ssh_portable`)
 
@@ -49,13 +49,13 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
   - `.ai/agents/CONTEXT_RULES.md` (8 reglas estrictas de arquitectura, seguridad y pedagogía)
   - `.ai/skills/ui-design-system.md` (Estética *Tactile Engineering Console* WCAG AAA)
   - `.ai/CONTEXTO_2026-12-16.md` (traspaso de la sesión: decisiones D1–D10, estado, agenda y guardrails para continuar sin código)
-  - `.ai/CONTEXTO_2026-12-19.md` (traspaso de la sesión: Fase 0 commiteada, paso 1–2 implementado, pendiente UI 0–3 y evals manuales)
+  - `.ai/CONTEXTO_2026-12-19.md` (traspaso de la sesión: Fase 0 commiteada, pasos 1–3 implementados —núcleo, contrato, i18n 356 claves y UI 0–3— y pendientes de revisión manual/evals)
 - **Aplicación Frontend Funcional (`src/frontend/` - MVP 1 Completo):**
   - `index.html`, `css/` (`tokens.css`, `layout.css`, `components.css`, `print.css`), `i18n/` (`ca.json`, `es.json`, `en.json`).
   - `js/core/` (`sanitizer.js`, `storage.js`, `i18n-engine.js`, `wizard-state.js` [`wizard_state_v2`], `prompt-contract-v1.js`) y `js/app.js`.
-  - `js/modules/`: `identity.js` (Zero-PII), `cloud-wizard.js` (aún UI del MVP 1; pendiente reescribir pantallas 0–3 del briefing MVP 1.1), `scrum-kanban.js` (Tablero 4 columnas + Releases), `change-request.js` (Triángulo de hierro + exportación XML), `ats-radar.js` (Buscador facetado + Match Score en tiempo real).
+  - `js/modules/`: `identity.js` (Zero-PII), `cloud-wizard.js` (briefing MVP 1.1 con pantallas 0–3: stepper, modo persona/arquitecto, validación accesible, vista previa XML/Markdown, copiar/descargar/guardar dossier, registro IA y migración v1→v2), `scrum-kanban.js` (Tablero 4 columnas + Releases), `change-request.js` (Triángulo de hierro + exportación XML), `ats-radar.js` (Buscador facetado + Match Score en tiempo real).
 - **Calidad y DevOps (`/tests` y `/.github`):**
-  - `tests/harnesses/run-all.mjs` (ejecutor único de `pnpm test`), `tests/harnesses/audit-frontend.mjs` (auditoría i18n/CSP/semántica, 21 pruebas) y `tests/harnesses/test-core.mjs` (núcleo y contrato: A1–A14 + normalización/PII/migración, 20 pruebas). `pnpm test` en verde (41 pruebas).
+  - `tests/harnesses/run-all.mjs` (ejecutor único de `pnpm test`), `tests/harnesses/audit-frontend.mjs` (auditoría i18n/CSP/semántica, 21 pruebas) y `tests/harnesses/test-core.mjs` (núcleo y contrato: A1–A14 + normalización/PII/migración, 20 pruebas). `pnpm test` en verde (41 pruebas); smoke UI externo en Chrome headless 96/96 (script temporal fuera del repo).
   - `.github/workflows/ci.yml` (Pipeline CI activo y en verde `✅` en cada push a `main`).
 
 ---
@@ -67,9 +67,11 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
 - **Commits locales (sin push):**
   - `1d65c4b` — `docs(adr): fase 0 mvp 1.1 - diseno, contrato prompt y evals` (paquete documental de Fase 0 + ADR-003 aceptado con cambios + README + SESSION_STATE).
   - `078e8da` — `feat(core): wizard_state_v2 y prompt-contract-v1 con arnes de tests` (núcleo puro, motor de contrato, 65 claves de contrato + 16 auxiliares en CA/ES/EN = 188 claves/idioma, `run-all.mjs` + `test-core.mjs`, `package.json` con `"type":"module"`, corrección A7 en `05-arnes-evals.md`).
-- **Estado:** Fase 0 commiteada y **pasos 1–2 de Fase 1 hechos** (`pnpm test` en verde: 21 auditoría + 20 núcleo; A1–A14 pasan). Pendiente pasos 3+ (UI y evals manuales); la UI `cloud-wizard.js` sigue siendo la del MVP 1.
-- **Decisiones de validación:** proveedor por defecto del aula en MVP 1.1 = ninguno (copiar/pegar); prompt en el idioma de la interfaz; flujo de 4 pantallas (0–3); contrato parametrizado por bloques; calidad `a11y/security/privacy` bloqueadas; `outOfScopeSkipped` evita texto centinela.
-- **Pendiente siguiente sesión:** según `.ai/CONTEXTO_2026-12-19.md` §5: (1) claves i18n UI restantes de `03-claves-i18n.md` (incl. `prompt_blk_*_hint`, `help_quality_perf`, `help_quality_responsive`, `nav_wizard`), (2) UI pantallas 0–3 en `cloud-wizard.js` + `app.js`/`index.html` (corregir `</strong>` huérfano línea 93) con migración v1→v2 vía `StorageRepository` clave `wizard_state_v2`, (3) evals manuales E1–E5 + variantes. **No hacer push salvo petición del usuario.**
+  - `8403d01` — `docs(ai): traspaso de sesion 2026-12-19 y estado actualizado`.
+  - `6ada59b` — `feat(ui): briefing guiado mvp 1.1 con pantallas 0-3 e i18n completo` (i18n a 356 claves/idioma, `cloud-wizard.js` reescrito, estilos `s-*`/`sr-only` en `components.css`, corrección del `</strong>` huérfano en `index.html`).
+- **Estado:** Fase 0 commiteada y **pasos 1–3 de Fase 1 hechos** (`pnpm test` en verde: 21 auditoría + 20 núcleo; A1–A14 pasan; smoke UI headless 96/96 fuera del repo). Pendientes: revisión manual de WCAG/teclado/CSP/impresión, evals manuales E1–E5 (+ E2-MD/E3-EN) y firma final del docente.
+- **Decisiones de validación:** proveedor por defecto del aula en MVP 1.1 = ninguno (copiar/pegar); prompt en el idioma de la interfaz; flujo de 4 pantallas (0–3); contrato parametrizado por bloques; calidad `a11y/security/privacy` bloqueadas; `outOfScopeSkipped` evita texto centinela; Zero-PII también bloquea el guardado; límite duro 20 KB; registro IA máx. 200.
+- **Pendiente siguiente sesión:** según `.ai/CONTEXTO_2026-12-19.md` §5: (1) revisión manual en navegador real (teclado, foco, contraste, zoom, print, CSP) y flujo real de portapapeles/descarga, (2) ejecutar y registrar evals manuales E1–E5 + E2-MD/E3-EN con umbral 12/14 (C3/C6 ≠ 0), (3) opcional: harness DOM/estático adicional y detección explícita de JSON corrupto en `StorageRepository`, (4) no borrar claves i18n deprecadas hasta confirmar que no se referencian. **No hacer push salvo petición del usuario.**
 - **Guardrails:** no claves/tokens en `localStorage`; Zero-PII; CSP sin inline; WCAG 2.2 AAA; sincronía i18n CA/ES/EN; pendiente firma final del docente sobre el paquete de Fase 0 (el usuario ya autorizó avanzar con el núcleo).
 
 ---
