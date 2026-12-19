@@ -1,11 +1,12 @@
 {
   "name": "ifcd0210-open-workbench",
   "version": "0.1.0-mvp1",
+  "type": "module",
   "private": true,
   "packageManager": "pnpm@10.0.0",
   "description": "Ecosistema Open Source y simulador empresarial para el Certificado Profesional IFCD0210",
   "scripts": {
-    "test": "node tests/harnesses/audit-frontend.mjs",
+    "test": "node tests/harnesses/run-all.mjs",
     "start": "node scripts/dev-server.mjs"
   },
   "license": "MIT"

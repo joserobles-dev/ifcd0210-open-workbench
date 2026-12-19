@@ -45,7 +45,7 @@ Todas se ejecutan sin red. El arnés de Fase 1 debe poder lanzarlas contra el mo
 | A4 | Fallbacks de “no lo sé” | F1, `explore`, `ca` | Aparecen `prompt_fallback_*` en usuarios, acciones, alcance, plazo, criterios y calidad extra. |
 | A5 | Escapado de contenido | Estado con nombre `A < B & C > D` | El texto aparece como `A &lt; B &amp; C &gt; D`; el XML sigue siendo válido. |
 | A6 | Bloqueo de PII | Estado con `problem: "correo ana@ejemplo.com"` | El generador rechaza con aviso `brief_err_pii`; no se genera texto con el dato. |
-| A7 | Las 4 fases cambian proceso, formato y prohibición | F2, 4 fases, `ca` | Mismo `<contexto>`/`<usuarios>`; `<proceso>`, `<formato>` y prohibición distintos y correctos por fase. |
+| A7 | Las 4 fases cambian proceso, formato y prohibición | F2, 4 fases, `ca` | Mismo `<usuarios>` y mismas 4 primeras líneas de `<contexto>` (proyecto, tipo, problema, plazo); la línea de fase cambia de objetivo. `<proceso>`, `<formato>` y prohibición distintos y correctos por fase. |
 | A8 | Formato por defecto por herramienta | F2, `ca` | `claude` → XML; `chatgpt`, `gemini`, `copilot`, `other` → Markdown. |
 | A9 | Idioma del prompt | F2, `explore`, `ca` / `es` / `en` | Texto fijo y etiquetas Markdown en el idioma activo; sin mezclar idiomas. |
 | A10 | Determinismo | F3, `plan`, `ca`, dos ejecuciones | Mismo texto y mismo `lastHash`. |
