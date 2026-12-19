@@ -7,6 +7,7 @@
   "description": "Ecosistema Open Source y simulador empresarial para el Certificado Profesional IFCD0210",
   "scripts": {
     "test": "node tests/harnesses/run-all.mjs",
+    "audit:ui": "node tests/harnesses/ui-audit.mjs",
     "start": "node scripts/dev-server.mjs"
   },
   "license": "MIT"

@@ -177,6 +177,9 @@ Ejemplo de tabla que se rellenará en Fase 1 (hoy vacía a propósito):
 | — | prompt-contract-v1 | — | — | — | — | — | — | — | — | — | — | — |
 
 > Los resultados reales se guardarán en `docs/05-diseno-mvp1.1/resultados/` o en el lugar que decida el docente al iniciar Fase 1. No se inventan resultados en Fase 0.
+>
+> **Paquete preparado (2026-12-19):** prompts generados de las 7 ejecuciones y plantilla vacía en [`resultados/evals/LEEME.md`](resultados/evals/LEEME.md). Sigue **pendiente de ejecución real con IA**.
+> **Auditoría de UI (2026-12-19):** [`resultados/2026-12-19-auditoria-ui.md`](resultados/2026-12-19-auditoria-ui.md) (66/66 en Chrome headless con `pnpm audit:ui`).
 
 ---
 
