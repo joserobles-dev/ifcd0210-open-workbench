@@ -20,7 +20,7 @@ El currículo oficial del certificado **IFCD0210** (BOE, 2011) establece bases s
 
 ---
 
-## 🚀 Cómo arrancar la aplicación (MVP 1)
+## 🚀 Cómo arrancar la aplicación (MVP 1.1)
 
 > ⚠️ **No abras `src/frontend/index.html` con doble clic.** La aplicación usa módulos ES y `fetch()`, y el navegador los bloquea bajo `file://`. Hay que servirla por HTTP.
 
@@ -34,9 +34,18 @@ pnpm start
 
 Si el puerto 3000 está ocupado: `$env:PORT=8080; pnpm start` (PowerShell).
 
-![Pantalla inicial del MVP 1](docs/04-guia-uso/img/01-wizard.png)
+![Pantalla inicial del briefing (MVP 1.1)](docs/04-guia-uso/img/01-wizard.png)
 
-📖 **Guía completa con pantallazos, recorrido por los 4 módulos, diagnóstico de errores y alternativas de arranque:** [Cómo arrancar y usar la aplicación](docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md).
+📖 **Guía completa con pantallazos, recorrido por el briefing guiado (pantallas 0–3) y los módulos heredados 02–04, diagnóstico de errores y alternativas de arranque:** [Cómo arrancar y usar la aplicación](docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md).
+
+### Qué trae el MVP 1.1
+
+- **Módulo 01 — Briefing profesional (pantallas 0–3):** perfil de partida, encargo (problema, usuarios, acciones clave, fuera de alcance y plazo), listón de calidad y entrega lista para pegar en la IA.
+- **Contrato `prompt-contract-v1`:** 12 bloques y 4 fases (explorar, planificar, implementar, revisar) en XML o Markdown, generado en el idioma de la interfaz (CA / ES / EN) y con hash FNV-1a para detectar cambios.
+- **Entrega sin backend:** vista previa, copiar al portapapeles, descargar `.md`, guardar en el dossier del navegador y registro de uso de la IA (resultado y nota, hasta 200 entradas).
+- **Privacidad y estado:** `wizard_state_v2` con detección de PII al validar y al guardar, límite de 20 KB y migración automática desde `wizard_state` v1 **sin borrar ni modificar** la v1.
+- **Verificación:** `pnpm test` (41 pruebas: 21 auditoría + 20 núcleo) y `pnpm audit:ui` (66/66 en Chrome headless + axe-core 4.14.1; requiere Chrome y `axe.min.js`, ver [arnés de UI](docs/05-diseno-mvp1.1/resultados/2026-12-19-auditoria-ui.md)).
+- **Pendiente honesto:** las evals con IA real (E1–E5 + variantes E2-MD / E3-EN) están preparadas pero **no ejecutadas**; ver [paquete de evals](docs/05-diseno-mvp1.1/resultados/evals/LEEME.md).
 
 ---
 
@@ -51,7 +60,7 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   4. [Guía Narrativa (Parte 1): De Cero Absoluto a tu Primer Proyecto Web Profesional](docs/02-skills-guias/04-guia-principiantes-parte-1-historia.md)
   5. [Guía Narrativa (Parte 2): Diccionario de Ingeniería Traducido a la Vida Real](docs/02-skills-guias/05-guia-principiantes-parte-2-diccionario-empresa.md)
 - 📂 **Guía de Uso de la Aplicación (`docs/04-guia-uso/`):**
-  - [Cómo arrancar y recorrer la app (MVP 1), con pantallazos y solución de problemas](docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md)
+  - [Cómo arrancar y recorrer la app (MVP 1.1), con pantallazos y solución de problemas](docs/04-guia-uso/01-como-arrancar-y-usar-la-app.md)
 - 📂 **Visión y Análisis Funcional (`docs/00-vision-negocio/`):**
   - [Análisis Funcional, Alcance por MVPs y Privacidad Zero-PII](docs/00-vision-negocio/01-analisis-funcional-mvp.md)
 - 📂 **Decisiones de Arquitectura (`docs/01-arquitectura-adr/`):**
@@ -62,18 +71,22 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
 - 📂 **Diseño del MVP 1.1 — Fase 0 (`docs/05-diseno-mvp1.1/`):**
   - [Índice, decisiones canónicas y criterios de aceptación](docs/05-diseno-mvp1.1/00-indice-y-decisiones.md)
   - [Contrato `prompt-contract-v1`](docs/05-diseno-mvp1.1/01-contrato-prompt-v1.md) · [`wizard_state_v2`](docs/05-diseno-mvp1.1/02-wizard-state-v2.md) · [claves i18n CA/ES/EN](docs/05-diseno-mvp1.1/03-claves-i18n.md) · [wireframe de pantallas 0–3](docs/05-diseno-mvp1.1/04-wireframe-pantallas.md) · [arnés de evals](docs/05-diseno-mvp1.1/05-arnes-evals.md)
+- 📂 **Resultados y verificación del MVP 1.1 (`docs/05-diseno-mvp1.1/resultados/`):**
+  - [Auditoría real de UI (2026-12-19)](docs/05-diseno-mvp1.1/resultados/2026-12-19-auditoria-ui.md): método, 66/66, defectos corregidos y límites.
+  - [Paquete de ejecución de evals con IA](docs/05-diseno-mvp1.1/resultados/evals/LEEME.md): prompts E1–E5 + variantes y plantilla vacía (pendiente de ejecución real).
 - 📂 **Contrato API (`docs/03-api-contract/`):**
   - [Especificación OpenAPI 3.1.0 (`openapi.yaml`)](docs/03-api-contract/openapi.yaml)
 - 📂 **Reglas de IA y Calidad (`/.ai` y `/tests`):**
   - [Reglas de Contexto para Agentes IA](.ai/agents/CONTEXT_RULES.md) y [Sistema de Diseño WCAG AAA](.ai/skills/ui-design-system.md).
-  - Arnés de auditoría automática en `tests/harnesses/audit-frontend.mjs` (`pnpm test`).
+  - Arnés de auditoría automática en `tests/harnesses/run-all.mjs` (`pnpm test`): `audit-frontend.mjs` (21) + `test-core.mjs` (20, casos A1–A14 y núcleo). La auditoría real de UI es `tests/harnesses/ui-audit.mjs` (`pnpm audit:ui`, fuera de `pnpm test` porque necesita Chrome + axe-core).
 
 ---
 
 ## 🛡️ Seguridad y Privacidad por Diseño (OWASP + RGPD/LOPDGDD)
 
-- **Anonimato Radical (Zero-PII):** No se solicitan ni almacenan datos personales identificativos (ni nombre real, DNI, teléfono o email personal). El sistema opera mediante alias y hashes únicos generados localmente.
-- **Seguridad OWASP Top 10:** Prevención contra XSS, políticas CSP, control de acceso basado en roles (RBAC) y gestión estricta de secretos fuera del repositorio.
+- **Anonimato Radical (Zero-PII):** No se solicitan ni almacenan datos personales identificativos (ni nombre real, DNI, teléfono o email personal). El sistema opera mediante alias y hashes únicos generados localmente. Desde el MVP 1.1, el briefing detecta PII en los campos del encargo y en las notas del registro de IA: bloquea el guardado y `buildPrompt` rechaza el texto con `PromptContractError('PII_DETECTED')`.
+- **Seguridad OWASP Top 10:** Prevención contra XSS, CSP estricta (sin estilos ni scripts inline), control de acceso basado en roles (RBAC) y gestión estricta de secretos fuera del repositorio. La app **no pide ni guarda claves de API de IA ni tokens** en `localStorage`: el flujo del MVP 1.1 es copiar/pegar en la IA del alumno.
+- **Límites de persistencia:** el estado v2 se guarda solo en el navegador, con tope duro de 20 KB y migración v1→v2 que no borra ni modifica `wizard_state` v1.
 - **Aviso Legal (AS-IS):** Proyecto educativo de código abierto sin ánimo de lucro ni garantía comercial de disponibilidad (SLA 0%). Cada usuario es responsable de los enlaces externos que decida compartir voluntariamente.
 
 ---
@@ -82,6 +95,8 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
 
 - [x] **Sprint 0:** Arquitectura del repositorio, privacidad Zero-PII, reglas de agentes IA y Skill #01 (Git portátil).
 - [x] **MVP 1 (MF0491_3 - Entorno Cliente):** Consola web estilo Cloud, generador de identidad anónima, tablero Kanban, checklist OWASP/WCAG y formulario de *Change Request*.
+- [x] **MVP 1.1 (Briefing guiado):** diseño de Fase 0 (`docs/05-diseno-mvp1.1/`), núcleo `wizard_state_v2` + motor `prompt-contract-v1`, UI de pantallas 0–3, i18n CA/ES/EN (356 claves), migración v1→v2 y auditoría real de UI (66/66). `pnpm test` en verde (41).
+- [ ] **MVP 1.1 — cierre:** ejecutar y registrar las evals con IA real (E1–E5 + E2-MD / E3-EN, umbral 12/14) y obtener la firma final del docente sobre Fase 0 y resultados. Paquete listo en `docs/05-diseno-mvp1.1/resultados/evals/`.
 - [ ] **MVP 2 (MF0492_3 - Entorno Servidor):** Backend en Arquitectura Hexagonal, BBDD relacional con transacciones ACID, integración con API de GitHub y colas de eventos (RabbitMQ).
 - [ ] **MVP 3 (MF0493_3 - Implantación):** Despliegue reproducible en 1 comando con Docker Compose, pipeline CI/CD en GitHub Actions y dossier ejecutivo de ROI.
 
