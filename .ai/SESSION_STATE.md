@@ -1,6 +1,6 @@
 # ESTADO MAESTRO DEL PROYECTO: IFCD0210 Open Workbench
 
-- **Última actualización:** 2026-12-19 (Fase 0 commiteada + pasos 1–3 de Fase 1: núcleo `wizard_state_v2`, motor `prompt-contract-v1`, UI de pantallas 0–3, i18n 356 claves y CSS en verde; auditoría real de UI en Chrome headless + axe-core 66/66; paquete de evals preparado; README y guía de uso actualizados al MVP 1.1 con pantallazos nuevos; evals pendientes de IA real)
+- **Última actualización:** 2026-12-28 (ADR-004 Academia/Campaña y ADR-005 Backend PHP 8.5 + Docker; primera rebanada vertical de la Academia con UF1841, núcleo de progreso local Zero-PII, vista mapa/misión/test/ficha oficial, i18n 414 claves, `pnpm test` 63/63, `pnpm audit:ui` 66/66 y smoke de Academia 29/29. El MVP 1.1 del 2026-12-19 sigue vigente con evals pendientes de IA real; ver §6 y `.ai/CONTEXTO_2026-12-28.md`)
 - **Repositorio Oficial:** `https://github.com` (Licencia MIT, Público)
 - **Entorno Local Portátil (Windows):** `D:\CPN3_IFCD0210_des_app_tec_web\ifcd0210-open-workbench` (Aislado por SSH `github-cifo` + protocolo *Zero-Trace* en `D:\.ssh_portable`)
 
@@ -37,6 +37,9 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
   - `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` (Modernización frente al BOE 2011)
   - `docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md`
   - `docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md` (ADR-003 aceptado con cambios: briefing guiado, encargos por fase, GitHub App y Evidence Ledger; prioridad P0)
+  - `docs/01-arquitectura-adr/004-academia-y-campana-gamificada.md` (ADR-004 propuesto: capa Academia, contenido estructurado por UF, progreso por misiones, modo Ficha oficial; primera rebanada UF1841 implementada)
+  - `docs/01-arquitectura-adr/005-backend-php-8.5-docker.md` (ADR-005 propuesto: backend PHP 8.5 + PDO/PostgreSQL + Docker Compose para MF0492_3; sustituye la parte Node.js de ADR-001; frontend/Academia siguen estáticos)
+  - `docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md` (nota de sustitución parcial por ADR-005 mientras siga propuesto)
   - `docs/05-diseno-mvp1.1/` (Fase 0 del MVP 1.1: índice y criterios de aceptación, contrato `prompt-contract-v1`, `wizard_state_v2`, claves i18n, wireframe 0–3 y arnés de evals)
   - `docs/05-diseno-mvp1.1/resultados/2026-12-19-auditoria-ui.md` (auditoría real de UI: método, 66/66, defectos corregidos y límites)
   - `docs/05-diseno-mvp1.1/resultados/evals/` (`LEEME.md`, `PLANTILLA-RESULTADOS.md` vacía y `prompts/E1.md`…`E3-EN.md` generados con `buildPrompt`; evals pendientes de ejecución real)
@@ -53,18 +56,21 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
   - `.ai/CONTEXTO_2026-12-16.md` (traspaso de la sesión: decisiones D1–D10, estado, agenda y guardrails para continuar sin código)
   - `.ai/CONTEXTO_2026-12-19.md` (traspaso de la sesión: Fase 0 commiteada, pasos 1–3 implementados —núcleo, contrato, i18n 356 claves y UI 0–3—, auditoría real de UI 66/66 y paquete de evals preparado)
 - **Aplicación Frontend Funcional (`src/frontend/` - MVP 1 Completo):**
-  - `index.html`, `css/` (`tokens.css`, `layout.css`, `components.css`, `print.css`), `i18n/` (`ca.json`, `es.json`, `en.json`).
-  - `js/core/` (`sanitizer.js`, `storage.js`, `i18n-engine.js`, `wizard-state.js` [`wizard_state_v2`], `prompt-contract-v1.js`) y `js/app.js`.
-  - `js/modules/`: `identity.js` (Zero-PII), `cloud-wizard.js` (briefing MVP 1.1 con pantallas 0–3: stepper, modo persona/arquitecto, validación accesible, vista previa XML/Markdown, copiar/descargar/guardar dossier, registro IA y migración v1→v2), `scrum-kanban.js` (Tablero 4 columnas + Releases), `change-request.js` (Triángulo de hierro + exportación XML), `ats-radar.js` (Buscador facetado + Match Score en tiempo real).
+  - `index.html`, `css/` (`tokens.css`, `layout.css`, `components.css`, `print.css`), `i18n/` (`ca.json`, `es.json`, `en.json`, **414 claves** cada uno sincronizadas).
+  - `data/academia/` (`syllabus.json` con 4 regiones / 8 zonas y `uf1841.json` con 4 lecciones × 4 preguntas en CA/ES/EN; sin horas ni fechas).
+  - `js/core/` (`sanitizer.js`, `storage.js`, `i18n-engine.js`, `wizard-state.js` [`wizard_state_v2`], `prompt-contract-v1.js`, `academia-progress.js` [progreso local puro e inmutable]) y `js/app.js` (despacho de vistas + `container.dataset.view`).
+  - `js/modules/`: `identity.js` (Zero-PII), `cloud-wizard.js` (briefing MVP 1.1 con pantallas 0–3: stepper, modo persona/arquitecto, validación accesible, vista previa XML/Markdown, copiar/descargar/guardar dossier, registro IA y migración v1→v2), `scrum-kanban.js` (Tablero 4 columnas + Releases), `change-request.js` (Triángulo de hierro + exportación XML), `ats-radar.js` (Buscador facetado + Match Score en tiempo real), `academia.js` (vista Academia: mapa de campaña, misión, test autocorregible, resultado, ficha oficial y reset de progreso local `academia_progress_v1`).
 - **Calidad y DevOps (`/tests` y `/.github`):**
-  - `tests/harnesses/run-all.mjs` (ejecutor único de `pnpm test`), `tests/harnesses/audit-frontend.mjs` (auditoría i18n/CSP/semántica, 21 pruebas) y `tests/harnesses/test-core.mjs` (núcleo y contrato: A1–A14 + normalización/PII/migración, 20 pruebas). `pnpm test` en verde (41 pruebas). `tests/harnesses/ui-audit.mjs` (`pnpm audit:ui`, fuera de `pnpm test`): auditoría real de UI en Chrome headless + axe-core 4.14.1 vía CDP, **66/66** (axe 0 violaciones/0 incomplete, teclado, reflow 320–1280, zoom texto 200 %, impresión, CSP, portapapeles y descarga reales, consola limpia).
+  - `tests/harnesses/run-all.mjs` (ejecutor único de `pnpm test`), `tests/harnesses/audit-frontend.mjs` (auditoría i18n/CSP/semántica, **23 pruebas**) , `tests/harnesses/test-core.mjs` (núcleo y contrato: A1–A14 + normalización/PII/migración, **20 pruebas**) y `tests/harnesses/test-academia.mjs` (contenido, progreso, vista e i18n de Academia, **20 pruebas**). `pnpm test` en verde (**63 pruebas**). `tests/harnesses/ui-audit.mjs` (`pnpm audit:ui`, fuera de `pnpm test`): auditoría real de UI en Chrome headless + axe-core 4.14.1 vía CDP, **66/66** (axe 0 violaciones/0 incomplete, teclado, reflow 320–1280, zoom texto 200 %, impresión, CSP, portapapeles y descarga reales, consola limpia). Smoke temporal de Academia en Chrome headless: 29/29; axe sobre Academia: 0 violaciones (no versionados aún).
   - `.github/workflows/ci.yml` (Pipeline CI activo y en verde `✅` en cada push a `main`).
 
 ---
 
 ## 4. Continuidad y Prioridad P0 (Sesión 2026-12-19)
 
-- **Documento de traspaso anterior:** `.ai/CONTEXTO_2026-12-16.md`; **traspaso de hoy:** `.ai/CONTEXTO_2026-12-19.md`.
+> **Nota:** esta sección conserva el cierre histórico del MVP 1.1 (2026-12-19). El estado vigente tras la sesión del 2026-12-28 está en **§6** y en `.ai/CONTEXTO_2026-12-28.md` (Academia UF1841, ADR-004/005, `pnpm test` 63, i18n 414).
+
+- **Documento de traspaso anterior:** `.ai/CONTEXTO_2026-12-16.md`; **traspaso del MVP 1.1:** `.ai/CONTEXTO_2026-12-19.md`; **traspaso vigente:** `.ai/CONTEXTO_2026-12-28.md`.
 - **Decisión P0:** convertir el wizard en un briefing guiado y orientar toda la app a la evidencia profesional verificable y a la publicación en GitHub.
 - **Commits locales (sin push):**
   - `1d65c4b` — `docs(adr): fase 0 mvp 1.1 - diseno, contrato prompt y evals` (paquete documental de Fase 0 + ADR-003 aceptado con cambios + README + SESSION_STATE).
@@ -87,3 +93,18 @@ Estamos desarrollando un "doble curso" en paralelo al **Certificado de Profesion
 1. **Conectar contenido oficial del aula (MF0491_3):** Mapear los ejercicios y prácticas que pida el docente de UF1841, UF1842 y UF1843 dentro de nuestro flujo profesional (ramas Git, PRs, documentación y mejoras al MVP 1).
 2. **Ampliar Test Harnesses:** Añadir validación de esquema XSD para los XML exportados y pruebas unitarias de lógica de negocio (`sanitizer.js`, cálculo de *Match Score*).
 3. **Evolución Post-Módulo (Febrero 2027):** Migrar la capa visual a **React.js + TypeScript + PWA** (V1.5) manteniendo intacto el contrato OpenAPI, antes de arrancar el Backend en el MF0492_3.
+
+---
+
+## 6. Corte 2026-12-28 — Academia IFCD0210 (ADR-004) y propuesta backend PHP 8.5 + Docker (ADR-005)
+
+- **Traspaso completo:** `.ai/CONTEXTO_2026-12-28.md`.
+- **Documentación:** ADR-004 (capa Academia/Campaña opcional, contenido JSON por UF, progreso por misiones/UF sin horas ni fechas, insignia con umbral 75 %, modos Campaña/Ficha oficial, Zero-PII) y ADR-005 (futuro backend PHP 8.5 + PDO/PostgreSQL + Docker Compose para MF0492_3, que sustituirá la parte Node.js de ADR-001). ADR-001 lleva nota de sustitución parcial mientras ADR-005 siga propuesto.
+- **Contenido estructurado:** `src/frontend/data/academia/syllabus.json` (certificado IFCD0210, BOE-A-2011-19503, 4 regiones / 8 zonas: MF0491_3, MF0492_3, MF0493_3, MP0391; solo UF1841 disponible) y `uf1841.json` (4 lecciones × 4 preguntas, `oficial`/`explicacion`/`moderno`/`comparativa`/`puntosClave`/`preguntas` en CA/ES/EN, sin horas ni fechas; textos catalanes revisados).
+- **Núcleo puro:** `src/frontend/js/core/academia-progress.js` (sin DOM ni red; `PROGRESS_VERSION=1`, `PASS_THRESHOLD=75`, `ACADEMIA_STORAGE_KEY='academia_progress_v1'`, normalización de datos corruptos/proto-pollution, inmutabilidad, `scoreQuiz`, `recordLessonRead`, `recordQuizResult`, `computeUfProgress`, `computeCampaignProgress`).
+- **Vista Academia:** `src/frontend/js/modules/academia.js` con fetch cacheado y guarda anti-carrera (`renderToken` + `container.dataset.view`), mapa de campaña con regiones/zonas/misiones y `<progress>`, lección (bloque oficial, explicación llana, puente moderno, comparativa `<pre><code>` escapada, puntos clave), test accesible (campo incompleto con `role="alert"` sin sumar intento, corrección con explicaciones, nota e insignia al completar la UF), ficha oficial imprimible con BOE validado por `isValidSafeUrl`, y reinicio de progreso con confirmación. Todo texto dinámico pasa por `sanitizeText`; sin `style=` inline ni `eval`.
+- **Navegación y estilos:** `index.html` añade `05. Acadèmia (Campus)` (`data-view="academia"`, `data-i18n="nav_academia"`); `app.js` fija `container.dataset.view = safeView` y despacha la vista; la vista inicial sigue siendo `wizard`. `components.css` añade bloque `ac-*` (~468 líneas) solo con tokens existentes, contraste AAA, foco visible, `no-print`, responsive hasta 320 px. Sin cambios en `currentView` inicial.
+- **i18n:** +58 claves `nav_academia`/`academia_*` en `ca.json`, `es.json`, `en.json` → **414 claves** sincronizadas por idioma; CA por defecto.
+- **Pruebas:** nuevo `tests/harnesses/test-academia.mjs` (20 pruebas) integrado en `tests/harnesses/run-all.mjs` (`HARNESSES = audit-frontend, test-core, test-academia`). **`pnpm test` = 63/63 en verde** (audit-frontend 23 + test-core 20 + test-academia 20).
+- **Auditoría UI:** `pnpm audit:ui` en Chrome headless + axe-core 4.14.1 → **66/66** sin regresiones. Smoke temporal de Academia vía CDP → **29/29** (mapa, lección, test incompleto/correcto, persistencia, mapa 1/4, ficha oficial, cambio CA→ES→CA, reset, carrera Academia→Wizard, 0 violaciones CSP, consola limpia). axe-core 4.14.1 sobre Academia → **0 violaciones** (1 `incomplete` de contraste en `<pre><code>`, sin serious/critical). Los scripts de smoke/axe de Academia son temporales en `%TEMP%\opencode\` y no están versionados; ampliar `ui-audit.mjs` queda como mejora.
+- **Pendiente inmediato:** ampliar contenido a UF1842 y UF1843 (y resto de módulos con el mismo esquema y tests), tema arcade opcional `data-theme`, laboratorio de código determinista y simulacro de examen, backend PHP 8.5 + Docker al entrar en MF0492_3, validación/firma docente de ADR-004/005 y del contenido UF1841, y evals manuales del MVP 1.1 (sin inventar resultados). **Sin commit ni push en esta sesión**; los 3 PDFs de `docs/` siguen sin trackear.
