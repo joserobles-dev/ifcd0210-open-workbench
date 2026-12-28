@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const HARNESSES = ['audit-frontend.mjs', 'test-core.mjs'];
+const HARNESSES = ['audit-frontend.mjs', 'test-core.mjs', 'test-academia.mjs'];
 
 let failed = 0;
 
