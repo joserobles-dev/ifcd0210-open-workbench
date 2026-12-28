@@ -1,8 +1,9 @@
 # ADR-001: Modernización del Stack Tecnológico y Arquitectura frente al BOE (RD 1531/2011)
 
-- **Estado:** Aceptado
+- **Estado:** Aceptado (backend Node.js parcialmente sustituido por propuesta en ADR-005)
 - **Fecha:** 2026-12-11
 - **Contexto Académico:** Certificado de Profesionalidad IFCD0210 (*Desarrollo de aplicaciones con tecnologías web*)
+- **Nota (2026-12-28):** la parte de backend (Node.js + PostgreSQL + RabbitMQ) se propone sustituirla por **PHP 8.5 + Docker Compose** en [ADR-005](005-backend-php-8.5-docker.md). Mientras ADR-005 siga en estado propuesto, este ADR continúa vigente; el frontend, PostgreSQL, Docker y CI/CD de ADR-001 siguen siendo válidos.
 
 ---
 
