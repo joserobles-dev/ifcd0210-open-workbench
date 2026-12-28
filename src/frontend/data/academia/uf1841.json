@@ -1,0 +1,804 @@
+{
+  "uf": "UF1841",
+  "modulo": "MF0491_3",
+  "boe": "BOE-A-2011-19503",
+  "lecciones": [
+    {
+      "id": "uf1841-l1",
+      "titulo": {
+        "ca": "Disseny web i estructura del lloc",
+        "es": "Diseño web y estructura del sitio",
+        "en": "Web design and site structure"
+      },
+      "refOficial": "UF1841 · C1 · CE1.1 / CE1.2 · Contenido 1",
+      "oficial": {
+        "ca": "El temari parte dels principis de disseny web: disseny orientat a l'usuari, a objectius i a la implementació. Cal planificar l'estructura del lloc i la navegabilitat, la composició de pàgines, la compatibilitat amb navegadors i la diferència entre disseny per a pantalla i disseny per a impressió.",
+        "es": "El temario parte de los principios de diseño web: diseño orientado al usuario, a objetivos y a la implementación. Hay que planificar la estructura del sitio y la navegabilidad, la composición de páginas, la compatibilidad con navegadores y la diferencia entre diseño para pantalla y diseño para impresión.",
+        "en": "The syllabus starts from web design principles: user-oriented, goal-oriented and implementation-oriented design. You must plan site structure and navigation, page composition, browser compatibility and the difference between screen and print design."
+      },
+      "explicacion": {
+        "ca": "Abans d'escriure cap etiqueta, decideix què vol fer la persona que visita la web i com es mourà per ella. Un bon mapa de navegació evita callejons sense sortida. Separa el contingut (HTML), la presentació (CSS) i el comportament (JavaScript): així les pàgines són més fàcils de mantenir i d'adaptar a mòbils i lectors de pantalla.",
+        "es": "Antes de escribir ninguna etiqueta, decide qué quiere hacer la persona que visita la web y cómo se moverá por ella. Un buen mapa de navegación evita callejones sin salida. Separa el contenido (HTML), la presentación (CSS) y el comportamiento (JavaScript): así las páginas son más fáciles de mantener y de adaptar a móviles y lectores de pantalla.",
+        "en": "Before writing any tag, decide what the visitor wants to do and how they will move around. A good navigation map avoids dead ends. Separate content (HTML), presentation (CSS) and behaviour (JavaScript): that makes pages easier to maintain and to adapt to mobile devices and screen readers."
+      },
+      "moderno": {
+        "ca": "Avui es treballa amb wireframes i prototips, disseny responsive (mobile-first), HTML5 semàntic, CSS modern i fulls d'estil d'impressió (@media print). A més, es mesura la usabilitat amb proves reals i mètriques senzilles.",
+        "es": "Hoy se trabaja con wireframes y prototipos, diseño responsive (mobile-first), HTML5 semántico, CSS moderno y hojas de estilo de impresión (@media print). Además, se mide la usabilidad con pruebas reales y métricas sencillas.",
+        "en": "Today we work with wireframes and prototypes, responsive mobile-first design, semantic HTML5, modern CSS and print style sheets (@media print). Usability is also measured with real tests and simple metrics."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Abans: color i tipografia dins de l'HTML",
+            "es": "Antes: color y tipografía dentro del HTML",
+            "en": "Before: colour and typography inside HTML"
+          },
+          "antiguo": "<body bgcolor=\"#ffffff\">\n  <font size=\"4\" color=\"#000000\">Notícies</font>\n</body>",
+          "actual": "/* CSS extern, sense estils inline */\nbody { background: #ffffff; color: #0f172a; }\n\n@media print {\n  nav { display: none; }\n}"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "El disseny comença per l'usuari i l'objectiu del lloc, no per l'aspecte.",
+          "es": "El diseño empieza por el usuario y el objetivo del sitio, no por el aspecto.",
+          "en": "Design starts from the user and the site goal, not from appearance."
+        },
+        {
+          "ca": "Contingut (HTML), presentació (CSS) i comportament (JS) van separats.",
+          "es": "Contenido (HTML), presentación (CSS) y comportamiento (JS) van separados.",
+          "en": "Content (HTML), presentation (CSS) and behaviour (JS) are kept separate."
+        },
+        {
+          "ca": "Cal preveure pantalla, mòbil i impressió des del disseny.",
+          "es": "Hay que prever pantalla, móvil e impresión desde el diseño.",
+          "en": "Screen, mobile and print must be planned from the design stage."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1841-l1-q1",
+          "enunciado": {
+            "ca": "¿Què significa dissenyar pensant primer en l'usuari?",
+            "es": "¿Qué significa diseñar pensando primero en el usuario?",
+            "en": "What does designing with the user first mean?"
+          },
+          "opciones": [
+            {
+              "ca": "Escollir els colors més cridaners disponibles",
+              "es": "Elegir los colores más llamativos disponibles",
+              "en": "Choosing the flashiest colours available"
+            },
+            {
+              "ca": "Entendre què necessita i com navegarà abans de decidir l'aspecte",
+              "es": "Entender qué necesita y cómo navegará antes de decidir el aspecto",
+              "en": "Understanding what they need and how they will navigate before deciding the look"
+            },
+            {
+              "ca": "Afegir el màxim de marcs i animacions possible",
+              "es": "Añadir el máximo de marcos y animaciones posible",
+              "en": "Adding as many frames and animations as possible"
+            },
+            {
+              "ca": "Escriure el CSS abans que l'HTML",
+              "es": "Escribir el CSS antes que el HTML",
+              "en": "Writing CSS before HTML"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El disseny orientat a l'usuari parteix de les necessitats i del recorregut de la persona abans de la part visual.",
+            "es": "El diseño orientado al usuario parte de las necesidades y del recorrido de la persona antes de la parte visual.",
+            "en": "User-oriented design starts from people's needs and journey before the visual layer."
+          }
+        },
+        {
+          "id": "uf1841-l1-q2",
+          "enunciado": {
+            "ca": "¿Quina és la separació recomanada de responsabilitats en una pàgina web?",
+            "es": "¿Cuál es la separación recomendada de responsabilidades en una página web?",
+            "en": "What is the recommended separation of concerns in a web page?"
+          },
+          "opciones": [
+            {
+              "ca": "HTML per a estructures i contingut, CSS per a presentació, JS per a comportament",
+              "es": "HTML para estructura y contenido, CSS para presentación, JS para comportamiento",
+              "en": "HTML for structure and content, CSS for presentation, JS for behaviour"
+            },
+            {
+              "ca": "Taules HTML per a tot el disseny i CSS només per als colors del text",
+              "es": "Tablas HTML para todo el diseño y CSS solo para los colores del texto",
+              "en": "HTML tables for all layout and CSS only for text colours"
+            },
+            {
+              "ca": "JavaScript per al contingut i HTML només per als formularis",
+              "es": "JavaScript para el contenido y HTML solo para los formularios",
+              "en": "JavaScript for content and HTML only for forms"
+            },
+            {
+              "ca": "Un únic fitxer amb HTML, CSS i estils inline per simplificar",
+              "es": "Un único archivo con HTML, CSS y estilos inline para simplificar",
+              "en": "A single file with HTML, CSS and inline styles to simplify"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Separar estructura, estil i comportament facilita el manteniment, l'accessibilitat i el compliment de la CSP.",
+            "es": "Separar estructura, estilo y comportamiento facilita el mantenimiento, la accesibilidad y el cumplimiento de la CSP.",
+            "en": "Separating structure, style and behaviour makes maintenance, accessibility and CSP compliance easier."
+          }
+        },
+        {
+          "id": "uf1841-l1-q3",
+          "enunciado": {
+            "ca": "¿Per a què serveix una regla @media print?",
+            "es": "¿Para qué sirve una regla @media print?",
+            "en": "What is an @media print rule for?"
+          },
+          "opciones": [
+            {
+              "ca": "Per carregar imatges més grans en imprimir",
+              "es": "Para cargar imágenes más grandes al imprimir",
+              "en": "To load larger images when printing"
+            },
+            {
+              "ca": "Per amagar navegació i ajustar el format només quan s'imprimeix",
+              "es": "Para ocultar navegación y ajustar el formato solo cuando se imprime",
+              "en": "To hide navigation and adjust layout only when printing"
+            },
+            {
+              "ca": "Per bloquejar la impressió des del navegador",
+              "es": "Para bloquear la impresión desde el navegador",
+              "en": "To block printing from the browser"
+            },
+            {
+              "ca": "Per canviar l'idioma del document imprès",
+              "es": "Para cambiar el idioma del documento impreso",
+              "en": "To change the language of the printed document"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "@media print permet adaptar el disseny al paper: amagar controls de pantalla i mostrar el contingut útil.",
+            "es": "@media print permite adaptar el diseño al papel: ocultar controles de pantalla y mostrar el contenido útil.",
+            "en": "@media print lets you adapt the design to paper: hide screen controls and show useful content."
+          }
+        },
+        {
+          "id": "uf1841-l1-q4",
+          "enunciado": {
+            "ca": "¿Què és la navegabilitat d'un lloc web?",
+            "es": "¿Qué es la navegabilidad de un sitio web?",
+            "en": "What is website navigability?"
+          },
+          "opciones": [
+            {
+              "ca": "La velocitat de connexió del servidor",
+              "es": "La velocidad de conexión del servidor",
+              "en": "The speed of the server connection"
+            },
+            {
+              "ca": "La facilitat amb què l'usuari troba i recorre les pàgines",
+              "es": "La facilidad con la que el usuario encuentra y recorre las páginas",
+              "en": "How easily the user finds and moves through the pages"
+            },
+            {
+              "ca": "El nombre de colors de la paleta",
+              "es": "El número de colores de la paleta",
+              "en": "The number of colours in the palette"
+            },
+            {
+              "ca": "La mida en bytes de la pàgina d'inici",
+              "es": "El tamaño en bytes de la página de inicio",
+              "en": "The size in bytes of the home page"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La navegabilitat tracta de com és de fàcil orientar-se i arribar al contingut; és clau per a la usabilitat.",
+            "es": "La navegabilidad trata de lo fácil que es orientarse y llegar al contenido; es clave para la usabilidad.",
+            "en": "Navigability is about how easy it is to orient yourself and reach content; it is key to usability."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1841-l2",
+      "titulo": {
+        "ca": "Llenguatges de marques i XML",
+        "es": "Lenguajes de marcado y XML",
+        "en": "Markup languages and XML"
+      },
+      "refOficial": "UF1841 · C1 · CE1.1 / CE1.3 · Contenido 2",
+      "oficial": {
+        "ca": "Els llenguatges de marques venen de SGML i XML. Cal conèixer la seva estructura general (pròleg, elements, atributs, comentaris), les metadades, la codificació de caràcters i l'escape, i la diferència entre documents ben formats i documents vàlids segons un esquema (DTD o XML Schema).",
+        "es": "Los lenguajes de marcado vienen de SGML y XML. Hay que conocer su estructura general (prólogo, elementos, atributos, comentarios), los metadatos, la codificación de caracteres y el escape, y la diferencia entre documentos bien formados y documentos válidos según un esquema (DTD o XML Schema).",
+        "en": "Markup languages come from SGML and XML. You must know their general structure (prolog, elements, attributes, comments), metadata, character encoding and escaping, and the difference between well-formed documents and documents valid against a schema (DTD or XML Schema)."
+      },
+      "explicacion": {
+        "ca": "Un llenguatge de marques etiqueta parts d'un text per donar-los significat. En XML les etiquetes les inventes tu per descriure dades (per exemple <preu>), no per decorar. «Ben format» vol dir que compleix les regles de sintaxi: una sola arrel, etiquetes tancades i atributs entre cometes. «Vàlid» vol dir que, a més, respecta un esquema DTD o XSD que defineix quines etiquetes i ordre es permeten.",
+        "es": "Un lenguaje de marcado etiqueta partes de un texto para darles significado. En XML las etiquetas las inventas tú para describir datos (por ejemplo <precio>), no para decorar. «Bien formado» significa que cumple las reglas de sintaxis: una sola raíz, etiquetas cerradas y atributos entre comillas. «Válido» significa que, además, respeta un esquema DTD o XSD que define qué etiquetas y orden se permiten.",
+        "en": "A markup language tags parts of a text to give them meaning. In XML you invent the tags yourself to describe data (for example <price>), not to decorate. \"Well-formed\" means it follows syntax rules: a single root, closed tags and quoted attributes. \"Valid\" means it also respects a DTD or XSD schema defining which tags and order are allowed."
+      },
+      "moderno": {
+        "ca": "XML continua viu en configuracions, documents d'oficina, RSS, SOAP i perfils; XSD i XPath segueixen sent estàndard. Per a API i dades lleugeres avui s'usa sobretot JSON (i YAML per a configuració), però els exàmens oficials poden preguntar XML, DTD/XSD i XSLT.",
+        "es": "XML sigue vivo en configuraciones, documentos de oficina, RSS, SOAP y perfiles; XSD y XPath siguen siendo estándar. Para API y datos ligeros hoy se usa sobre todo JSON (y YAML para configuración), pero los exámenes oficiales pueden preguntar XML, DTD/XSD y XSLT.",
+        "en": "XML is still alive in configuration files, office documents, RSS, SOAP and profiles; XSD and XPath remain standard. For lightweight APIs and data, JSON (and YAML for configuration) is used today, but official exams may ask about XML, DTD/XSD and XSLT."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "XML ben format davant el seu equivalent JSON",
+            "es": "XML bien formado frente a su equivalente JSON",
+            "en": "Well-formed XML vs its JSON equivalent"
+          },
+          "antiguo": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<pedido id=\"42\">\n  <cliente>Anónimo</cliente>\n  <total>19.90</total>\n</pedido>",
+          "actual": "{\n  \"id\": 42,\n  \"cliente\": \"Anónimo\",\n  \"total\": 19.90\n}"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "XML descriu dades amb etiquetes pròpies; HTML descriu documents web amb etiquetes definides.",
+          "es": "XML describe datos con etiquetas propias; HTML describe documentos web con etiquetas definidas.",
+          "en": "XML describes data with your own tags; HTML describes web documents with predefined tags."
+        },
+        {
+          "ca": "Ben format = sintaxi correcta; vàlid = compleix un esquema DTD/XSD.",
+          "es": "Bien formado = sintaxis correcta; válido = cumple un esquema DTD/XSD.",
+          "en": "Well-formed = correct syntax; valid = complies with a DTD/XSD schema."
+        },
+        {
+          "ca": "En XML cal escapar &, < i > dins del text quan no formen part d'etiquetes.",
+          "es": "En XML hay que escapar &, < y > dentro del texto cuando no forman parte de etiquetas.",
+          "en": "In XML you must escape &, < and > inside text when they are not part of tags."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1841-l2-q1",
+          "enunciado": {
+            "ca": "¿Quina afirmació és correcta sobre un document XML ben format?",
+            "es": "¿Qué afirmación es correcta sobre un documento XML bien formado?",
+            "en": "Which statement is correct about a well-formed XML document?"
+          },
+          "opciones": [
+            {
+              "ca": "Pot tenir diverses arrels si estan ben ordenades",
+              "es": "Puede tener varias raíces si están bien ordenadas",
+              "en": "It can have several roots if they are well ordered"
+            },
+            {
+              "ca": "Ha de tenir un únic element arrel i totes les etiquetes tancades",
+              "es": "Debe tener un único elemento raíz y todas las etiquetas cerradas",
+              "en": "It must have a single root element and all tags closed"
+            },
+            {
+              "ca": "Cal que estigui validat amb un DTD per estar ben format",
+              "es": "Debe estar validado con un DTD para estar bien formado",
+              "en": "It must be validated with a DTD to be well-formed"
+            },
+            {
+              "ca": "Els atributs poden anar sense cometes",
+              "es": "Los atributos pueden ir sin comillas",
+              "en": "Attributes may be unquoted"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Ben format és una condició de sintaxi: una arrel, etiquetes tancades i atributs entre cometes. La validació amb esquema és un requisit addicional.",
+            "es": "Bien formado es una condición de sintaxis: una raíz, etiquetas cerradas y atributos entre comillas. La validación con esquema es un requisito adicional.",
+            "en": "Well-formed is a syntax condition: one root, closed tags and quoted attributes. Schema validation is an additional requirement."
+          }
+        },
+        {
+          "id": "uf1841-l2-q2",
+          "enunciado": {
+            "ca": "¿Què diferencia un document XML vàlid d'un de simplement ben format?",
+            "es": "¿Qué diferencia un documento XML válido de uno simplemente bien formado?",
+            "en": "What distinguishes a valid XML document from a merely well-formed one?"
+          },
+          "opciones": [
+            {
+              "ca": "Que el vàlid compleix les regles d'un esquema (DTD o XSD)",
+              "es": "Que el válido cumple las reglas de un esquema (DTD o XSD)",
+              "en": "A valid one complies with a schema's rules (DTD or XSD)"
+            },
+            {
+              "ca": "Que el vàlid usa només majúscules",
+              "es": "Que el válido usa solo mayúsculas",
+              "en": "A valid one only uses uppercase"
+            },
+            {
+              "ca": "Que el vàlid no pot tenir comentaris",
+              "es": "Que el válido no puede tener comentarios",
+              "en": "A valid one cannot have comments"
+            },
+            {
+              "ca": "Que el vàlid es pot obrir directament al navegador",
+              "es": "Que el válido se puede abrir directamente en el navegador",
+              "en": "A valid one can be opened directly in a browser"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "La validesa afegeix el compliment d'un esquema que defineix elements, atributs i estructura permesos.",
+            "es": "La validez añade el cumplimiento de un esquema que define elementos, atributos y estructura permitidos.",
+            "en": "Validity adds compliance with a schema that defines allowed elements, attributes and structure."
+          }
+        },
+        {
+          "id": "uf1841-l2-q3",
+          "enunciado": {
+            "ca": "¿Per a què serveix l'atribut encoding=\"UTF-8\" al pròleg XML?",
+            "es": "¿Para qué sirve el atributo encoding=\"UTF-8\" en el prólogo XML?",
+            "en": "What is the encoding=\"UTF-8\" attribute in the XML prolog for?"
+          },
+          "opciones": [
+            {
+              "ca": "Per indicar la codificació de caràcters del document",
+              "es": "Para indicar la codificación de caracteres del documento",
+              "en": "To declare the document's character encoding"
+            },
+            {
+              "ca": "Per xifrar el contingut amb contrasenya",
+              "es": "Para cifrar el contenido con contraseña",
+              "en": "To encrypt the content with a password"
+            },
+            {
+              "ca": "Per validar el document contra un XSD",
+              "es": "Para validar el documento contra un XSD",
+              "en": "To validate the document against an XSD"
+            },
+            {
+              "ca": "Per definir el color de fons del document",
+              "es": "Para definir el color de fondo del documento",
+              "en": "To define the document's background colour"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "encoding declara com estan codificats els caràcters (UTF-8 evita problemes amb accents, eñes i altres signes).",
+            "es": "encoding declara cómo están codificados los caracteres (UTF-8 evita problemas con acentos, eñes y otros signos).",
+            "en": "encoding declares how characters are encoded (UTF-8 avoids problems with accents and other symbols)."
+          }
+        },
+        {
+          "id": "uf1841-l2-q4",
+          "enunciado": {
+            "ca": "En XML, com s'escriu el símbol & dins del contingut de text?",
+            "es": "En XML, ¿cómo se escribe el símbolo & dentro del contenido de texto?",
+            "en": "In XML, how is the & symbol written inside text content?"
+          },
+          "opciones": [
+            {
+              "ca": "Tal qual: &",
+              "es": "Tal cual: &",
+              "en": "As is: &"
+            },
+            {
+              "ca": "Com a entitat: &amp;",
+              "es": "Como entidad: &amp;",
+              "en": "As an entity: &amp;"
+            },
+            {
+              "ca": "Entre claudàtors: {&}",
+              "es": "Entre llaves: {&}",
+              "en": "Between braces: {&}"
+            },
+            {
+              "ca": "Amb barra invertida: \\&",
+              "es": "Con barra invertida: \\&",
+              "en": "With a backslash: \\&"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "XML utilitza entitats predefinides (&amp;, &lt;, &gt;, &quot;, &apos;) per evitar confondre dades amb marques.",
+            "es": "XML utiliza entidades predefinidas (&amp;, &lt;, &gt;, &quot;, &apos;) para evitar confundir datos con marcas.",
+            "en": "XML uses predefined entities (&amp;, &lt;, &gt;, &quot;, &apos;) to avoid confusing data with markup."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1841-l3",
+      "titulo": {
+        "ca": "HTML: de XHTML a HTML5 semàntic",
+        "es": "HTML: de XHTML a HTML5 semántico",
+        "en": "HTML: from XHTML to semantic HTML5"
+      },
+      "refOficial": "UF1841 · C1 · CE1.4 / CE1.7 · Contenido 3",
+      "oficial": {
+        "ca": "Cal conèixer la història d'HTML i XHTML, l'estructura del document (capçalera i cos), encapçalaments jeràrquics, paràgrafs, enllaços absoluts i relatius, imatges amb text alternatiu, llistes, taules, marcs (frames), formularis amb etiquetes i validació, elements per a mòbils i elements en desús (font, center, marquee, blink, etc.).",
+        "es": "Hay que conocer la historia de HTML y XHTML, la estructura del documento (cabecera y cuerpo), encabezados jerárquicos, párrafos, enlaces absolutos y relativos, imágenes con texto alternativo, listas, tablas, marcos (frames), formularios con etiquetas y validación, elementos para móviles y elementos en desuso (font, center, marquee, blink, etc.).",
+        "en": "You must know the history of HTML and XHTML, document structure (head and body), hierarchical headings, paragraphs, absolute and relative links, images with alternative text, lists, tables, frames, forms with labels and validation, mobile elements and deprecated elements (font, center, marquee, blink, etc.)."
+      },
+      "explicacion": {
+        "ca": "HTML descriu l'estructura del contingut. Les etiquetes semàntiques (header, nav, main, footer, article, section) diuen què és cada bloc, i això ajuda el navegador, el SEO i els lectors de pantalla. Els formularis necessiten <label for> associat a cada camp; les imatges necessiten alt; les taules només s'han d'usar per a dades tabulars, no per maquetar. Els marcs tradicionals i les etiquetes de color o mida han quedat substituïts per CSS.",
+        "es": "HTML describe la estructura del contenido. Las etiquetas semánticas (header, nav, main, footer, article, section) dicen qué es cada bloque, y eso ayuda al navegador, al SEO y a los lectores de pantalla. Los formularios necesitan <label for> asociado a cada campo; las imágenes necesitan alt; las tablas solo se deben usar para datos tabulares, no para maquetar. Los marcos tradicionales y las etiquetas de color o tamaño han quedado sustituidos por CSS.",
+        "en": "HTML describes content structure. Semantic tags (header, nav, main, footer, article, section) tell what each block is, helping browsers, SEO and screen readers. Forms need a <label for> linked to each field; images need alt; tables should only be used for tabular data, not layout. Traditional frames and colour or size tags have been replaced by CSS."
+      },
+      "moderno": {
+        "ca": "HTML5 semàntic + validació nativa de formularis (required, type=\"email\", pattern) + meta viewport per a mòbil + ARIA només quan cal. Respon la pregunta «què és això?» abans que «com es veu?».",
+        "es": "HTML5 semántico + validación nativa de formularios (required, type=\"email\", pattern) + meta viewport para móvil + ARIA solo cuando hace falta. Responde a la pregunta «¿qué es esto?» antes que a «¿cómo se ve?».",
+        "en": "Semantic HTML5 + native form validation (required, type=\"email\", pattern) + mobile viewport meta + ARIA only when needed. It answers \"what is this?\" before \"how does it look?\"."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Maquetació amb taules i font davant HTML5 semàntic",
+            "es": "Maquetación con tablas y font frente a HTML5 semántico",
+            "en": "Table and font layout vs semantic HTML5"
+          },
+          "antiguo": "<table width=\"100%\">\n  <tr><td bgcolor=\"#eee\">\n    <font size=\"5\">Noticias</font>\n    <a href=\"#\"><img src=\"banner.gif\"></a>\n  </td></tr>\n</table>",
+          "actual": "<header>\n  <h1>Noticias</h1>\n</header>\n<main>\n  <img src=\"banner.webp\" alt=\"Portada del boletín\">\n</main>"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "Un document té un sol h1 i encapçalaments jeràrquics (h2, h3…) sense saltar nivells.",
+          "es": "Un documento tiene un solo h1 y encabezados jerárquicos (h2, h3…) sin saltar niveles.",
+          "en": "A document has a single h1 and hierarchical headings (h2, h3…) without skipping levels."
+        },
+        {
+          "ca": "Cada imatge informativa necessita un text alternatiu (alt) útil.",
+          "es": "Cada imagen informativa necesita un texto alternativo (alt) útil.",
+          "en": "Every informative image needs a useful alternative text (alt)."
+        },
+        {
+          "ca": "Els formularis han d'associar cada camp amb la seva etiqueta (<label for>).",
+          "es": "Los formularios deben asociar cada campo con su etiqueta (<label for>).",
+          "en": "Forms must associate each field with its label (<label for>)."
+        },
+        {
+          "ca": "Els estils presentacionals (font, center, bgcolor) es fan amb CSS.",
+          "es": "Los estilos presentacionales (font, center, bgcolor) se hacen con CSS.",
+          "en": "Presentational styles (font, center, bgcolor) are done with CSS."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1841-l3-q1",
+          "enunciado": {
+            "ca": "¿Quina és la millor manera d'estructurar una pàgina amb un capçal, navegació, contingut i peu?",
+            "es": "¿Cuál es la mejor manera de estructurar una página con cabecera, navegación, contenido y pie?",
+            "en": "What is the best way to structure a page with header, navigation, content and footer?"
+          },
+          "opciones": [
+            {
+              "ca": "Amb taules niuades i cel·les amb bgcolor",
+              "es": "Con tablas anidadas y celdas con bgcolor",
+              "en": "With nested tables and cells using bgcolor"
+            },
+            {
+              "ca": "Amb <header>, <nav>, <main> i <footer>",
+              "es": "Con <header>, <nav>, <main> y <footer>",
+              "en": "With <header>, <nav>, <main> and <footer>"
+            },
+            {
+              "ca": "Amb <div> sense cap significat i classes genèriques",
+              "es": "Con <div> sin significado y clases genéricas",
+              "en": "With meaningless <div> elements and generic classes"
+            },
+            {
+              "ca": "Amb <frameset> i <frame>",
+              "es": "Con <frameset> y <frame>",
+              "en": "With <frameset> and <frame>"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Les etiquetes semàntiques HTML5 donen estructura comprensible per a persones, navegadors i tecnologies d'assistència.",
+            "es": "Las etiquetas semánticas HTML5 dan una estructura comprensible para personas, navegadores y tecnologías de asistencia.",
+            "en": "Semantic HTML5 tags provide understandable structure for people, browsers and assistive technologies."
+          }
+        },
+        {
+          "id": "uf1841-l3-q2",
+          "enunciado": {
+            "ca": "¿Quin atribut és imprescindible en una imatge informativa?",
+            "es": "¿Qué atributo es imprescindible en una imagen informativa?",
+            "en": "Which attribute is essential on an informative image?"
+          },
+          "opciones": [
+            {
+              "ca": "alt amb una descripció útil",
+              "es": "alt con una descripción útil",
+              "en": "alt with a useful description"
+            },
+            {
+              "ca": "border=\"0\"",
+              "es": "border=\"0\"",
+              "en": "border=\"0\""
+            },
+            {
+              "ca": "align=\"center\"",
+              "es": "align=\"center\"",
+              "en": "align=\"center\""
+            },
+            {
+              "ca": "bgcolor=\"white\"",
+              "es": "bgcolor=\"white\"",
+              "en": "bgcolor=\"white\""
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "L'atribut alt descriu la imatge a qui no la pot veure (lectors de pantalla, imatge no carregada).",
+            "es": "El atributo alt describe la imagen a quien no puede verla (lectores de pantalla, imagen no cargada).",
+            "en": "The alt attribute describes the image to those who cannot see it (screen readers, failed image load)."
+          }
+        },
+        {
+          "id": "uf1841-l3-q3",
+          "enunciado": {
+            "ca": "¿Quina és la forma correcta d'etiquetar un camp de formulari?",
+            "es": "¿Cuál es la forma correcta de etiquetar un campo de formulario?",
+            "en": "What is the correct way to label a form field?"
+          },
+          "opciones": [
+            {
+              "ca": "Posar el text al costat sense cap relació formal",
+              "es": "Poner el texto al lado sin ninguna relación formal",
+              "en": "Putting text next to it with no formal relation"
+            },
+            {
+              "ca": "Usar <label for=\"idDelCampo\"> i que el camp tingui aquest id",
+              "es": "Usar <label for=\"idDelCampo\"> y que el campo tenga ese id",
+              "en": "Using <label for=\"fieldId\"> and giving the field that id"
+            },
+            {
+              "ca": "Usar només placeholder i treure l'etiqueta",
+              "es": "Usar solo placeholder y quitar la etiqueta",
+              "en": "Using only a placeholder and removing the label"
+            },
+            {
+              "ca": "Posar el nom del camp només a l'atribut title",
+              "es": "Poner el nombre del campo solo en el atributo title",
+              "en": "Putting the field name only in the title attribute"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La relació for/id fa que el lector de pantalla anunciï l'etiqueta en enfocar el camp i que clicar l'etiqueta enfoqui el camp.",
+            "es": "La relación for/id hace que el lector de pantalla anuncie la etiqueta al enfocar el campo y que clicar la etiqueta enfoque el campo.",
+            "en": "The for/id relation makes the screen reader announce the label when focusing the field and clicking the label focuses the field."
+          }
+        },
+        {
+          "id": "uf1841-l3-q4",
+          "enunciado": {
+            "ca": "¿Per a què s'utilitza una taula HTML segons les bones pràctiques actuals?",
+            "es": "¿Para qué se utiliza una tabla HTML según las buenas prácticas actuales?",
+            "en": "What is an HTML table used for according to current best practices?"
+          },
+          "opciones": [
+            {
+              "ca": "Per distribuir les columnes del disseny de tota la web",
+              "es": "Para distribuir las columnas del diseño de toda la web",
+              "en": "To lay out the columns of the whole website"
+            },
+            {
+              "ca": "Per mostrar dades relacionades en files i columnes",
+              "es": "Para mostrar datos relacionados en filas y columnas",
+              "en": "To display related data in rows and columns"
+            },
+            {
+              "ca": "Per definir el menú de navegació",
+              "es": "Para definir el menú de navegación",
+              "en": "To define the navigation menu"
+            },
+            {
+              "ca": "Per incrustar vídeos de YouTube",
+              "es": "Para incrustar vídeos de YouTube",
+              "en": "To embed YouTube videos"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Les taules són per a dades tabulars; per a la maquetació s'usen CSS Grid/Flexbox i etiquetes semàntiques.",
+            "es": "Las tablas son para datos tabulares; para la maquetación se usan CSS Grid/Flexbox y etiquetas semánticas.",
+            "en": "Tables are for tabular data; layout uses CSS Grid/Flexbox and semantic tags."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1841-l4",
+      "titulo": {
+        "ca": "Fulles d'estil, cascada i disseny adaptable",
+        "es": "Hojas de estilo, cascada y diseño adaptable",
+        "en": "Style sheets, cascade and responsive design"
+      },
+      "refOficial": "UF1841 · C1 · CE1.5 / CE1.6 / CE1.7 · Contenido 4",
+      "oficial": {
+        "ca": "Cal entendre els tipus de fulles d'estil (estàtiques i dinàmiques), la seva estructura, com s'apliquen, l'herència i la cascada, el format de pàgines, el disseny per a diferents dispositius i les bones pràctiques en l'ús de CSS.",
+        "es": "Hay que entender los tipos de hojas de estilo (estáticas y dinámicas), su estructura, cómo se aplican, la herencia y la cascada, el formato de páginas, el diseño para distintos dispositivos y las buenas prácticas en el uso de CSS.",
+        "en": "You must understand style sheet types (static and dynamic), their structure, how they apply, inheritance and the cascade, page formatting, design for different devices and good practices in CSS use."
+      },
+      "explicacion": {
+        "ca": "CSS decideix com es veu l'HTML. Una regla té un selector i unes declaracions (propietat: valor). Quan diverses regles afecten el mateix element, guanya segons la cascada: origen i importància, especificitat i ordre d'aparició; l'herència fa que alguns valors passin del pare al fill. Escriure el CSS en fitxers externs evita estils inline, aprofita la memòria cau i facilita una CSP estricta. Amb media queries i unitats flexibles adaptem el disseny a mòbil, escriptori i impressió.",
+        "es": "CSS decide cómo se ve el HTML. Una regla tiene un selector y unas declaraciones (propiedad: valor). Cuando varias reglas afectan al mismo elemento, gana según la cascada: origen e importancia, especificidad y orden de aparición; la herencia hace que algunos valores pasen del padre al hijo. Escribir el CSS en archivos externos evita estilos inline, aprovecha la caché y facilita una CSP estricta. Con media queries y unidades flexibles adaptamos el diseño a móvil, escritorio e impresión.",
+        "en": "CSS decides how HTML looks. A rule has a selector and declarations (property: value). When several rules affect the same element, the cascade decides: origin and importance, specificity and order of appearance; inheritance passes some values from parent to child. Writing CSS in external files avoids inline styles, leverages caching and supports a strict CSP. Media queries and flexible units adapt the design to mobile, desktop and print."
+      },
+      "moderno": {
+        "ca": "CSS3 amb variables personalitzades (custom properties), Flexbox i Grid, unitats rem/clamp(), enfocament mobile-first, prefers-reduced-motion i contrast WCAG. Els estils inline i les etiquetes presentacionals d'HTML es consideren mala pràctica.",
+        "es": "CSS3 con variables personalizadas (custom properties), Flexbox y Grid, unidades rem/clamp(), enfoque mobile-first, prefers-reduced-motion y contraste WCAG. Los estilos inline y las etiquetas presentacionales de HTML se consideran mala práctica.",
+        "en": "CSS3 with custom properties, Flexbox and Grid, rem/clamp() units, mobile-first approach, prefers-reduced-motion and WCAG contrast. Inline styles and presentational HTML tags are considered bad practice."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Etiqueta font davant variables CSS i media query",
+            "es": "Etiqueta font frente a variables CSS y media query",
+            "en": "Font tag vs CSS variables and media query"
+          },
+          "antiguo": "<p><font size=\"5\" color=\"#b00020\">Aviso importante</font></p>",
+          "actual": ":root { --danger: #b00020; }\n.aviso { color: var(--danger); font-size: 1.25rem; }\n\n@media (max-width: 600px) {\n  main { grid-template-columns: 1fr; }\n}"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "La cascada decideix quina regla guanya: origen, especificitat i ordre.",
+          "es": "La cascada decide qué regla gana: origen, especificidad y orden.",
+          "en": "The cascade decides which rule wins: origin, specificity and order."
+        },
+        {
+          "ca": "Herència: propietats com color o font-family passen del pare al fill.",
+          "es": "Herencia: propiedades como color o font-family pasan del padre al hijo.",
+          "en": "Inheritance: properties such as color or font-family pass from parent to child."
+        },
+        {
+          "ca": "CSS extern, sense estils inline, i disseny adaptable a mòbil, escriptori i impressió.",
+          "es": "CSS externo, sin estilos inline, y diseño adaptable a móvil, escritorio e impresión.",
+          "en": "External CSS, no inline styles, and design adapting to mobile, desktop and print."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1841-l4-q1",
+          "enunciado": {
+            "ca": "¿Quin ordre de factors determina quina regla CSS s'aplica quan hi ha conflicte?",
+            "es": "¿Qué orden de factores determina qué regla CSS se aplica cuando hay conflicto?",
+            "en": "Which order of factors determines which CSS rule applies when there is a conflict?"
+          },
+          "opciones": [
+            {
+              "ca": "Idioma, mida del fitxer i navegador",
+              "es": "Idioma, tamaño del archivo y navegador",
+              "en": "Language, file size and browser"
+            },
+            {
+              "ca": "Origen i importància, especificitat i ordre d'aparició",
+              "es": "Origen e importancia, especificidad y orden de aparición",
+              "en": "Origin and importance, specificity and order of appearance"
+            },
+            {
+              "ca": "Sempre guanya la regla escrita primer",
+              "es": "Siempre gana la regla escrita primero",
+              "en": "The rule written first always wins"
+            },
+            {
+              "ca": "Només depèn del selector més curt",
+              "es": "Solo depende del selector más corto",
+              "en": "It only depends on the shortest selector"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La cascada combina origen/importància, especificitat de selectors i ordre; per això una regla posterior pot sobrescriure'n una altra.",
+            "es": "La cascada combina origen/importancia, especificidad de selectores y orden; por eso una regla posterior puede sobrescribir a otra.",
+            "en": "The cascade combines origin/importance, selector specificity and order; that is why a later rule can override an earlier one."
+          }
+        },
+        {
+          "id": "uf1841-l4-q2",
+          "enunciado": {
+            "ca": "¿Quin avantatge té un full d'estil extern respecte dels estils inline?",
+            "es": "¿Qué ventaja tiene una hoja de estilo externa respecto a los estilos inline?",
+            "en": "What advantage does an external style sheet have over inline styles?"
+          },
+          "opciones": [
+            {
+              "ca": "Es reutilitza a totes les pàgines, es pot cachear i compleix una CSP estricta",
+              "es": "Se reutiliza en todas las páginas, se puede cachear y cumple una CSP estricta",
+              "en": "It is reused across pages, can be cached and complies with a strict CSP"
+            },
+            {
+              "ca": "Augmenta la mida de cada element HTML",
+              "es": "Aumenta el tamaño de cada elemento HTML",
+              "en": "It increases the size of every HTML element"
+            },
+            {
+              "ca": "Impedeix canviar el disseny després",
+              "es": "Impide cambiar el diseño después",
+              "en": "It prevents changing the design later"
+            },
+            {
+              "ca": "Només funciona en navegadors antics",
+              "es": "Solo funciona en navegadores antiguos",
+              "en": "It only works in old browsers"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Un CSS extern centralitza l'estil, redueix repetició i evita els atributs style inline bloquejats per la CSP.",
+            "es": "Un CSS externo centraliza el estilo, reduce repetición y evita los atributos style inline bloqueados por la CSP.",
+            "en": "External CSS centralises style, reduces repetition and avoids inline style attributes blocked by CSP."
+          }
+        },
+        {
+          "id": "uf1841-l4-q3",
+          "enunciado": {
+            "ca": "¿Què és l'herència en CSS?",
+            "es": "¿Qué es la herencia en CSS?",
+            "en": "What is inheritance in CSS?"
+          },
+          "opciones": [
+            {
+              "ca": "Que alguns valors de propietats del pare passen als fills",
+              "es": "Que algunos valores de propiedades del padre pasan a los hijos",
+              "en": "That some property values pass from parent to child"
+            },
+            {
+              "ca": "Que el CSS es guarda a la memòria cau del navegador",
+              "es": "Que el CSS se guarda en la caché del navegador",
+              "en": "That CSS is stored in the browser cache"
+            },
+            {
+              "ca": "Que una pàgina pot carregar dos fitxers HTML alhora",
+              "es": "Que una página puede cargar dos archivos HTML a la vez",
+              "en": "That a page can load two HTML files at once"
+            },
+            {
+              "ca": "Que les imatges es descarreguen més ràpid",
+              "es": "Que las imágenes se descargan más rápido",
+              "en": "That images download faster"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Propietats heredables com color, font-family o line-height s'hereten del contenidor pare llevat que el fill les sobrescrigui.",
+            "es": "Propiedades heredables como color, font-family o line-height se heredan del contenedor padre salvo que el hijo las sobrescriba.",
+            "en": "Inheritable properties such as color, font-family or line-height are inherited from the parent container unless the child overrides them."
+          }
+        },
+        {
+          "id": "uf1841-l4-q4",
+          "enunciado": {
+            "ca": "¿Quina tècnica permet que una mateixa web s'adapti a mòbil i escriptori?",
+            "es": "¿Qué técnica permite que una misma web se adapte a móvil y escritorio?",
+            "en": "Which technique lets one website adapt to mobile and desktop?"
+          },
+          "opciones": [
+            {
+              "ca": "Fer servir només amplades fixes en píxels",
+              "es": "Usar solo anchos fijos en píxeles",
+              "en": "Using only fixed pixel widths"
+            },
+            {
+              "ca": "Media queries i reixetes flexibles (Grid/Flexbox)",
+              "es": "Media queries y rejillas flexibles (Grid/Flexbox)",
+              "en": "Media queries and flexible grids (Grid/Flexbox)"
+            },
+            {
+              "ca": "Crear una pàgina diferent per a cada marca de mòbil",
+              "es": "Crear una página distinta para cada marca de móvil",
+              "en": "Creating a different page for every phone brand"
+            },
+            {
+              "ca": "Posar molts estils inline amb width",
+              "es": "Poner muchos estilos inline con width",
+              "en": "Adding lots of inline width styles"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El disseny responsive combina media queries, unitats relatives i reixetes flexibles per adaptar el contingut a qualsevol pantalla.",
+            "es": "El diseño responsive combina media queries, unidades relativas y rejillas flexibles para adaptar el contenido a cualquier pantalla.",
+            "en": "Responsive design combines media queries, relative units and flexible grids to adapt content to any screen."
+          }
+        }
+      ]
+    }
+  ]
+}

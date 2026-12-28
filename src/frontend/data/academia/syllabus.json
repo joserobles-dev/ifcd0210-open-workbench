@@ -1,0 +1,199 @@
+{
+  "certificado": {
+    "codigo": "IFCD0210",
+    "nivel": 3,
+    "nombre": {
+      "ca": "Desenvolupament d'aplicacions amb tecnologies web",
+      "es": "Desarrollo de aplicaciones con tecnologías web",
+      "en": "Web Application Development"
+    },
+    "referenciaBoe": "BOE-A-2011-19503",
+    "urlBoe": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503"
+  },
+  "regiones": [
+    {
+      "id": "mf0491",
+      "codigo": "MF0491_3",
+      "region": {
+        "ca": "Sector Frontend",
+        "es": "Sector Frontend",
+        "en": "Frontend Sector"
+      },
+      "nombre": {
+        "ca": "Programació web en l'entorn client",
+        "es": "Programación web en el entorno cliente",
+        "en": "Web programming on the client side"
+      },
+      "zonas": [
+        {
+          "codigo": "UF1841",
+          "nombre": {
+            "ca": "Elaboració de documents web mitjançant llenguatges de marques",
+            "es": "Elaboración de documentos web mediante lenguajes de marcas",
+            "en": "Building web documents with markup languages"
+          },
+          "archivo": "uf1841.json",
+          "estado": "disponible",
+          "insignia": {
+            "ca": "Arquitecte de Marques",
+            "es": "Arquitecto del Marcado",
+            "en": "Markup Architect"
+          }
+        },
+        {
+          "codigo": "UF1842",
+          "nombre": {
+            "ca": "Desenvolupament i reutilització de components de programari i multimèdia mitjançant llenguatges de guió",
+            "es": "Desarrollo y reutilización de componentes software y multimedia mediante lenguajes de guión",
+            "en": "Software and multimedia components with scripting languages"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Enginyer d'Interacció",
+            "es": "Ingeniero de Interacción",
+            "en": "Interaction Engineer"
+          }
+        },
+        {
+          "codigo": "UF1843",
+          "nombre": {
+            "ca": "Aplicació de tècniques d'usabilitat i accessibilitat en l'entorn client",
+            "es": "Aplicación de técnicas de usabilidad y accesibilidad en el entorno cliente",
+            "en": "Usability and accessibility techniques on the client side"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Auditor WCAG",
+            "es": "Auditor WCAG",
+            "en": "WCAG Auditor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf0492",
+      "codigo": "MF0492_3",
+      "region": {
+        "ca": "Nucli Backend",
+        "es": "Núcleo Backend",
+        "en": "Backend Core"
+      },
+      "nombre": {
+        "ca": "Programació web en l'entorn servidor",
+        "es": "Programación web en el entorno servidor",
+        "en": "Web programming on the server side"
+      },
+      "zonas": [
+        {
+          "codigo": "UF1844",
+          "nombre": {
+            "ca": "Desenvolupament d'aplicacions web en l'entorn servidor",
+            "es": "Desarrollo de aplicaciones web en el entorno servidor",
+            "en": "Web applications on the server side"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Motor de Regles",
+            "es": "Motor de Reglas",
+            "en": "Rules Engine"
+          }
+        },
+        {
+          "codigo": "UF1845",
+          "nombre": {
+            "ca": "Accés a dades en aplicacions web de l'entorn servidor",
+            "es": "Acceso a datos en aplicaciones web del entorno servidor",
+            "en": "Data access in server-side web applications"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Guardià de la Bòveda SQL",
+            "es": "Guardián de la Bóveda SQL",
+            "en": "SQL Vault Keeper"
+          }
+        },
+        {
+          "codigo": "UF1846",
+          "nombre": {
+            "ca": "Desenvolupament d'aplicacions web distribuïdes",
+            "es": "Desarrollo de aplicaciones web distribuidas",
+            "en": "Distributed web applications"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Teixidor de Nodos",
+            "es": "Tejedor de Nodos",
+            "en": "Node Weaver"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf0493",
+      "codigo": "MF0493_3",
+      "region": {
+        "ca": "Ciutadella de Desplegament",
+        "es": "Ciudadela de Despliegue",
+        "en": "Deployment Citadel"
+      },
+      "nombre": {
+        "ca": "Implantació d'aplicacions web en entorns internet, intranet i extranet",
+        "es": "Implantación de aplicaciones web en entornos internet, intranet y extranet",
+        "en": "Web application deployment on internet, intranet and extranet"
+      },
+      "zonas": [
+        {
+          "codigo": "MF0493_3",
+          "nombre": {
+            "ca": "Implantació, verificació i documentació d'aplicacions web",
+            "es": "Implantación, verificación y documentación de aplicaciones web",
+            "en": "Deployment, verification and documentation of web applications"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Arquitecte de Desplegament",
+            "es": "Arquitecto de Despliegue",
+            "en": "Deployment Architect"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mp0391",
+      "codigo": "MP0391",
+      "region": {
+        "ca": "Contracte de Gremi",
+        "es": "Contrato de Gremio",
+        "en": "Guild Contract"
+      },
+      "nombre": {
+        "ca": "Mòdul de pràctiques professionals no laborals",
+        "es": "Módulo de prácticas profesionales no laborales",
+        "en": "Non-labour professional internship module"
+      },
+      "zonas": [
+        {
+          "codigo": "MP0391",
+          "nombre": {
+            "ca": "Pràctiques professionals no laborals de desenvolupament d'aplicacions amb tecnologies web",
+            "es": "Prácticas profesionales no laborales de desarrollo de aplicaciones con tecnologías web",
+            "en": "Non-labour internship in web application development"
+          },
+          "archivo": null,
+          "estado": "proximamente",
+          "insignia": {
+            "ca": "Membre del Gremi",
+            "es": "Miembro del Gremio",
+            "en": "Guild Member"
+          }
+        }
+      ]
+    }
+  ]
+}
