@@ -5,6 +5,7 @@ import { renderCloudWizard } from './modules/cloud-wizard.js';
 import { renderChangeRequestModule } from './modules/change-request.js';
 import { renderAtsRadarModule } from './modules/ats-radar.js';
 import { renderScrumKanbanModule } from './modules/scrum-kanban.js';
+import { renderAcademiaModule } from './modules/academia.js';
 
 const i18n = new I18nEngine();
 let currentView = 'wizard';
@@ -13,6 +14,12 @@ function renderCurrentView() {
   const container = document.getElementById('workspace-view-container');
   const safeView = sanitizeText(currentView);
   const identity = getOrCreateAnonymousIdentity();
+  container.dataset.view = safeView;
+
+  if (safeView === 'academia') {
+    renderAcademiaModule(container, i18n, identity);
+    return;
+  }
 
   if (safeView === 'wizard') {
     renderCloudWizard(container, i18n, identity);

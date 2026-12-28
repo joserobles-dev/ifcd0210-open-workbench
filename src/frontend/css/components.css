@@ -953,3 +953,471 @@
     scroll-behavior: auto;
   }
 }
+
+/* ==========================================================================
+   Academia / Campaña (ADR-004) — WCAG 2.2 AAA, sin estilos inline
+   ========================================================================== */
+
+.ac-shell,
+.ac-map {
+  min-width: 0;
+}
+
+.ac-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ac-head-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.ac-head-actions {
+  flex: 0 1 auto;
+}
+
+.ac-eyebrow {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.ac-progress-box {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background-color: var(--bg-surface-alt);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.ac-progress-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.05rem;
+}
+
+.ac-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.25rem 0;
+}
+
+.ac-progress {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 16px;
+  margin: 0.35rem 0;
+  accent-color: var(--accent-primary);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg-surface);
+  border: var(--border-width-thick) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.ac-progress::-webkit-progress-bar {
+  background-color: var(--bg-surface);
+}
+
+.ac-progress::-webkit-progress-value {
+  background-color: var(--accent-primary);
+}
+
+.ac-progress::-moz-progress-bar {
+  background-color: var(--accent-primary);
+}
+
+.ac-map-title {
+  margin-top: 0;
+}
+
+.ac-regions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ac-region {
+  min-width: 0;
+  padding: 1rem;
+  background-color: var(--bg-surface-alt);
+  border: var(--border-width-thick) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.ac-code {
+  display: inline-block;
+  margin: 0 0 0.35rem 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ac-region-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.ac-region-name {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.ac-zone-list,
+.ac-official-zone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ac-zone {
+  min-width: 0;
+  padding: 0.85rem;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.ac-zone-done {
+  border-color: var(--accent-primary);
+  border-left-width: 4px;
+}
+
+.ac-zone-soon {
+  background-color: var(--bg-surface-alt);
+  border-style: dashed;
+  border-color: var(--text-muted);
+}
+
+.ac-zone-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ac-zone-head .ac-code {
+  margin: 0;
+}
+
+.ac-zone-title {
+  margin: 0.5rem 0 0.25rem 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.ac-badge-line {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.ac-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-alt);
+  border: var(--border-width) solid var(--text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.ac-tag-ok {
+  color: var(--status-ok-text);
+  background-color: var(--status-ok-bg);
+  border-color: var(--status-ok-text);
+}
+
+.ac-mission-meta {
+  margin: 0.25rem 0 0.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.ac-mission-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ac-mission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.ac-mission-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.ac-mission-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ac-mission-status {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.ac-mission .btn {
+  min-height: 44px;
+}
+
+.ac-status-line {
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ac-official-box {
+  margin-bottom: 1.25rem;
+}
+
+.ac-compare {
+  margin-bottom: 1rem;
+}
+
+.ac-compare-label {
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ac-code-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 0.75rem;
+}
+
+.ac-code-col {
+  min-width: 0;
+}
+
+.ac-code-heading {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.ac-code-block {
+  margin-top: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ac-key-list {
+  margin: 0 0 1rem 0;
+  padding-left: 1.25rem;
+}
+
+.ac-key-list li {
+  margin-bottom: 0.35rem;
+}
+
+.ac-top-actions {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ac-quiz-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ac-question {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.ac-question-title {
+  padding: 0 0.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ac-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.ac-radio-card {
+  width: 100%;
+}
+
+.ac-result-summary,
+.ac-result-score {
+  margin: 0 0 0.35rem 0;
+}
+
+.ac-result-summary {
+  font-size: 1.05rem;
+}
+
+.ac-badge-banner {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  background-color: var(--accent-tint);
+  border: var(--border-width-thick) solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+}
+
+.ac-result-list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ac-result-item {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--border-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--bg-surface-alt);
+}
+
+.ac-result-item p {
+  margin: 0.25rem 0;
+}
+
+.ac-result-ok {
+  background-color: var(--status-ok-bg);
+  border-left-color: var(--status-ok-text);
+}
+
+.ac-result-ok .ac-result-status {
+  color: var(--status-ok-text);
+}
+
+.ac-result-err {
+  background-color: var(--status-err-bg);
+  border-left-color: var(--status-err-text);
+}
+
+.ac-result-err .ac-result-status {
+  color: var(--status-err-text);
+}
+
+.ac-result-status {
+  font-weight: 800;
+}
+
+.ac-result-question {
+  font-weight: 700;
+}
+
+.ac-official-note {
+  margin-bottom: 1rem;
+}
+
+.ac-official-cert {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.05rem;
+}
+
+.ac-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.ac-official-regions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.ac-official-region {
+  min-width: 0;
+  padding: 1rem;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.ac-official-region-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.05rem;
+}
+
+.ac-official-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.ac-official-zone .ac-code {
+  margin: 0;
+}
+
+.ac-official-zone-name {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 719px) {
+  .ac-head {
+    flex-direction: column;
+  }
+
+  .ac-head-actions {
+    width: 100%;
+  }
+
+  .ac-head-actions .btn {
+    flex: 1 1 auto;
+  }
+}
