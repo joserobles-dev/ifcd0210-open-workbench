@@ -48,6 +48,10 @@ Si el puerto 3000 está ocupado: `$env:PORT=8080; pnpm start` (PowerShell).
 - **Verificación:** `pnpm test` (76 pruebas: 25 auditoría + 20 núcleo + 31 Academia) y `pnpm audit:ui` (66/66 en Chrome headless + axe-core 4.14.1; requiere Chrome y `axe.min.js`, ver [arnés de UI](docs/05-diseno-mvp1.1/resultados/2026-12-19-auditoria-ui.md)).
 - **Pendiente honesto:** las evals con IA real (E1–E5 + variantes E2-MD / E3-EN) están preparadas pero **no ejecutadas**; ver [paquete de evals](docs/05-diseno-mvp1.1/resultados/evals/LEEME.md). En la Academia faltan MF0492_3, MF0493_3 y MP0391 y el simulacro de examen; el laboratorio determinista ya está disponible y un intérprete PHP-lite queda como ampliación posterior (ver [ADR-004](docs/01-arquitectura-adr/004-academia-y-campana-gamificada.md)).
 
+### Para entrevistadores y reclutadores
+
+Dossier profesional con ficha ejecutiva, matriz de competencias y evidencias, guion de demo y preguntas técnicas: **[Dossier para entrevistadores](docs/06-empleabilidad/README.md)**.
+
 ---
 
 ## 🧭 Metodología "Docs-as-Code" e Ingeniería Asistida por IA
@@ -79,6 +83,8 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   - [Paquete de ejecución de evals con IA](docs/05-diseno-mvp1.1/resultados/evals/LEEME.md): prompts E1–E5 + variantes y plantilla vacía (pendiente de ejecución real).
 - 📂 **Contrato API (`docs/03-api-contract/`):**
   - [Especificación OpenAPI 3.1.0 (`openapi.yaml`)](docs/03-api-contract/openapi.yaml)
+- 📂 **Dossier para entrevistadores y reclutadores (`docs/06-empleabilidad/`):**
+  - [Índice del dossier](docs/06-empleabilidad/README.md) · [Ficha del proyecto](docs/06-empleabilidad/01-ficha-proyecto-entrevistadores.md) · [Evidencias y competencias](docs/06-empleabilidad/02-evidencias-competencias.md) · [Guion de demo](docs/06-empleabilidad/03-guion-demo-entrevista.md) · [Preguntas y respuestas técnicas](docs/06-empleabilidad/04-preguntas-entrevista-y-respuestas.md)
 - 📂 **Reglas de IA y Calidad (`/.ai` y `/tests`):**
   - [Reglas de Contexto para Agentes IA](.ai/agents/CONTEXT_RULES.md) y [Sistema de Diseño WCAG AAA](.ai/skills/ui-design-system.md).
   - Arnés de auditoría automática en `tests/harnesses/run-all.mjs` (`pnpm test`): `audit-frontend.mjs` (25) + `test-core.mjs` (20, casos A1–A14 y núcleo) + `test-academia.mjs` (31, contenido UF1841–UF1843, progreso, laboratorio determinista, vista, i18n y tema arcade AAA). La auditoría real de UI es `tests/harnesses/ui-audit.mjs` (`pnpm audit:ui`, fuera de `pnpm test` porque necesita Chrome + axe-core).
