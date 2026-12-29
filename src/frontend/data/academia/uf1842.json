@@ -204,6 +204,46 @@
             "en": "Proprietary plug-ins have been removed from modern browsers. Integration today uses open web technologies and browser APIs."
           }
         }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1842-l1-lab1",
+          "tipo": "review",
+          "enunciado": {
+            "ca": "Revisa aquest fragment antic i indica el problema principal per a una aplicació web actual.",
+            "es": "Revisa este fragmento antiguo e indica el problema principal para una aplicación web actual.",
+            "en": "Review this old fragment and identify the main problem for a current web application."
+          },
+          "codigo": "<object type=\"application/x-shockwave-flash\" data=\"menu.swf\">\n  <param name=\"movie\" value=\"menu.swf\">\n</object>",
+          "opciones": [
+            {
+              "ca": "Depèn d'un connector propietari obsolet (Flash) en lloc d'estàndards web com HTML, CSS i JavaScript.",
+              "es": "Depende de un complemento propietario obsoleto (Flash) en lugar de estándares web como HTML, CSS y JavaScript.",
+              "en": "It depends on an obsolete proprietary plugin (Flash) instead of web standards such as HTML, CSS and JavaScript."
+            },
+            {
+              "ca": "L'etiqueta object només existeix per incrustar fulls d'estil CSS.",
+              "es": "La etiqueta object solo existe para incrustar hojas de estilo CSS.",
+              "en": "The object tag only exists to embed CSS style sheets."
+            },
+            {
+              "ca": "El navegador no pot carregar fitxers .swf perquè la CSP ho prohibeix sempre.",
+              "es": "El navegador no puede cargar archivos .swf porque la CSP lo prohíbe siempre.",
+              "en": "Browsers cannot load .swf files because CSP always forbids it."
+            },
+            {
+              "ca": "La sintaxi és incorrecta perquè els atributs no van entre cometes.",
+              "es": "La sintaxis es incorrecta porque los atributos no van entre comillas.",
+              "en": "The syntax is wrong because the attributes are not quoted."
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "El problema principal és la dependència d'un connector propietari obsolet. L'estàndard actual és construir el menú amb un button, HTML semàntic i JavaScript, amb esdeveniments accessibles i sense dependre de Flash.",
+            "es": "El problema principal es la dependencia de un complemento propietario obsoleto. El estándar actual es construir el menú con un button, HTML semántico y JavaScript, con eventos accesibles y sin depender de Flash.",
+            "en": "The main problem is the dependency on an obsolete proprietary plugin. The current standard is to build the menu with a button, semantic HTML and JavaScript, using accessible events and no reliance on Flash."
+          }
+        }
       ]
     },
     {
@@ -405,6 +445,46 @@
             "ca": "JSON (JavaScript Object Notation) és un format de text lleuger, llegible i estàndard per representar objectes, arrays, textos, nombres i booleans.",
             "es": "JSON (JavaScript Object Notation) es un formato de texto ligero, legible y estándar para representar objetos, arrays, textos, números y booleanos.",
             "en": "JSON (JavaScript Object Notation) is a lightweight, readable standard text format for objects, arrays, strings, numbers and booleans."
+          }
+        }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1842-l2-lab1",
+          "tipo": "predict",
+          "enunciado": {
+            "ca": "Què mostrarà la consola en executar aquest codi JavaScript?",
+            "es": "¿Qué mostrará la consola al ejecutar este código JavaScript?",
+            "en": "What will the console display when this JavaScript code runs?"
+          },
+          "codigo": "const preus = [10, 20, 30];\nconst dobles = preus.map((preu) => preu * 2);\nconsole.log(dobles.reduce((a, b) => a + b, 0));",
+          "opciones": [
+            {
+              "ca": "60",
+              "es": "60",
+              "en": "60"
+            },
+            {
+              "ca": "120",
+              "es": "120",
+              "en": "120"
+            },
+            {
+              "ca": "[20, 40, 60]",
+              "es": "[20, 40, 60]",
+              "en": "[20, 40, 60]"
+            },
+            {
+              "ca": "undefined",
+              "es": "undefined",
+              "en": "undefined"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "map crea [20, 40, 60] i reduce suma els tres elements amb valor inicial 0: 20 + 40 + 60 = 120. Els mètodes funcionals eviten bucles manuals i modificacions de variables externes.",
+            "es": "map crea [20, 40, 60] y reduce suma los tres elementos con valor inicial 0: 20 + 40 + 60 = 120. Los métodos funcionales evitan bucles manuales y modificaciones de variables externas.",
+            "en": "map creates [20, 40, 60] and reduce sums the three values starting from 0: 20 + 40 + 60 = 120. Functional methods avoid manual loops and mutations of outer variables."
           }
         }
       ]
@@ -610,6 +690,33 @@
             "en": "Progressive enhancement means having useful content in HTML and adding interaction with JavaScript. The noscript element covers the extreme case where scripts do not run."
           }
         }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1842-l3-lab1",
+          "tipo": "fill",
+          "enunciado": {
+            "ca": "Completa el codi perquè el botó escolti el clic i escrigui la resposta amb una propietat segura davant de possibles atacs XSS.",
+            "es": "Completa el código para que el botón escuche el clic y escriba la respuesta con una propiedad segura frente a posibles ataques XSS.",
+            "en": "Complete the code so the button listens for a click and writes the response using a property that is safe against possible XSS attacks."
+          },
+          "plantilla": "const boto = document.querySelector('#saluda');\n\nboto.addEventListener({{1}}, async () => {\n  try {\n    const resposta = await fetch('/api/salutacio');\n    if (!resposta.ok) throw new Error('Error de xarxa');\n    document.querySelector('#sortida').{{2}} = await resposta.text();\n  } catch (error) {\n    console.error(error);\n  }\n});",
+          "banco": [
+            "click",
+            "textContent",
+            "innerHTML",
+            "mouseover"
+          ],
+          "solucion": [
+            "click",
+            "textContent"
+          ],
+          "explicacion": {
+            "ca": "addEventListener amb 'click' registra l'esdeveniment sense onclick inline; textContent insereix text pla i evita interpretar HTML no segur, a diferència d'innerHTML. A més, fetch gestiona l'error amb try/catch i comprova resposta.ok.",
+            "es": "addEventListener con 'click' registra el evento sin onclick inline; textContent inserta texto plano y evita interpretar HTML no seguro, a diferencia de innerHTML. Además, fetch gestiona el error con try/catch y comprueba resposta.ok.",
+            "en": "addEventListener with 'click' registers the event without inline onclick; textContent inserts plain text and avoids interpreting unsafe HTML, unlike innerHTML. In addition, fetch handles errors with try/catch and checks resposta.ok."
+          }
+        }
       ]
     },
     {
@@ -811,6 +918,30 @@
             "ca": "La consulta de mitjans prefers-reduced-motion permet detectar si la persona ha demanat menys moviment al sistema i desactivar o simplificar les animacions.",
             "es": "La consulta de medios prefers-reduced-motion permite detectar si la persona ha pedido menos movimiento en el sistema y desactivar o simplificar las animaciones.",
             "en": "The prefers-reduced-motion media query detects whether the person asked for less motion in their system and disables or simplifies animations."
+          }
+        }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1842-l4-lab1",
+          "tipo": "order",
+          "enunciado": {
+            "ca": "Ordena els blocs d'aquest element de vídeo HTML5 tenint en compte les fonts, els subtítols i el text alternatiu.",
+            "es": "Ordena los bloques de este elemento de vídeo HTML5 teniendo en cuenta las fuentes, los subtítulos y el texto alternativo.",
+            "en": "Order the blocks of this HTML5 video element taking sources, captions and fallback text into account."
+          },
+          "bloques": [
+            "<video controls preload=\"metadata\" width=\"640\" height=\"360\">",
+            "  <source src=\"intro.webm\" type=\"video/webm\">",
+            "  <source src=\"intro.mp4\" type=\"video/mp4\">",
+            "  <track kind=\"captions\" src=\"intro.ca.vtt\" srclang=\"ca\" label=\"Català\">",
+            "  El teu navegador no pot reproduir aquest vídeo.",
+            "</video>"
+          ],
+          "explicacion": {
+            "ca": "Dins de video, primer es declaren les fonts amb source (el navegador tria el format compatible), després la pista track de subtítols i, finalment, el text alternatiu per als navegadors sense suport. Tot queda dins de l'etiqueta de tancament.",
+            "es": "Dentro de video, primero se declaran las fuentes con source (el navegador elige el formato compatible), después la pista track de subtítulos y, finalmente, el texto alternativo para navegadores sin soporte. Todo queda dentro de la etiqueta de cierre.",
+            "en": "Inside video, sources are declared first with source (the browser picks a compatible format), then the track element for captions and finally fallback text for browsers without support. Everything stays inside the closing tag."
           }
         }
       ]

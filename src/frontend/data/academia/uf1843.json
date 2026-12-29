@@ -204,6 +204,39 @@
             "en": "Automated tools catch only some criteria; problems of meaning, focus order, content or screen-reader experience require human review."
           }
         }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1843-l1-lab1",
+          "tipo": "fill",
+          "enunciado": {
+            "ca": "Completa el resum del marc d'accessibilitat amb les paraules correctes.",
+            "es": "Completa el resumen del marco de accesibilidad con las palabras correctas.",
+            "en": "Complete the accessibility framework summary with the correct words."
+          },
+          "plantilla": {
+            "ca": "Les WCAG s'organitzen en quatre principis (POUR) i tres nivells de conformitat: A, AA i {{1}}.\nA Espanya i la Unió Europea, la norma UNE-EN 301 549 exigeix habitualment el nivell {{2}}.\nCap eina automàtica no detecta tots els problemes: cal revisió {{3}} i proves amb persones.",
+            "es": "Las WCAG se organizan en cuatro principios (POUR) y tres niveles de conformidad: A, AA y {{1}}.\nEn España y la Unión Europea, la norma UNE-EN 301 549 exige habitualmente el nivel {{2}}.\nNinguna herramienta automática detecta todos los problemas: hace falta revisión {{3}} y pruebas con personas.",
+            "en": "WCAG is organised around four principles (POUR) and three conformance levels: A, AA and {{1}}.\nIn Spain and the European Union, standard UNE-EN 301 549 usually requires level {{2}}.\nNo automated tool detects every problem: {{3}} review and testing with people are required."
+          },
+          "banco": [
+            "AAA",
+            "AA",
+            "A",
+            "manual",
+            "parcial"
+          ],
+          "solucion": [
+            "AAA",
+            "AA",
+            "manual"
+          ],
+          "explicacion": {
+            "ca": "El nivell més alt de conformitat és AAA; la norma europea UNE-EN 301 549 fixa habitualment AA com a requisit mínim i l'accessibilitat sempre necessita revisió manual, proves amb teclat i persones usuàries.",
+            "es": "El nivel más alto de conformidad es AAA; la norma europea UNE-EN 301 549 fija habitualmente AA como requisito mínimo y la accesibilidad siempre necesita revisión manual, pruebas con teclado y personas usuarias.",
+            "en": "The highest conformance level is AAA; European standard UNE-EN 301 549 usually sets AA as the minimum requirement, and accessibility always needs manual review, keyboard testing and real users."
+          }
+        }
       ]
     },
     {
@@ -405,6 +438,28 @@
             "ca": "WCAG AA exigeix 4,5:1 per a text normal i 3:1 per a text gran. El nivell AAA puja a 7:1 per a text normal, que és el criteri que aplica aquesta aplicació.",
             "es": "WCAG AA exige 4,5:1 para texto normal y 3:1 para texto grande. El nivel AAA sube a 7:1 para texto normal, que es el criterio que aplica esta aplicación.",
             "en": "WCAG AA requires 4.5:1 for normal text and 3:1 for large text. Level AAA raises this to 7:1 for normal text, which is the target this application follows."
+          }
+        }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1843-l2-lab1",
+          "tipo": "order",
+          "enunciado": {
+            "ca": "Ordena els blocs per construir un formulari accessible amb etiqueta persistent, camp, missatge d'error i botó.",
+            "es": "Ordena los bloques para construir un formulario accesible con etiqueta persistente, campo, mensaje de error y botón.",
+            "en": "Order the blocks to build an accessible form with a persistent label, field, error message and button."
+          },
+          "bloques": [
+            "<label for=\"correu\">Correu electrònic</label>",
+            "<input id=\"correu\" name=\"correu\" type=\"email\" autocomplete=\"email\">",
+            "<p id=\"correu-error\" role=\"alert\" hidden>Escriu un correu vàlid.</p>",
+            "<button type=\"submit\">Enviar</button>"
+          ],
+          "explicacion": {
+            "ca": "Primer es declara l'etiqueta associada amb for a l'id del camp, després el camp, el missatge d'error que es podrà anunciar amb role=alert i finalment el botó d'enviament. Així l'ordre del DOM acompanya la lectura amb teclat i lector de pantalla.",
+            "es": "Primero se declara la etiqueta asociada con for al id del campo, después el campo, el mensaje de error que se podrá anunciar con role=alert y finalmente el botón de envío. Así el orden del DOM acompaña la lectura con teclado y lector de pantalla.",
+            "en": "First the label is declared and linked with for to the field id, then the field, the error message that can be announced with role=alert and finally the submit button. This DOM order supports keyboard and screen-reader reading."
           }
         }
       ]
@@ -610,6 +665,46 @@
             "en": "Dark patterns are design techniques that favour the website's interests at the user's expense, such as hard-to-cancel subscriptions or misleading pre-ticked options."
           }
         }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1843-l3-lab1",
+          "tipo": "review",
+          "enunciado": {
+            "ca": "Revisa aquest menú i indica el problema d'usabilitat més evident.",
+            "es": "Revisa este menú e indica el problema de usabilidad más evidente.",
+            "en": "Review this menu and identify the most obvious usability problem."
+          },
+          "codigo": "<ul>\n  <li><a href=\"/a\">Inici</a></li>\n  <li><a href=\"/b\">Serveis</a></li>\n  <!-- 40 enllaços més sense agrupar -->\n</ul>",
+          "opciones": [
+            {
+              "ca": "És una llista massa llarga i sense jerarquia: costa trobar el destí i no s'indica on és la persona usuària.",
+              "es": "Es una lista demasiado larga y sin jerarquía: cuesta encontrar el destino y no se indica dónde está la persona usuaria.",
+              "en": "It is an overlong list without hierarchy: destinations are hard to find and the user's current location is not shown."
+            },
+            {
+              "ca": "Els enllaços no es poden obrir amb el ratolí perquè són dins d’una llista.",
+              "es": "Los enlaces no se pueden abrir con el ratón porque están dentro de una lista.",
+              "en": "The links cannot be opened with a mouse because they are inside a list."
+            },
+            {
+              "ca": "La llista no inclou cap imatge, i per això no és accessible.",
+              "es": "La lista no incluye ninguna imagen y por eso no es accesible.",
+              "en": "The list does not include any image, which makes it inaccessible."
+            },
+            {
+              "ca": "El codi és invàlid perquè el comentari HTML tanca la llista.",
+              "es": "El código es inválido porque el comentario HTML cierra la lista.",
+              "en": "The code is invalid because the HTML comment closes the list."
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Un menú amb 42 enllaços desordenats i sense grups ni indicació de la pàgina actual és difícil de recórrer. Cal agrupar-lo, fer-lo previsible i coherent, i marcar on és la persona usuària; idealment, validar-lo amb persones abans de publicar.",
+            "es": "Un menú con 42 enlaces desordenados y sin grupos ni indicación de la página actual es difícil de recorrer. Hay que agruparlo, hacerlo previsible y coherente, y marcar dónde está la persona usuaria; idealmente, validarlo con personas antes de publicar.",
+            "en": "A menu with 42 ungrouped links and no indication of the current page is hard to navigate. It should be grouped, made predictable and consistent, and show where the user is; ideally it should be tested with people before publishing."
+          }
+        }
       ]
     },
     {
@@ -811,6 +906,46 @@
             "ca": "El principi Zero-PII evita recollir dades personals. Per millorar la usabilitat n'hi ha prou amb comptadors agregats de tasques completades, errors i temps, sense identificar ningú.",
             "es": "El principio Zero-PII evita recoger datos personales. Para mejorar la usabilidad basta con contadores agregados de tareas completadas, errores y tiempos, sin identificar a nadie.",
             "en": "The Zero-PII principle avoids collecting personal data. Aggregated counters of completed tasks, errors and time are enough to improve usability without identifying anyone."
+          }
+        }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1843-l4-lab1",
+          "tipo": "predict",
+          "enunciado": {
+            "ca": "Quin percentatge global d'èxit mostrarà la consola en executar aquest codi?",
+            "es": "¿Qué porcentaje global de éxito mostrará la consola al ejecutar este código?",
+            "en": "What overall success percentage will the console display when this code runs?"
+          },
+          "codigo": "const tasques = [\n  { nom: 'Trobar el telèfon', exit: 5, total: 5 },\n  { nom: 'Sol·licitar cita', exit: 3, total: 5 },\n];\nconst exitTotal = tasques.reduce((acc, t) => acc + t.exit, 0);\nconst total = tasques.reduce((acc, t) => acc + t.total, 0);\nconsole.log(Math.round((exitTotal / total) * 100) + '%');",
+          "opciones": [
+            {
+              "ca": "50 %",
+              "es": "50 %",
+              "en": "50 %"
+            },
+            {
+              "ca": "80 %",
+              "es": "80 %",
+              "en": "80 %"
+            },
+            {
+              "ca": "75 %",
+              "es": "75 %",
+              "en": "75 %"
+            },
+            {
+              "ca": "100 %",
+              "es": "100 %",
+              "en": "100 %"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La primera tasca té 5 èxits de 5 i la segona 3 de 5: en total 8 èxits de 10, és a dir, un 80 %. Aquesta mesura global ajuda a detectar problemes greus i a comprovar si la correcció funciona després.",
+            "es": "La primera tarea tiene 5 éxitos de 5 y la segunda 3 de 5: en total 8 éxitos de 10, es decir, un 80 %. Esta medida global ayuda a detectar problemas graves y a comprobar si la corrección funciona después.",
+            "en": "The first task has 5 successes out of 5 and the second 3 out of 5: 8 successes out of 10 in total, that is 80 %. This overall measure helps spot serious problems and check whether a fix works afterwards."
           }
         }
       ]

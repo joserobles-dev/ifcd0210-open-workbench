@@ -5,14 +5,17 @@
  * - lecciones leídas;
  * - mejor resultado de test (porcentaje 0–100) y número de intentos;
  * - superación de misión según umbral (75 % por defecto);
+ * - laboratorio autocorregible: ejercicios resueltos e intentos;
  * - cálculo agregado por UF y por campaña.
  *
  * Reglas de diseño (ADR-004):
  * - inmutable: ninguna función modifica la entrada;
  * - tolerante a datos corruptos o manipulados en localStorage;
  * - sin horas ni fechas: el progreso se mide por misiones superadas;
- * - sin datos personales: solo ids de lección y números.
+ * - sin datos personales: solo ids de lección/ejercicio y números.
  */
+
+import { isValidLabId, listLessonLabs } from './academia-lab.js';
 
 export const PROGRESS_VERSION = 1;
 export const PASS_THRESHOLD = 75;
@@ -52,6 +55,10 @@ function emptyEntry() {
   return { read: false, bestPercent: 0, attempts: 0, passed: false };
 }
 
+function emptyLabEntry() {
+  return { completed: false, attempts: 0 };
+}
+
 function normalizeEntry(raw) {
   if (!isPlainObject(raw)) return null;
   const read = raw.read === true;
@@ -62,13 +69,25 @@ function normalizeEntry(raw) {
   return { read, bestPercent, attempts, passed };
 }
 
+function normalizeLabEntry(raw) {
+  if (!isPlainObject(raw)) return null;
+  const completed = raw.completed === true;
+  let attempts = clampInteger(raw.attempts, 0, MAX_ATTEMPTS);
+  if (completed && attempts === 0) attempts = 1;
+  return { completed, attempts };
+}
+
+function safeLabId(value) {
+  return isValidLabId(value) ? value.trim() : null;
+}
+
 export function createInitialProgress() {
-  return { version: PROGRESS_VERSION, lessons: {} };
+  return { version: PROGRESS_VERSION, lessons: {}, labs: {} };
 }
 
 /**
  * Devuelve una copia profunda normalizada. Si la entrada no es válida,
- * devuelve un progreso inicial limpio.
+ * devuelve un progreso inicial limpio. Acepta progreso antiguo sin `labs`.
  */
 export function normalizeProgress(raw) {
   const progress = createInitialProgress();
@@ -80,6 +99,14 @@ export function normalizeProgress(raw) {
     if (!id) continue;
     const entry = normalizeEntry(source[key]);
     if (entry) progress.lessons[id] = entry;
+  }
+
+  const labSource = isPlainObject(raw.labs) ? raw.labs : {};
+  for (const key of Object.keys(labSource)) {
+    const id = safeLabId(key);
+    if (!id) continue;
+    const entry = normalizeLabEntry(labSource[key]);
+    if (entry) progress.labs[id] = entry;
   }
   return progress;
 }
@@ -192,6 +219,44 @@ export function recordQuizResult(progress, lessonId, correctCount, totalCount, t
 }
 
 /**
+ * Estado de un ejercicio de laboratorio. Devuelve una copia.
+ */
+export function getLabProgress(progress, labId) {
+  const id = safeLabId(labId);
+  const normalized = normalizeProgress(progress);
+  if (!id || !Object.prototype.hasOwnProperty.call(normalized.labs, id)) {
+    return emptyLabEntry();
+  }
+  return { ...normalized.labs[id] };
+}
+
+/**
+ * Registra un intento de laboratorio. Un acierto marca el ejercicio como
+ * resuelto para siempre (no se pierde si se repite y se falla después).
+ * `isCorrect` debe ser booleano; cualquier otro valor cuenta como fallo.
+ */
+export function recordLabResult(progress, labId, isCorrect) {
+  const next = normalizeProgress(progress);
+  const id = safeLabId(labId);
+  if (!id) {
+    return { progress: next, valid: false, completed: false, firstCompletion: false, attempts: 0 };
+  }
+
+  const previous = next.labs[id] || emptyLabEntry();
+  const attempts = Math.min(MAX_ATTEMPTS, previous.attempts + 1);
+  const solved = previous.completed || isCorrect === true;
+  next.labs[id] = { completed: solved, attempts };
+
+  return {
+    progress: next,
+    valid: true,
+    completed: solved,
+    firstCompletion: solved && !previous.completed,
+    attempts,
+  };
+}
+
+/**
  * Calcula el progreso de una UF a partir de su archivo de contenido.
  */
 export function computeUfProgress(progress, ufData) {
@@ -259,6 +324,79 @@ export function computeCampaignProgress(progress, syllabus, contentByCode = {}) 
     badges,
     availableZones,
     percent: total > 0 ? Math.round((passed / total) * 100) : 0,
+    zones,
+  };
+}
+
+/**
+ * Calcula el progreso del laboratorio de una UF (ejercicios de sus lecciones).
+ */
+export function computeUfLabProgress(progress, ufData) {
+  const normalized = normalizeProgress(progress);
+  const lessons = ufData && Array.isArray(ufData.lecciones) ? ufData.lecciones : [];
+
+  let total = 0;
+  let completed = 0;
+  const exercises = [];
+
+  for (const lesson of lessons) {
+    const lessonId = safeId(lesson && lesson.id);
+    for (const exercise of listLessonLabs(lesson)) {
+      const entry = normalized.labs[exercise.id]
+        ? { ...normalized.labs[exercise.id] }
+        : emptyLabEntry();
+      total += 1;
+      if (entry.completed) completed += 1;
+      exercises.push({
+        id: exercise.id,
+        lessonId: lessonId || null,
+        completed: entry.completed,
+        attempts: entry.attempts,
+      });
+    }
+  }
+
+  return {
+    total,
+    completed,
+    percent: total > 0 ? Math.round((completed / total) * 100) : 0,
+    exercises,
+  };
+}
+
+/**
+ * Resume el laboratorio de la campaña: solo cuentan las zonas disponibles.
+ */
+export function computeCampaignLabProgress(progress, syllabus, contentByCode = {}) {
+  const normalized = normalizeProgress(progress);
+  const regions = syllabus && Array.isArray(syllabus.regiones) ? syllabus.regiones : [];
+  const zones = [];
+
+  let total = 0;
+  let completed = 0;
+
+  for (const region of regions) {
+    const list = region && Array.isArray(region.zonas) ? region.zonas : [];
+    for (const zone of list) {
+      if (!zone || zone.estado !== 'disponible') continue;
+      const ufData = contentByCode[zone.codigo];
+      if (!ufData) continue;
+      const summary = computeUfLabProgress(normalized, ufData);
+      total += summary.total;
+      completed += summary.completed;
+      zones.push({
+        codigo: zone.codigo,
+        total: summary.total,
+        completed: summary.completed,
+        percent: summary.percent,
+      });
+    }
+  }
+
+  return {
+    total,
+    completed,
+    percent: total > 0 ? Math.round((completed / total) * 100) : 0,
     zones,
   };
 }

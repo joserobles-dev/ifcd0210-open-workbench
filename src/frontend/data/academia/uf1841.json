@@ -199,6 +199,33 @@
             "en": "Navigability is about how easy it is to orient yourself and reach content; it is key to usability."
           }
         }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1841-l1-lab1",
+          "tipo": "fill",
+          "enunciado": {
+            "ca": "Completa la regla CSS perquè la navegació desaparegui només en imprimir el document.",
+            "es": "Completa la regla CSS para que la navegación desaparezca solo al imprimir el documento.",
+            "en": "Complete the CSS rule so that navigation is hidden only when the document is printed."
+          },
+          "plantilla": "@media {{1}} {\n  nav {\n    display: {{2}};\n  }\n}",
+          "banco": [
+            "print",
+            "screen",
+            "none",
+            "block"
+          ],
+          "solucion": [
+            "print",
+            "none"
+          ],
+          "explicacion": {
+            "ca": "@media print aplica els estils només al paper i display: none amaga la navegació perquè el contingut útil quedi net.",
+            "es": "@media print aplica los estilos solo al papel y display: none oculta la navegación para que el contenido útil quede limpio.",
+            "en": "@media print applies the styles only on paper and display: none hides navigation so the useful content stays clean."
+          }
+        }
       ]
     },
     {
@@ -395,6 +422,46 @@
             "ca": "XML utilitza entitats predefinides (&amp;, &lt;, &gt;, &quot;, &apos;) per evitar confondre dades amb marques.",
             "es": "XML utiliza entidades predefinidas (&amp;, &lt;, &gt;, &quot;, &apos;) para evitar confundir datos con marcas.",
             "en": "XML uses predefined entities (&amp;, &lt;, &gt;, &quot;, &apos;) to avoid confusing data with markup."
+          }
+        }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1841-l2-lab1",
+          "tipo": "review",
+          "enunciado": {
+            "ca": "Revisa aquest fragment XML i indica quin problema impedeix que estigui ben format.",
+            "es": "Revisa este fragmento XML e indica qué problema impide que esté bien formado.",
+            "en": "Review this XML fragment and identify what prevents it from being well-formed."
+          },
+          "codigo": "<biblioteca>\n  <llibre>\n    <titol>Disseny & Web</titol>\n    <autor>Ada Lovelace</autor>\n  </llibre>\n</biblioteca>",
+          "opciones": [
+            {
+              "ca": "L'element arrel no pot ser biblioteca perquè l'XML exigeix html.",
+              "es": "El elemento raíz no puede ser biblioteca porque XML exige html.",
+              "en": "The root element cannot be biblioteca because XML requires html."
+            },
+            {
+              "ca": "El caràcter & dins del títol no està escapat com a &amp;.",
+              "es": "El carácter & dentro del título no está escapado como &amp;.",
+              "en": "The & character inside the title is not escaped as &amp;."
+            },
+            {
+              "ca": "Falta tancar l'etiqueta autor.",
+              "es": "Falta cerrar la etiqueta autor.",
+              "en": "The tag autor is missing its closing tag."
+            },
+            {
+              "ca": "El document té dues arrels en lloc d’una.",
+              "es": "El documento tiene dos raíces en lugar de una.",
+              "en": "The document has two roots instead of one."
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "En XML el caràcter & només és vàlid com a inici d'una entitat; dins del text cal escriure &amp;. La resta d'etiquetes estan ben obertes i tancades.",
+            "es": "En XML el carácter & solo es válido como inicio de una entidad; dentro del texto hay que escribir &amp;. El resto de etiquetas están bien abiertas y cerradas.",
+            "en": "In XML the & character is only valid as the start of an entity; inside text you must write &amp;. All other tags are properly opened and closed."
           }
         }
       ]
@@ -600,6 +667,31 @@
             "en": "Tables are for tabular data; layout uses CSS Grid/Flexbox and semantic tags."
           }
         }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1841-l3-lab1",
+          "tipo": "order",
+          "enunciado": {
+            "ca": "Ordena els blocs per construir un document HTML5 semàntic ben estructurat.",
+            "es": "Ordena los bloques para construir un documento HTML5 semántico bien estructurado.",
+            "en": "Order the blocks to build a well-structured semantic HTML5 document."
+          },
+          "bloques": [
+            "<!DOCTYPE html>",
+            "<html lang=\"ca\">",
+            "  <head>\n    <meta charset=\"utf-8\">\n    <title>Portada</title>\n  </head>",
+            "  <body>",
+            "    <header>\n      <h1>Notícies</h1>\n    </header>",
+            "    <main>\n      <p>Contingut principal</p>\n    </main>",
+            "  </body>\n</html>"
+          ],
+          "explicacion": {
+            "ca": "El document comença pel DOCTYPE i l'element html amb l'idioma; dins hi ha el head amb les metadades i el body amb un header i un main. Així l'estructura semàntica és jeràrquica i un sol h1 encapçala la pàgina.",
+            "es": "El documento empieza por el DOCTYPE y el elemento html con el idioma; dentro están el head con los metadatos y el body con un header y un main. Así la estructura semántica es jerárquica y un solo h1 encabeza la página.",
+            "en": "The document starts with the DOCTYPE and the html element with its language; inside are the head with metadata and the body with a header and a main. This keeps the semantic structure hierarchical with a single h1 leading the page."
+          }
+        }
       ]
     },
     {
@@ -796,6 +888,46 @@
             "ca": "El disseny responsive combina media queries, unitats relatives i reixetes flexibles per adaptar el contingut a qualsevol pantalla.",
             "es": "El diseño responsive combina media queries, unidades relativas y rejillas flexibles para adaptar el contenido a cualquier pantalla.",
             "en": "Responsive design combines media queries, relative units and flexible grids to adapt content to any screen."
+          }
+        }
+      ],
+      "laboratorio": [
+        {
+          "id": "uf1841-l4-lab1",
+          "tipo": "predict",
+          "enunciado": {
+            "ca": "Quin color tindrà el text de l'avís després d'aplicar aquests estils?",
+            "es": "¿Qué color tendrá el texto del aviso después de aplicar estos estilos?",
+            "en": "What colour will the notice text have after these styles are applied?"
+          },
+          "codigo": "/* CSS */\n:root { --color: #0f172a; }\n.aviso { color: var(--color); }\n.aviso.destacado { color: #b00020; }\n\n<!-- HTML -->\n<p class=\"aviso destacado\">Avís important</p>",
+          "opciones": [
+            {
+              "ca": "#0f172a, perquè és el valor de la variable --color.",
+              "es": "#0f172a, porque es el valor de la variable --color.",
+              "en": "#0f172a, because it is the value of the --color variable."
+            },
+            {
+              "ca": "#b00020, perquè .aviso.destacado té més especificitat que .aviso.",
+              "es": "#b00020, porque .aviso.destacado tiene más especificidad que .aviso.",
+              "en": "#b00020, because .aviso.destacado has higher specificity than .aviso."
+            },
+            {
+              "ca": "Cap color definit: el navegador mostrarà el text en negre.",
+              "es": "Ningún color definido: el navegador mostrará el texto en negro.",
+              "en": "No colour at all: the browser will show the text in black."
+            },
+            {
+              "ca": "Es queda amb el color per defecte perquè les dues regles es contradiuen.",
+              "es": "Se queda con el color por defecto porque las dos reglas se contradicen.",
+              "en": "It keeps the default colour because the two rules contradict each other."
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Quan dues regles afecten el mateix element, guanya la d'especificitat més alta: .aviso.destacado (dues classes) supera .aviso (una classe).",
+            "es": "Cuando dos reglas afectan al mismo elemento, gana la de mayor especificidad: .aviso.destacado (dos clases) supera a .aviso (una clase).",
+            "en": "When two rules affect the same element, the one with higher specificity wins: .aviso.destacado (two classes) beats .aviso (one class)."
           }
         }
       ]

@@ -21,7 +21,20 @@ import {
   recordQuizResult,
   computeUfProgress,
   computeCampaignProgress,
+  getLabProgress,
+  recordLabResult,
+  computeUfLabProgress,
+  computeCampaignLabProgress,
 } from '../../src/frontend/js/core/academia-progress.js';
+import {
+  LAB_TYPES,
+  isSupportedLabType,
+  isValidLabId,
+  listLessonLabs,
+  parseFillTemplate,
+  createOrderedLab,
+  evaluateLabExercise,
+} from '../../src/frontend/js/core/academia-lab.js';
 import {
   THEME_ARCADE,
   THEME_CLASSIC,
@@ -188,6 +201,67 @@ check('UF1841, UF1842 y UF1843: banco de preguntas válido (4 opciones, índice 
   assert.ok(questionIds.size >= 36, `Se esperaban al menos 36 preguntas y hay ${questionIds.size}`);
 });
 
+check('UF1841, UF1842 y UF1843: laboratorio determinista con los 4 tipos por UF y estructura válida', () => {
+  const labIds = new Set();
+  for (const uf of availableUFs) {
+    const prefix = uf.uf.toLowerCase();
+    const types = new Set();
+    for (const lesson of uf.lecciones) {
+      assert.ok(
+        Array.isArray(lesson.laboratorio) && lesson.laboratorio.length >= 1,
+        `${lesson.id} debe tener al menos un ejercicio de laboratorio`
+      );
+      for (const exercise of lesson.laboratorio) {
+        assert.ok(
+          new RegExp(`^${prefix}-l\\d+-lab\\d+$`).test(exercise.id),
+          `id de laboratorio inválido: ${exercise.id}`
+        );
+        assert.equal(labIds.has(exercise.id), false, `id de laboratorio duplicado: ${exercise.id}`);
+        labIds.add(exercise.id);
+        assert.ok(isSupportedLabType(exercise.tipo), `tipo no soportado en ${exercise.id}`);
+        types.add(exercise.tipo);
+        assert.ok(isLocalized(exercise.enunciado), `${exercise.id}.enunciado incompleto`);
+        assert.ok(isLocalized(exercise.explicacion), `${exercise.id}.explicacion incompleta`);
+        const evaluation = evaluateLabExercise(exercise, null);
+        assert.equal(evaluation.valid, true, `${exercise.id} no es estructuralmente válido`);
+
+        if (exercise.tipo === LAB_TYPES.FILL) {
+          assert.ok(Array.isArray(exercise.banco) && exercise.banco.length >= 2);
+          assert.ok(Array.isArray(exercise.solucion) && exercise.solucion.length >= 1);
+          for (const token of exercise.solucion) {
+            assert.ok(typeof token === 'string' && exercise.banco.includes(token));
+          }
+          if (typeof exercise.plantilla === 'string') {
+            assert.ok(exercise.plantilla.trim().length > 0, `${exercise.id}.plantilla vacía`);
+            const parsed = parseFillTemplate(exercise.plantilla);
+            assert.equal(parsed.valid, true, `${exercise.id} plantilla inválida`);
+            assert.equal(parsed.blanks, exercise.solucion.length);
+          } else {
+            assert.ok(isLocalized(exercise.plantilla), `${exercise.id}.plantilla incompleta`);
+            for (const lang of LANGS) {
+              const parsed = parseFillTemplate(exercise.plantilla[lang]);
+              assert.equal(parsed.valid, true, `${exercise.id} plantilla ${lang} inválida`);
+              assert.equal(parsed.blanks, exercise.solucion.length);
+            }
+          }
+        } else if (exercise.tipo === LAB_TYPES.ORDER) {
+          assert.ok(Array.isArray(exercise.bloques) && exercise.bloques.length >= 2);
+          for (const block of exercise.bloques) {
+            assert.ok(typeof block === 'string' && block.trim().length > 0);
+          }
+        } else {
+          assert.ok(Array.isArray(exercise.opciones) && exercise.opciones.length >= 2);
+          for (const option of exercise.opciones) assert.ok(isLocalized(option));
+          assert.ok(Number.isInteger(exercise.correcta));
+          assert.ok(exercise.correcta >= 0 && exercise.correcta < exercise.opciones.length);
+        }
+      }
+    }
+    assert.deepEqual([...types].sort(), ['fill', 'order', 'predict', 'review']);
+  }
+  assert.equal(labIds.size, 12);
+});
+
 check('UF1841, UF1842 y UF1843: textos catalanes sin filtraciones en castellano detectadas', () => {
   const caStrings = [];
   for (const uf of availableUFs) {
@@ -227,12 +301,14 @@ check('UF1841, UF1842 y UF1843: textos catalanes sin filtraciones en castellano 
 // ---------------------------------------------------------------------------
 // 2. Núcleo de progreso (puro, inmutable, tolerante a datos corruptos)
 // ---------------------------------------------------------------------------
-check('Progreso inicial: versión 1, sin lecciones y sin estado compartido', () => {
+check('Progreso inicial: versión 1, sin lecciones ni laboratorios y sin estado compartido', () => {
   const a = createInitialProgress();
   const b = createInitialProgress();
-  assert.deepEqual(a, { version: PROGRESS_VERSION, lessons: {} });
+  assert.deepEqual(a, { version: PROGRESS_VERSION, lessons: {}, labs: {} });
   a.lessons['uf1841-l1'] = { read: true, bestPercent: 100, attempts: 1, passed: true };
+  a.labs['uf1841-l1-lab1'] = { completed: true, attempts: 1 };
   assert.deepEqual(b.lessons, {});
+  assert.deepEqual(b.labs, {});
 });
 
 check('normalizeProgress: entradas nulas, corruptas o manipuladas caen a un estado limpio', () => {
@@ -245,6 +321,32 @@ check('normalizeProgress: entradas nulas, corruptas o manipuladas caen a un esta
   );
   const normalized = normalizeProgress(malicious);
   assert.deepEqual(normalized, createInitialProgress());
+  assert.equal({}.polluted, undefined);
+});
+
+check('normalizeProgress: progreso antiguo sin labs y laboratorios corruptos normalizados', () => {
+  const legacy = normalizeProgress({
+    version: PROGRESS_VERSION,
+    lessons: {
+      'uf1841-l1': { read: true, bestPercent: 100, attempts: 1, passed: true },
+    },
+  });
+  assert.deepEqual(legacy.labs, {});
+  assert.deepEqual(legacy.lessons['uf1841-l1'], {
+    read: true,
+    bestPercent: 100,
+    attempts: 1,
+    passed: true,
+  });
+
+  const raw = JSON.parse(
+    '{"version":99,"labs":{"__proto__":{"completed":true,"attempts":1},"constructor":{"completed":true},"bad id!":{"completed":true},"uf1841-l1-lab1":{"completed":true,"attempts":0},"uf1841-l2-lab1":{"completed":false,"attempts":-4},"uf1841-l3-lab1":"roto"}}'
+  );
+  const normalized = normalizeProgress(raw);
+  assert.deepEqual(normalized.labs, {
+    'uf1841-l1-lab1': { completed: true, attempts: 1 },
+    'uf1841-l2-lab1': { completed: false, attempts: 0 },
+  });
   assert.equal({}.polluted, undefined);
 });
 
@@ -438,6 +540,217 @@ check('computeCampaignProgress: solo cuenta zonas disponibles y calcula insignia
 });
 
 // ---------------------------------------------------------------------------
+// 2b. Laboratorio autocorregible determinista (sin ejecutar código alumnado)
+// ---------------------------------------------------------------------------
+check('Laboratorio: plantilla de huecos, ids y tipos soportados', () => {
+  assert.deepEqual(LAB_TYPES, { ORDER: 'order', FILL: 'fill', PREDICT: 'predict', REVIEW: 'review' });
+  assert.equal(isSupportedLabType('order'), true);
+  assert.equal(isSupportedLabType('exec'), false);
+  assert.equal(isSupportedLabType(null), false);
+  assert.equal(isValidLabId('uf1841-l1-lab1'), true);
+  assert.equal(isValidLabId('__proto__'), false);
+  assert.equal(isValidLabId('../otro'), false);
+  assert.equal(isValidLabId(''), false);
+
+  const parsed = parseFillTemplate('a {{1}} b {{2}}');
+  assert.equal(parsed.valid, true);
+  assert.equal(parsed.blanks, 2);
+  assert.deepEqual(parsed.parts, [
+    { type: 'text', value: 'a ' },
+    { type: 'blank', index: 0 },
+    { type: 'text', value: ' b ' },
+    { type: 'blank', index: 1 },
+  ]);
+  assert.equal(parseFillTemplate('sin huecos').valid, false);
+  assert.equal(parseFillTemplate('{{2}}').valid, false);
+  assert.equal(parseFillTemplate('{{1}} {{3}}').valid, false);
+  assert.equal(parseFillTemplate('').valid, false);
+  assert.equal(parseFillTemplate(null).valid, false);
+});
+
+check('Laboratorio: permutación inicial determinista y nunca resuelta de salida', () => {
+  const blocks = ['a', 'b', 'c', 'd'];
+  const first = createOrderedLab('uf1841-l3-lab1', blocks);
+  const second = createOrderedLab('uf1841-l3-lab1', blocks);
+  assert.deepEqual(first, second);
+  assert.deepEqual([...first].sort(), [0, 1, 2, 3]);
+  assert.notDeepEqual(first, [0, 1, 2, 3]);
+  assert.deepEqual(createOrderedLab('x', []), []);
+  assert.deepEqual(createOrderedLab('x', ['a']), [0]);
+  const two = createOrderedLab('x', ['a', 'b']);
+  assert.deepEqual(two, [1, 0]);
+});
+
+check('Laboratorio: evaluador order detecta incompletos, duplicados y solución', () => {
+  const exercise = uf1841.lecciones[2].laboratorio[0];
+  assert.equal(exercise.tipo, 'order');
+  const solution = exercise.bloques.map((_, index) => index);
+  const solved = evaluateLabExercise(exercise, solution);
+  assert.equal(solved.valid, true);
+  assert.equal(solved.answered, true);
+  assert.equal(solved.correct, true);
+
+  const shuffled = createOrderedLab(exercise.id, exercise.bloques);
+  const wrong = evaluateLabExercise(exercise, shuffled);
+  assert.equal(wrong.answered, true);
+  assert.equal(wrong.correct, false);
+
+  const incomplete = evaluateLabExercise(exercise, [0, 1]);
+  assert.equal(incomplete.valid, true);
+  assert.equal(incomplete.answered, false);
+  assert.equal(incomplete.correct, false);
+
+  const duplicated = evaluateLabExercise(exercise, [0, 0, 1, 2, 3, 4, 5]);
+  assert.equal(duplicated.answered, false);
+
+  const malformed = evaluateLabExercise(exercise, '0,1,2,3,4,5,6');
+  assert.equal(malformed.answered, false);
+
+  const response = [...solution];
+  evaluateLabExercise(exercise, response);
+  assert.deepEqual(response, solution);
+});
+
+check('Laboratorio: evaluador fill exige todos los huecos y tolera ejercicios mal formados', () => {
+  const exercise = uf1843.lecciones[0].laboratorio[0];
+  assert.equal(exercise.tipo, 'fill');
+  const correct = evaluateLabExercise(exercise, exercise.solucion);
+  assert.equal(correct.valid, true);
+  assert.equal(correct.answered, true);
+  assert.equal(correct.correct, true);
+
+  const wrong = evaluateLabExercise(exercise, [exercise.solucion[0], 'A', 'manual']);
+  assert.equal(wrong.answered, true);
+  assert.equal(wrong.correct, false);
+
+  const incomplete = evaluateLabExercise(exercise, [exercise.solucion[0], '', 'manual']);
+  assert.equal(incomplete.answered, false);
+  assert.equal(incomplete.correct, false);
+
+  const missing = evaluateLabExercise(exercise, [exercise.solucion[0]]);
+  assert.equal(missing.answered, false);
+
+  const notArray = evaluateLabExercise(exercise, 'AAA');
+  assert.equal(notArray.answered, false);
+
+  const badTemplate = evaluateLabExercise(
+    { id: 'uf1841-l1-lab9', tipo: 'fill', plantilla: '{{2}}', banco: ['a'], solucion: ['a'] },
+    ['a']
+  );
+  assert.equal(badTemplate.valid, false);
+  assert.equal(badTemplate.answered, false);
+
+  const badToken = evaluateLabExercise(
+    { id: 'uf1841-l1-lab9', tipo: 'fill', plantilla: '{{1}}', banco: ['a'], solucion: ['b'] },
+    ['b']
+  );
+  assert.equal(badToken.valid, false);
+});
+
+check('Laboratorio: evaluador predict/review valida índice, opciones y ejercicio', () => {
+  const predict = uf1842.lecciones[1].laboratorio[0];
+  assert.equal(predict.tipo, 'predict');
+  const ok = evaluateLabExercise(predict, predict.correcta);
+  assert.equal(ok.valid, true);
+  assert.equal(ok.answered, true);
+  assert.equal(ok.correct, true);
+
+  const wrong = evaluateLabExercise(predict, (predict.correcta + 1) % predict.opciones.length);
+  assert.equal(wrong.answered, true);
+  assert.equal(wrong.correct, false);
+
+  for (const response of [-1, 99, '1', null, undefined, 1.5]) {
+    const result = evaluateLabExercise(predict, response);
+    assert.equal(result.valid, true);
+    assert.equal(result.answered, false, `respuesta inválida ${String(response)}`);
+    assert.equal(result.correct, false);
+  }
+
+  const badCorrect = evaluateLabExercise(
+    { id: 'x-lab1', tipo: 'review', opciones: ['a', 'b'], correcta: 5 },
+    0
+  );
+  assert.equal(badCorrect.valid, false);
+
+  for (const invalid of [null, 'texto', { id: 'x-lab1', tipo: 'exec' }, { id: 'mal id', tipo: 'order' }]) {
+    const result = evaluateLabExercise(invalid, 0);
+    assert.equal(result.valid, false);
+    assert.equal(result.answered, false);
+    assert.equal(result.correct, false);
+  }
+  assert.deepEqual(listLessonLabs({ laboratorio: [null, { id: 'x-lab1', tipo: 'exec' }] }), []);
+});
+
+check('Laboratorio: progreso inmutable, conserva resuelto y calcula UF y campaña', () => {
+  const p0 = createInitialProgress();
+  const failed = recordLabResult(p0, 'uf1841-l1-lab1', false);
+  assert.equal(failed.valid, true);
+  assert.equal(failed.completed, false);
+  assert.equal(failed.firstCompletion, false);
+  assert.equal(failed.attempts, 1);
+  assert.deepEqual(p0.labs, {});
+
+  const truthyString = recordLabResult(failed.progress, 'uf1841-l1-lab1', 'sí');
+  assert.equal(truthyString.completed, false);
+  assert.equal(truthyString.attempts, 2);
+
+  const solved = recordLabResult(truthyString.progress, 'uf1841-l1-lab1', true);
+  assert.equal(solved.completed, true);
+  assert.equal(solved.firstCompletion, true);
+  assert.equal(solved.attempts, 3);
+  assert.deepEqual(getLabProgress(solved.progress, 'uf1841-l1-lab1'), {
+    completed: true,
+    attempts: 3,
+  });
+
+  const repeated = recordLabResult(solved.progress, 'uf1841-l1-lab1', false);
+  assert.equal(repeated.completed, true, 'un acierto no se pierde al fallar después');
+  assert.equal(repeated.firstCompletion, false);
+  assert.equal(getLabProgress(repeated.progress, 'uf1841-l1-lab1').attempts, 4);
+
+  const copy = getLabProgress(repeated.progress, 'uf1841-l1-lab1');
+  copy.completed = false;
+  assert.equal(getLabProgress(repeated.progress, 'uf1841-l1-lab1').completed, true);
+
+  const invalid = recordLabResult(repeated.progress, '../otro', true);
+  assert.equal(invalid.valid, false);
+  assert.deepEqual(invalid.progress, repeated.progress);
+  assert.deepEqual(getLabProgress(repeated.progress, 'inexistente'), {
+    completed: false,
+    attempts: 0,
+  });
+
+  const ufInitial = computeUfLabProgress(createInitialProgress(), uf1841);
+  assert.equal(ufInitial.total, 4);
+  assert.equal(ufInitial.completed, 0);
+  assert.equal(ufInitial.percent, 0);
+  const ufOne = computeUfLabProgress(solved.progress, uf1841);
+  assert.equal(ufOne.completed, 1);
+  assert.equal(ufOne.percent, 25);
+  assert.equal(ufOne.exercises.find((item) => item.id === 'uf1841-l1-lab1').completed, true);
+
+  const campaignInitial = computeCampaignLabProgress(createInitialProgress(), syllabus, ufByCode);
+  assert.equal(campaignInitial.total, 12);
+  assert.equal(campaignInitial.completed, 0);
+  assert.equal(campaignInitial.zones.length, 3);
+
+  let allUf1 = createInitialProgress();
+  for (const lesson of uf1841.lecciones) {
+    for (const exercise of lesson.laboratorio) {
+      allUf1 = recordLabResult(allUf1, exercise.id, true).progress;
+    }
+  }
+  const campaignPartial = computeCampaignLabProgress(allUf1, syllabus, ufByCode);
+  assert.equal(campaignPartial.completed, 4);
+  assert.equal(campaignPartial.percent, 33);
+  assert.equal(campaignPartial.zones[0].completed, 4);
+  assert.equal(campaignPartial.zones[1].completed, 0);
+
+  const missionsUnaffected = computeCampaignProgress(allUf1, syllabus, ufByCode);
+  assert.equal(missionsUnaffected.passed, 0, 'los laboratorios no alteran las misiones superadas');
+});
+
+// ---------------------------------------------------------------------------
 // 3. Vista Academia, navegación e i18n
 // ---------------------------------------------------------------------------
 const academiaJs = fs.readFileSync(path.join(FRONTEND_DIR, 'js', 'modules', 'academia.js'), 'utf8');
@@ -455,10 +768,19 @@ check('Integración: botón de navegación Academia, import en app.js y guarda d
   assert.ok(appJs.includes('container.dataset.view = safeView'));
 });
 
-check('Seguridad: Academia no usa eval, new Function ni estilos inline', () => {
+check('Seguridad: Academia y laboratorio no usan eval, new Function ni estilos inline', () => {
+  const labJs = fs.readFileSync(path.join(FRONTEND_DIR, 'js', 'core', 'academia-lab.js'), 'utf8');
   assert.equal(/\beval\s*\(/.test(academiaJs), false);
   assert.equal(/new\s+Function\s*\(/.test(academiaJs), false);
   assert.equal(/\sstyle\s*=\s*["'`]/i.test(academiaJs), false);
+  assert.equal(/\beval\s*\(/.test(labJs), false);
+  assert.equal(/new\s+Function\s*\(/.test(labJs), false);
+  assert.equal(/\sstyle\s*=\s*["'`]/i.test(labJs), false);
+  assert.equal(/Math\.random\s*\(/.test(labJs), false, 'el laboratorio debe ser determinista');
+  assert.ok(academiaJs.includes('renderLab('));
+  assert.ok(academiaJs.includes('evaluateLabExercise('));
+  assert.ok(academiaJs.includes('data-lab-blank'));
+  assert.ok(academiaJs.includes('data-lab-move'));
 });
 
 check('i18n: todas las claves usadas por Academia existen en CA, ES y EN', () => {
@@ -474,6 +796,34 @@ check('i18n: todas las claves usadas por Academia existen en CA, ES y EN', () =>
     }
   }
   assert.ok(dictionaries.ca.nav_academia && dictionaries.es.nav_academia && dictionaries.en.nav_academia);
+  const labKeys = [
+    'academia_lesson_lab',
+    'academia_lab_heading',
+    'academia_lab_intro',
+    'academia_lab_type_order',
+    'academia_lab_type_fill',
+    'academia_lab_type_predict',
+    'academia_lab_type_review',
+    'academia_lab_move_up',
+    'academia_lab_move_down',
+    'academia_lab_check',
+    'academia_lab_incomplete',
+    'academia_lab_correct',
+    'academia_lab_incorrect',
+    'academia_lab_retry',
+    'academia_lab_status_done',
+    'academia_lab_status_pending',
+    'academia_lab_progress',
+    'academia_lab_progress_aria',
+  ];
+  for (const lang of LANGS) {
+    for (const key of labKeys) {
+      assert.ok(
+        typeof dictionaries[lang][key] === 'string' && dictionaries[lang][key].length > 0,
+        `Falta ${key} en ${lang}.json`
+      );
+    }
+  }
 });
 
 // ---------------------------------------------------------------------------
