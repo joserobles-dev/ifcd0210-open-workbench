@@ -91,19 +91,20 @@ La propuesta evaluada el 2026-12-28 convierte el temario en una **campaña de re
 
 - **Positivas:** base sólida para exámenes oficiales y para el MVP 2; contenido desacoplado de la UI; fácil añadir nuevas UF; Zero-PII desde el día 1; sin coste ni dependencias.
 - **Riesgos:** la calidad pedagógica de los textos y preguntas requiere revisión docente; el contenido trilingüe multiplica el trabajo editorial; la ejecución de código queda explícitamente para una fase posterior con sandbox/backend.
-- **Pendiente:** UF1842 y UF1843 (completar MF0491), MF0492 (con PHP 8.5), MF0493, tema arcade opcional, laboratorio autocorregible con ejecución segura, simulador de examen completo, validación docente (firma).
+- **Pendiente:** MF0492_3 (UF1844–UF1846, con PHP 8.5), MF0493_3 y MP0391; tema arcade opcional, laboratorio autocorregible con ejecución segura, simulador de examen completo, validación docente (firma) y ampliación de `ui-audit.mjs` a Academia.
 
 ---
 
-## 6. Estado de implementación (2026-12-28)
+## 6. Estado de implementación (2026-12-29)
 
 - [x] Diseño y modelo de datos.
 - [x] `syllabus.json` con MF0491_3, MF0492_3, MF0493_3 y MP0391.
 - [x] Contenido inicial **UF1841** (4 lecciones + banco de preguntas) en CA/ES/EN.
+- [x] Contenido **UF1842** y **UF1843** (4 lecciones y 16 preguntas cada una) en CA/ES/EN; `syllabus.json` las marca `disponible` con su archivo y el harness de Academia valida las 3 UF (12 lecciones, 48 preguntas, 3 zonas/insignias).
 - [x] Núcleo puro de progreso `academia-progress.js` + tests.
 - [x] Vista **Academia** en frontend: mapa de campaña, misión, test, ficha oficial, progreso local.
-- [x] `test-academia.mjs` integrado en `pnpm test`.
-- [ ] UF1842 y UF1843.
+- [x] `test-academia.mjs` integrado en `pnpm test` y parametrizado para las 3 UF de MF0491_3.
+- [ ] MF0492_3 (UF1844–UF1846 con PHP 8.5), MF0493_3 y MP0391.
 - [ ] Tema arcade `data-theme` completo y toggle visual.
 - [ ] Laboratorio de código editable y simulacro de examen cronometrado.
 - [ ] Firma/validación docente.
@@ -115,3 +116,10 @@ La propuesta evaluada el 2026-12-28 convierte el temario en una **campaña de re
 - Smoke en Chrome headless vía CDP (script temporal, no versionado): **29/29** comprobaciones sobre mapa, lección, test incompleto y correcto, persistencia, ficha oficial, cambio CA→ES→CA, reinicio de progreso, carrera de vistas y cero violaciones CSP.
 - axe-core 4.14.1 sobre mapa, lección, test y ficha oficial (CA/ES): **0 violaciones** (1 `incomplete` de contraste en el código de la lección, sin impacto serious/critical).
 - Limitación consciente: el smoke y la pasada axe de Academia no están versionados en `tests/harnesses/ui-audit.mjs`; queda como mejora ampliar el arnés oficial de UI para cubrir también Academia.
+
+### Verificación del corte (2026-12-29)
+
+- **Contenido MF0491_3 completo:** `uf1842.json` (arquitectura web y capa cliente, lenguajes de guion, DOM/eventos/asincronía, multimedia y componentes) y `uf1843.json` (marco y conformidad WCAG, pautas prácticas, usabilidad y diseño centrado en usuario, evaluación y mejora), 4 lecciones × 4 preguntas cada uno en CA/ES/EN.
+- `syllabus.json`: UF1841, UF1842 y UF1843 `disponible`; el resto sigue `proximamente` con `archivo: null`.
+- **`pnpm test` en verde: 63/63** (audit-frontend 23 + test-core 20 + test-academia 20), con el harness de Academia ampliado a las 3 UF (esquema, ids, 12 lecciones, 48 preguntas, filtraciones de castellano en CA, campaña de 12 misiones / 3 insignias).
+- `pnpm audit:ui` **no se ha re-ejecutado** en este corte (solo cambian datos JSON y tests, no la UI); el smoke y la pasada axe de Academia siguen siendo scripts temporales fuera del repo.

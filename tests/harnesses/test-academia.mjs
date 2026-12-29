@@ -56,10 +56,14 @@ function isLocalized(value) {
 console.log('\n🔍 Iniciando Test Harness #03: Academia IFCD0210...\n');
 
 // ---------------------------------------------------------------------------
-// 1. Contenido: syllabus y UF1841
+// 1. Contenido: syllabus y UF1841, UF1842, UF1843
 // ---------------------------------------------------------------------------
 const syllabus = readJson(path.join(DATA_DIR, 'syllabus.json'));
 const uf1841 = readJson(path.join(DATA_DIR, 'uf1841.json'));
+const uf1842 = readJson(path.join(DATA_DIR, 'uf1842.json'));
+const uf1843 = readJson(path.join(DATA_DIR, 'uf1843.json'));
+const ufByCode = { UF1841: uf1841, UF1842: uf1842, UF1843: uf1843 };
+const availableUFs = Object.values(ufByCode);
 
 check('Syllabus: certificado IFCD0210 y referencia BOE-A-2011-19503', () => {
   assert.equal(syllabus.certificado.codigo, 'IFCD0210');
@@ -88,86 +92,127 @@ check('Syllabus: regiones con nombre, región de campaña y zonas localizadas CA
   }
 });
 
-check('Syllabus: UF1841 disponible y apunta a uf1841.json', () => {
+check('Syllabus: UF1841, UF1842 y UF1843 disponibles con su archivo; el resto próximamente', () => {
   const zones = syllabus.regiones.flatMap((region) => region.zonas);
-  const uf1841Zone = zones.find((zone) => zone.codigo === 'UF1841');
-  assert.ok(uf1841Zone);
-  assert.equal(uf1841Zone.estado, 'disponible');
-  assert.equal(uf1841Zone.archivo, 'uf1841.json');
+  const expected = { UF1841: 'uf1841.json', UF1842: 'uf1842.json', UF1843: 'uf1843.json' };
+  for (const [code, file] of Object.entries(expected)) {
+    const zone = zones.find((item) => item.codigo === code);
+    assert.ok(zone, `falta la zona ${code}`);
+    assert.equal(zone.estado, 'disponible');
+    assert.equal(zone.archivo, file);
+  }
   const available = zones.filter((zone) => zone.estado === 'disponible');
-  assert.equal(available.length, 1, 'Solo UF1841 debe estar disponible en este corte');
+  assert.equal(available.length, 3, 'Solo UF1841, UF1842 y UF1843 deben estar disponibles en este corte');
+  for (const zone of zones.filter((item) => item.estado === 'proximamente')) {
+    assert.equal(zone.archivo, null, `${zone.codigo} aún no debe tener archivo`);
+  }
 });
 
-check('Syllabus y UF1841 no convierten horas ni fechas en progreso de juego', () => {
+check('Syllabus y contenidos no convierten horas ni fechas en progreso de juego', () => {
   const forbidden = ['horas', 'duracion', 'duración', 'fechas', 'calendario'];
-  for (const key of forbidden) {
-    assert.equal(Object.prototype.hasOwnProperty.call(syllabus, key), false);
-    assert.equal(Object.prototype.hasOwnProperty.call(uf1841, key), false);
+  for (const doc of [syllabus, ...availableUFs]) {
+    for (const key of forbidden) {
+      assert.equal(Object.prototype.hasOwnProperty.call(doc, key), false);
+    }
   }
 });
 
-check('UF1841: metadatos oficiales y 4 lecciones', () => {
-  assert.equal(uf1841.uf, 'UF1841');
-  assert.equal(uf1841.modulo, 'MF0491_3');
-  assert.equal(uf1841.boe, 'BOE-A-2011-19503');
-  assert.equal(uf1841.lecciones.length, 4);
+check('UF1841, UF1842 y UF1843: metadatos oficiales de MF0491_3 y 4 lecciones cada una', () => {
+  assert.deepEqual(
+    availableUFs.map((uf) => uf.uf),
+    ['UF1841', 'UF1842', 'UF1843']
+  );
+  for (const uf of availableUFs) {
+    assert.equal(uf.modulo, 'MF0491_3');
+    assert.equal(uf.boe, 'BOE-A-2011-19503');
+    assert.equal(uf.lecciones.length, 4, `${uf.uf} debe tener 4 lecciones`);
+  }
 });
 
-check('UF1841: lecciones con referencia oficial, explicación trilingüe, código y puntos clave', () => {
+check('UF1841, UF1842 y UF1843: lecciones con referencia oficial, explicación trilingüe, código y puntos clave', () => {
   const lessonIds = new Set();
-  for (const lesson of uf1841.lecciones) {
-    assert.ok(/^uf1841-l\d+$/.test(lesson.id), `id de lección inválido: ${lesson.id}`);
-    assert.equal(lessonIds.has(lesson.id), false, `id duplicado: ${lesson.id}`);
-    lessonIds.add(lesson.id);
-    assert.ok(typeof lesson.refOficial === 'string' && lesson.refOficial.includes('UF1841'));
-    for (const field of ['titulo', 'oficial', 'explicacion', 'moderno']) {
-      assert.ok(isLocalized(lesson[field]), `${lesson.id}.${field} incompleto en CA/ES/EN`);
+  for (const uf of availableUFs) {
+    const prefix = uf.uf.toLowerCase();
+    for (const lesson of uf.lecciones) {
+      assert.ok(new RegExp(`^${prefix}-l\\d+$`).test(lesson.id), `id de lección inválido: ${lesson.id}`);
+      assert.equal(lessonIds.has(lesson.id), false, `id duplicado: ${lesson.id}`);
+      lessonIds.add(lesson.id);
+      assert.ok(typeof lesson.refOficial === 'string' && lesson.refOficial.includes(uf.uf));
+      for (const field of ['titulo', 'oficial', 'explicacion', 'moderno']) {
+        assert.ok(isLocalized(lesson[field]), `${lesson.id}.${field} incompleto en CA/ES/EN`);
+      }
+      assert.ok(Array.isArray(lesson.comparativa) && lesson.comparativa.length > 0);
+      for (const item of lesson.comparativa) {
+        assert.ok(isLocalized(item.etiqueta), `${lesson.id} comparativa sin etiqueta trilingüe`);
+        assert.ok(typeof item.antiguo === 'string' && item.antiguo.trim().length > 0);
+        assert.ok(typeof item.actual === 'string' && item.actual.trim().length > 0);
+      }
+      assert.ok(Array.isArray(lesson.puntosClave) && lesson.puntosClave.length >= 3);
+      for (const point of lesson.puntosClave) assert.ok(isLocalized(point));
     }
-    assert.ok(Array.isArray(lesson.comparativa) && lesson.comparativa.length > 0);
-    for (const item of lesson.comparativa) {
-      assert.ok(isLocalized(item.etiqueta), `${lesson.id} comparativa sin etiqueta trilingüe`);
-      assert.ok(typeof item.antiguo === 'string' && item.antiguo.trim().length > 0);
-      assert.ok(typeof item.actual === 'string' && item.actual.trim().length > 0);
-    }
-    assert.ok(Array.isArray(lesson.puntosClave) && lesson.puntosClave.length >= 3);
-    for (const point of lesson.puntosClave) assert.ok(isLocalized(point));
   }
+  assert.equal(lessonIds.size, 12);
 });
 
-check('UF1841: banco de preguntas válido (4 opciones, índice correcto, explicación trilingüe)', () => {
+check('UF1841, UF1842 y UF1843: banco de preguntas válido (4 opciones, índice correcto, explicación trilingüe)', () => {
   const questionIds = new Set();
-  for (const lesson of uf1841.lecciones) {
-    assert.ok(Array.isArray(lesson.preguntas) && lesson.preguntas.length >= 3);
-    for (const question of lesson.preguntas) {
-      assert.ok(/^uf1841-l\d+-q\d+$/.test(question.id), `id de pregunta inválido: ${question.id}`);
-      assert.equal(questionIds.has(question.id), false, `id duplicado: ${question.id}`);
-      questionIds.add(question.id);
-      assert.ok(isLocalized(question.enunciado));
-      assert.ok(isLocalized(question.explicacion));
-      assert.ok(Array.isArray(question.opciones) && question.opciones.length === 4);
-      for (const option of question.opciones) assert.ok(isLocalized(option));
-      assert.ok(Number.isInteger(question.correcta));
-      assert.ok(question.correcta >= 0 && question.correcta < question.opciones.length);
+  for (const uf of availableUFs) {
+    const prefix = uf.uf.toLowerCase();
+    for (const lesson of uf.lecciones) {
+      assert.ok(Array.isArray(lesson.preguntas) && lesson.preguntas.length >= 3);
+      for (const question of lesson.preguntas) {
+        assert.ok(
+          new RegExp(`^${prefix}-l\\d+-q\\d+$`).test(question.id),
+          `id de pregunta inválido: ${question.id}`
+        );
+        assert.equal(questionIds.has(question.id), false, `id duplicado: ${question.id}`);
+        questionIds.add(question.id);
+        assert.ok(isLocalized(question.enunciado));
+        assert.ok(isLocalized(question.explicacion));
+        assert.ok(Array.isArray(question.opciones) && question.opciones.length === 4);
+        for (const option of question.opciones) assert.ok(isLocalized(option));
+        assert.ok(Number.isInteger(question.correcta));
+        assert.ok(question.correcta >= 0 && question.correcta < question.opciones.length);
+      }
     }
   }
+  assert.ok(questionIds.size >= 36, `Se esperaban al menos 36 preguntas y hay ${questionIds.size}`);
 });
 
-check('UF1841: textos catalanes sin filtraciones en castellano detectadas', () => {
-  const rawCa = JSON.stringify(uf1841, (key, value) => (key === 'ca' ? value : value));
+check('UF1841, UF1842 y UF1843: textos catalanes sin filtraciones en castellano detectadas', () => {
   const caStrings = [];
-  (function collect(value, key) {
-    if (typeof value === 'string' && key === 'ca') caStrings.push(value);
-    else if (value && typeof value === 'object') {
-      for (const [childKey, childValue] of Object.entries(value)) collect(childValue, childKey);
-    }
-  })(uf1841, null);
-  const leaks = ['La validez', 'cómo', 'propiedades', 'El diseño responsive', "d'fàcil"];
+  for (const uf of availableUFs) {
+    (function collect(value, key) {
+      if (typeof value === 'string' && key === 'ca') caStrings.push(value);
+      else if (value && typeof value === 'object') {
+        for (const [childKey, childValue] of Object.entries(value)) collect(childValue, childKey);
+      }
+    })(uf, null);
+  }
+  const leaks = [
+    'La validez',
+    'cómo',
+    'propiedades',
+    'El diseño responsive',
+    "d'fàcil",
+    'sencill',
+    'usuario',
+    'formulario',
+    'interfaz',
+    'imagen',
+    'botón',
+    'enlace',
+    'teclado',
+    'archivo',
+    'lenguaje',
+    'código',
+  ];
   for (const caText of caStrings) {
     for (const leak of leaks) {
       assert.equal(caText.includes(leak), false, `Posible castellano en CA: "${leak}" en "${caText}"`);
     }
   }
-  assert.ok(caStrings.length > 0 && rawCa.length > 0);
+  assert.ok(caStrings.length >= 150, `Se esperaban textos CA y solo hay ${caStrings.length}`);
 });
 
 // ---------------------------------------------------------------------------
@@ -347,22 +392,40 @@ check('computeUfProgress: 4 lecciones, porcentaje por misiones superadas e insig
 });
 
 check('computeCampaignProgress: solo cuenta zonas disponibles y calcula insignias', () => {
-  const initial = computeCampaignProgress(createInitialProgress(), syllabus, { UF1841: uf1841 });
-  assert.equal(initial.total, 4);
+  const initial = computeCampaignProgress(createInitialProgress(), syllabus, ufByCode);
+  assert.equal(initial.total, 12);
   assert.equal(initial.passed, 0);
-  assert.equal(initial.availableZones, 1);
+  assert.equal(initial.availableZones, 3);
   assert.equal(initial.badges, 0);
-  assert.equal(initial.zones.length, 1);
+  assert.equal(initial.zones.length, 3);
+  assert.deepEqual(
+    initial.zones.map((zone) => zone.codigo),
+    ['UF1841', 'UF1842', 'UF1843']
+  );
 
-  let progressState = createInitialProgress();
+  let oneUf = createInitialProgress();
   for (const lesson of uf1841.lecciones) {
-    progressState = recordQuizResult(progressState, lesson.id, 4, 4).progress;
+    oneUf = recordQuizResult(oneUf, lesson.id, 4, 4).progress;
   }
-  const done = computeCampaignProgress(progressState, syllabus, { UF1841: uf1841 });
-  assert.equal(done.passed, 4);
+  const partial = computeCampaignProgress(oneUf, syllabus, ufByCode);
+  assert.equal(partial.passed, 4);
+  assert.equal(partial.percent, 33);
+  assert.equal(partial.badges, 1);
+  assert.equal(partial.zones[0].completed, true);
+  assert.equal(partial.zones[1].completed, false);
+  assert.equal(partial.zones[2].completed, false);
+
+  let progressState = oneUf;
+  for (const uf of [uf1842, uf1843]) {
+    for (const lesson of uf.lecciones) {
+      progressState = recordQuizResult(progressState, lesson.id, 4, 4).progress;
+    }
+  }
+  const done = computeCampaignProgress(progressState, syllabus, ufByCode);
+  assert.equal(done.passed, 12);
   assert.equal(done.percent, 100);
-  assert.equal(done.badges, 1);
-  assert.equal(done.zones[0].completed, true);
+  assert.equal(done.badges, 3);
+  assert.ok(done.zones.every((zone) => zone.completed));
 });
 
 // ---------------------------------------------------------------------------

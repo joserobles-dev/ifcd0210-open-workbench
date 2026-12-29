@@ -1,0 +1,819 @@
+{
+  "uf": "UF1842",
+  "modulo": "MF0491_3",
+  "boe": "BOE-A-2011-19503",
+  "lecciones": [
+    {
+      "id": "uf1842-l1",
+      "titulo": {
+        "ca": "Arquitectura web, navegador i capa client",
+        "es": "Arquitectura web, navegador y capa cliente",
+        "en": "Web architecture, browser and client layer"
+      },
+      "refOficial": "UF1842 · C1 / C3 · CE1.1 / CE1.2 / CE3.1 · Contenido 1–2",
+      "oficial": {
+        "ca": "El temari descriu l'arquitectura en capes de les aplicacions web i la interacció entre client i servidor. Cal conèixer l'arquitectura d'un navegador (interfície, motors d'exploració i de presentació, persistència, xarxa, intèrpret de scripts), comparar navegadors, entendre la seguretat i la conformitat amb estàndards, i saber integrar aplicacions mitjançant adaptadors o connectors.",
+        "es": "El temario describe la arquitectura en capas de las aplicaciones web y la interacción entre cliente y servidor. Hay que conocer la arquitectura de un navegador (interfaz, motores de exploración y de presentación, persistencia, red, intérprete de scripts), comparar navegadores, entender la seguridad y la conformidad con estándares, y saber integrar aplicaciones mediante adaptadores o conectores.",
+        "en": "The syllabus describes the layered architecture of web applications and the interaction between client and server. You must know how a browser is built (user interface, rendering and presentation engines, persistence, networking, script interpreter), compare browsers, understand security and standards compliance, and integrate applications through adapters or plug-ins."
+      },
+      "explicacion": {
+        "ca": "Una aplicació web és com una botiga: el servidor és el magatzem i la cuina; el navegador és el taulell on atenem la clientela. El navegador demana fitxers i dades (HTML, CSS, JavaScript, imatges, JSON), els interpreta i dibuixa la pàgina. Els motors són les peces que llegeixen el codi i pinten la pantalla. Quan parlem de components reutilitzables, pensem en peces amb una funció clara que es poden cridar des de diverses pàgines sense copiar i enganxar codi.",
+        "es": "Una aplicación web es como una tienda: el servidor es el almacén y la cocina; el navegador es el mostrador donde atendemos al público. El navegador pide archivos y datos (HTML, CSS, JavaScript, imágenes, JSON), los interpreta y dibuja la página. Los motores son las piezas que leen el código y pintan la pantalla. Cuando hablamos de componentes reutilizables, pensamos en piezas con una función clara que se pueden llamar desde varias páginas sin copiar y pegar código.",
+        "en": "A web application is like a shop: the server is the warehouse and the kitchen; the browser is the counter where we serve visitors. The browser requests files and data (HTML, CSS, JavaScript, images, JSON), interprets them and paints the page. Engines are the parts that read code and draw the screen. Reusable components are pieces with a clear purpose that can be called from several pages without copy-pasting code."
+      },
+      "moderno": {
+        "ca": "Avui es parla d'SPA (React, Vue, Angular), renderitzat en servidor (SSR) i aplicacions web progressives (PWA). Els antics connectors NPAPI, els applets de Java i Flash han desaparegut; els navegadors moderns (Chromium/Blink, Firefox/Gecko, Safari/WebKit) ofereixen APIs web estàndard, aïllament sandbox i Content Security Policy (CSP). El codi es reparteix en mòduls ES i es comunica amb el servidor amb fetch/JSON sobre HTTPS.",
+        "es": "Hoy se habla de SPA (React, Vue, Angular), renderizado en servidor (SSR) y aplicaciones web progresivas (PWA). Los antiguos conectores NPAPI, los applets de Java y Flash han desaparecido; los navegadores modernos (Chromium/Blink, Firefox/Gecko, Safari/WebKit) ofrecen APIs web estándar, aislamiento sandbox y Content Security Policy (CSP). El código se reparte en módulos ES y se comunica con el servidor con fetch/JSON sobre HTTPS.",
+        "en": "Today we talk about SPAs (React, Vue, Angular), server-side rendering (SSR) and progressive web apps (PWA). Old NPAPI plug-ins, Java applets and Flash are gone; modern browsers (Chromium/Blink, Firefox/Gecko, Safari/WebKit) provide standard web APIs, sandbox isolation and Content Security Policy (CSP). Code is split into ES modules and talks to the server with fetch/JSON over HTTPS."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Connector propietari (Flash) davant APIs web estàndard",
+            "es": "Conector propietario (Flash) frente a APIs web estándar",
+            "en": "Proprietary plug-in (Flash) vs standard web APIs"
+          },
+          "antiguo": "<object type='application/x-shockwave-flash' data='menu.swf'>\n  <param name='movie' value='menu.swf'>\n</object>",
+          "actual": "<button type='button' id='menu-button' aria-expanded='false'>\n  Menú\n</button>\n<script type='module' src='./menu.js'></script>"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "Una aplicació web treballa en capes: presentació, lògica de client, lògica de servidor i dades.",
+          "es": "Una aplicación web trabaja en capas: presentación, lógica de cliente, lógica de servidor y datos.",
+          "en": "A web application works in layers: presentation, client logic, server logic and data."
+        },
+        {
+          "ca": "El navegador és un entorn d'execució amb motors, xarxa, emmagatzematge i regles de seguretat.",
+          "es": "El navegador es un entorno de ejecución con motores, red, almacenamiento y reglas de seguridad.",
+          "en": "The browser is a runtime with engines, networking, storage and security rules."
+        },
+        {
+          "ca": "Reutilitzar un component és integrar una peça provada amb una interfície clara, no copiar codi.",
+          "es": "Reutilizar un componente es integrar una pieza probada con una interfaz clara, no copiar código.",
+          "en": "Reusing a component means integrating a tested piece with a clear interface, not copying code."
+        },
+        {
+          "ca": "Els connectors propietaris han estat substituïts per estàndards web i APIs del navegador.",
+          "es": "Los conectores propietarios han sido sustituidos por estándares web y APIs del navegador.",
+          "en": "Proprietary plug-ins have been replaced by web standards and browser APIs."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1842-l1-q1",
+          "enunciado": {
+            "ca": "Quina capa s'encarrega de mostrar la interfície i respondre als clics de la persona usuària?",
+            "es": "¿Qué capa se encarga de mostrar la interfaz y responder a los clics de la persona usuaria?",
+            "en": "Which layer displays the interface and responds to user clicks?"
+          },
+          "opciones": [
+            {
+              "ca": "El servidor de base de dades",
+              "es": "El servidor de base de datos",
+              "en": "The database server"
+            },
+            {
+              "ca": "La capa client, al navegador",
+              "es": "La capa cliente, en el navegador",
+              "en": "The client layer, in the browser"
+            },
+            {
+              "ca": "El protocol HTTPS",
+              "es": "El protocolo HTTPS",
+              "en": "The HTTPS protocol"
+            },
+            {
+              "ca": "El fitxer de configuració del sistema operatiu",
+              "es": "El archivo de configuración del sistema operativo",
+              "en": "The operating system configuration file"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La capa client s'executa al navegador: presenta la interfície, escolta esdeveniments i demana dades al servidor quan cal.",
+            "es": "La capa cliente se ejecuta en el navegador: presenta la interfaz, escucha eventos y pide datos al servidor cuando hace falta.",
+            "en": "The client layer runs in the browser: it presents the interface, listens to events and requests data from the server when needed."
+          }
+        },
+        {
+          "id": "uf1842-l1-q2",
+          "enunciado": {
+            "ca": "Per a què serveix el motor de presentació d'un navegador?",
+            "es": "¿Para qué sirve el motor de presentación de un navegador?",
+            "en": "What is a browser's rendering engine used for?"
+          },
+          "opciones": [
+            {
+              "ca": "Per emmagatzemar les contrasenyes de les persones usuàries",
+              "es": "Para almacenar las contraseñas de las personas usuarias",
+              "en": "To store users' passwords"
+            },
+            {
+              "ca": "Per interpretar HTML i CSS i pintar la pàgina a la pantalla",
+              "es": "Para interpretar HTML y CSS y pintar la página en la pantalla",
+              "en": "To interpret HTML and CSS and paint the page on screen"
+            },
+            {
+              "ca": "Per xifrar les connexions HTTPS",
+              "es": "Para cifrar las conexiones HTTPS",
+              "en": "To encrypt HTTPS connections"
+            },
+            {
+              "ca": "Per decidir el nom de domini del lloc web",
+              "es": "Para decidir el nombre de dominio del sitio web",
+              "en": "To decide the website's domain name"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El motor de presentació tradueix l'HTML i el CSS en píxels. El motor d'exploració o JavaScript executa els scripts, i el mòdul de xarxa fa les peticions.",
+            "es": "El motor de presentación traduce el HTML y el CSS en píxeles. El motor de exploración o JavaScript ejecuta los scripts, y el módulo de red hace las peticiones.",
+            "en": "The rendering engine turns HTML and CSS into pixels. The JavaScript engine runs scripts, and the networking module makes requests."
+          }
+        },
+        {
+          "id": "uf1842-l1-q3",
+          "enunciado": {
+            "ca": "Què és un component de programari reutilitzable?",
+            "es": "¿Qué es un componente de software reutilizable?",
+            "en": "What is a reusable software component?"
+          },
+          "opciones": [
+            {
+              "ca": "Un fitxer que només es pot fer servir en una pàgina",
+              "es": "Un archivo que solo se puede usar en una página",
+              "en": "A file that can only be used on one page"
+            },
+            {
+              "ca": "Una peça amb una funció definida i una interfície clara que es pot integrar en diverses pàgines",
+              "es": "Una pieza con una función definida y una interfaz clara que se puede integrar en varias páginas",
+              "en": "A piece with a defined purpose and a clear interface that can be integrated into several pages"
+            },
+            {
+              "ca": "Un estil visual que no es pot canviar mai",
+              "es": "Un estilo visual que no se puede cambiar nunca",
+              "en": "A visual style that can never be changed"
+            },
+            {
+              "ca": "Una base de dades compartida per tots els usuaris",
+              "es": "Una base de datos compartida por todos los usuarios",
+              "en": "A database shared by all users"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Un component encapsula una funcionalitat, rep dades d'entrada i retorna un resultat. Així es pot provar un cop i fer servir moltes vegades.",
+            "es": "Un componente encapsula una funcionalidad, recibe datos de entrada y devuelve un resultado. Así se puede probar una vez y usar muchas veces.",
+            "en": "A component encapsulates a feature, takes input data and returns a result. That way it can be tested once and reused many times."
+          }
+        },
+        {
+          "id": "uf1842-l1-q4",
+          "enunciado": {
+            "ca": "Quin és l'estàndard actual per incrustar una aplicació interactiva al navegador?",
+            "es": "¿Cuál es el estándar actual para incrustar una aplicación interactiva en el navegador?",
+            "en": "What is today's standard for embedding an interactive application in the browser?"
+          },
+          "opciones": [
+            {
+              "ca": "Els applets de Java",
+              "es": "Los applets de Java",
+              "en": "Java applets"
+            },
+            {
+              "ca": "Adobe Flash",
+              "es": "Adobe Flash",
+              "en": "Adobe Flash"
+            },
+            {
+              "ca": "Les APIs web estàndard com HTML, CSS i JavaScript",
+              "es": "Las APIs web estándar como HTML, CSS y JavaScript",
+              "en": "Standard web APIs such as HTML, CSS and JavaScript"
+            },
+            {
+              "ca": "Els connectors NPAPI",
+              "es": "Los conectores NPAPI",
+              "en": "NPAPI plug-ins"
+            }
+          ],
+          "correcta": 2,
+          "explicacion": {
+            "ca": "Els connectors propietaris s'han retirat dels navegadors moderns. Avui la integració es fa amb tecnologies web obertes i APIs del navegador.",
+            "es": "Los conectores propietarios se han retirado de los navegadores modernos. Hoy la integración se hace con tecnologías web abiertas y APIs del navegador.",
+            "en": "Proprietary plug-ins have been removed from modern browsers. Integration today uses open web technologies and browser APIs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1842-l2",
+      "titulo": {
+        "ca": "Llenguatges de guió: dades, funcions i control de flux",
+        "es": "Lenguajes de guion: datos, funciones y control de flujo",
+        "en": "Scripting languages: data, functions and control flow"
+      },
+      "refOficial": "UF1842 · C1 · CE1.2 / CE1.3 / CE1.4 / CE1.5 · Contenido 3–4",
+      "oficial": {
+        "ca": "El llenguatge de guió és el que dona vida al document web. Cal dominar-ne els fonaments: constants i variables, tipus de dades simples i estructurades, expressions i operadors, sentències, condicionals i bucles, funcions i procediments, paràmetres, àmbit local i global, recursivitat, llibreries, manipulació de text, arrays i diccionaris, i nocions bàsiques d'orientació a objectes (classes, objectes i herència). També cal comparar llenguatges de guió i saber documentar el codi.",
+        "es": "El lenguaje de guion es el que da vida al documento web. Hay que dominar sus fundamentos: constantes y variables, tipos de datos simples y estructurados, expresiones y operadores, sentencias, condicionales y bucles, funciones y procedimientos, parámetros, ámbito local y global, recursividad, librerías, manipulación de texto, arrays y diccionarios, y nociones básicas de orientación a objetos (clases, objetos y herencia). También hay que comparar lenguajes de guion y saber documentar el código.",
+        "en": "A scripting language brings the web document to life. You must master the basics: constants and variables, simple and structured data types, expressions and operators, statements, conditionals and loops, functions and procedures, parameters, local and global scope, recursion, libraries, text handling, arrays and dictionaries, and basic object orientation (classes, objects and inheritance). You must also compare scripting languages and document code."
+      },
+      "explicacion": {
+        "ca": "Un programa és una recepta: les variables guarden ingredients, les expressions fan càlculs, els condicionals decideixen un camí i els bucles repeteixen passos. Les funcions empaqueten una part de la recepta perquè es pugui reutilitzar i provar per separat. Si una funció es crida a si mateixa amb una entrada més petita fins a arribar a un cas senzill, parlem de recursivitat. Amb arrays i objectes agrupem moltes dades sota un sol nom, i amb JSON les enviem a un altre programa.",
+        "es": "Un programa es una receta: las variables guardan ingredientes, las expresiones hacen cálculos, los condicionales deciden un camino y los bucles repiten pasos. Las funciones empaquetan una parte de la receta para poder reutilizarla y probarla por separado. Si una función se llama a sí misma con una entrada más pequeña hasta llegar a un caso sencillo, hablamos de recursividad. Con arrays y objetos agrupamos muchos datos bajo un solo nombre, y con JSON los enviamos a otro programa.",
+        "en": "A program is like a recipe: variables hold ingredients, expressions do calculations, conditionals choose a path and loops repeat steps. Functions package part of the recipe so it can be reused and tested separately. When a function calls itself with a smaller input until it reaches a simple base case, that is recursion. Arrays and objects group many values under one name, and JSON lets us send them to another program."
+      },
+      "moderno": {
+        "ca": "JavaScript és el llenguatge de guió del navegador. Avui s'escriu amb const i let, funcions fletxa, classes, mòduls ES, arrays amb map/filter/reduce i objectes JSON. Per a projectes grans es pot afegir TypeScript per detectar errors abans d'executar. Els llenguatges de servidor (PHP 8.5, Python, Node.js) són una altra capa; el navegador només executa JavaScript (i WebAssembly), no PHP.",
+        "es": "JavaScript es el lenguaje de guion del navegador. Hoy se escribe con const y let, funciones flecha, clases, módulos ES, arrays con map/filter/reduce y objetos JSON. Para proyectos grandes se puede añadir TypeScript para detectar errores antes de ejecutar. Los lenguajes de servidor (PHP 8.5, Python, Node.js) son otra capa; el navegador solo ejecuta JavaScript (y WebAssembly), no PHP.",
+        "en": "JavaScript is the browser's scripting language. Today it is written with const and let, arrow functions, classes, ES modules, array methods such as map/filter/reduce and JSON objects. Large projects may add TypeScript to catch errors before running. Server languages (PHP 8.5, Python, Node.js) belong to another layer; the browser only runs JavaScript (and WebAssembly), not PHP."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Bucle amb var davant mètodes funcionals i const",
+            "es": "Bucle con var frente a métodos funcionales y const",
+            "en": "Loop with var vs functional methods and const"
+          },
+          "antiguo": "var preus = [10, 20, 30];\nvar dobles = [];\nfor (var i = 0; i < preus.length; i++) {\n  dobles.push(preus[i] * 2);\n}",
+          "actual": "const preus = [10, 20, 30];\nconst dobles = preus.map((preu) => preu * 2);\nconsole.log(`Total: ${dobles.reduce((a, b) => a + b, 0)} €`);"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "Variables amb const per defecte i let només si el valor ha de canviar.",
+          "es": "Variables con const por defecto y let solo si el valor debe cambiar.",
+          "en": "Use const by default and let only when the value must change."
+        },
+        {
+          "ca": "Les funcions agrupen codi reutilitzable; els paràmetres hi entren i return en retorna el resultat.",
+          "es": "Las funciones agrupan código reutilizable; los parámetros entran y return devuelve el resultado.",
+          "en": "Functions group reusable code; parameters go in and return sends the result back."
+        },
+        {
+          "ca": "Arrays i objectes organitzen dades; JSON és el format estàndard per intercanviar-les.",
+          "es": "Arrays y objetos organizan datos; JSON es el formato estándar para intercambiarlos.",
+          "en": "Arrays and objects organise data; JSON is the standard format for exchanging it."
+        },
+        {
+          "ca": "Documentar i provar cada funció evita errors difícils de rastrejar.",
+          "es": "Documentar y probar cada función evita errores difíciles de rastrear.",
+          "en": "Documenting and testing each function prevents hard-to-trace errors."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1842-l2-q1",
+          "enunciado": {
+            "ca": "Quina és la diferència entre const i let en JavaScript modern?",
+            "es": "¿Cuál es la diferencia entre const y let en JavaScript moderno?",
+            "en": "What is the difference between const and let in modern JavaScript?"
+          },
+          "opciones": [
+            {
+              "ca": "const impedeix reasignar la variable; let permet reasignar-la",
+              "es": "const impide reasignar la variable; let permite reasignarla",
+              "en": "const prevents reassigning the variable; let allows reassigning it"
+            },
+            {
+              "ca": "const només serveix per a textos i let per a nombres",
+              "es": "const solo sirve para textos y let para números",
+              "en": "const is only for text and let only for numbers"
+            },
+            {
+              "ca": "let és més antic i no hauria de fer servir mai",
+              "es": "let es más antiguo y no debería usarse nunca",
+              "en": "let is older and should never be used"
+            },
+            {
+              "ca": "No hi ha cap diferència pràctica",
+              "es": "No hay ninguna diferencia práctica",
+              "en": "There is no practical difference"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "const crea una unió fixa entre el nom i el valor; let permet canviar el valor més endavant. Per defecte es recomana const.",
+            "es": "const crea una unión fija entre el nombre y el valor; let permite cambiar el valor más adelante. Por defecto se recomienda const.",
+            "en": "const creates a fixed binding between the name and the value; let allows changing the value later. const is recommended by default."
+          }
+        },
+        {
+          "id": "uf1842-l2-q2",
+          "enunciado": {
+            "ca": "Què fa una funció recursiva?",
+            "es": "¿Qué hace una función recursiva?",
+            "en": "What does a recursive function do?"
+          },
+          "opciones": [
+            {
+              "ca": "Repeteix sempre el mateix resultat sense cap condició",
+              "es": "Repite siempre el mismo resultado sin ninguna condición",
+              "en": "It always repeats the same result without any condition"
+            },
+            {
+              "ca": "Es crida a si mateixa fins a arribar a un cas base",
+              "es": "Se llama a sí misma hasta llegar a un caso base",
+              "en": "It calls itself until it reaches a base case"
+            },
+            {
+              "ca": "Només pot treballar amb nombres enters",
+              "es": "Solo puede trabajar con números enteros",
+              "en": "It can only work with whole numbers"
+            },
+            {
+              "ca": "S'executa només una vegada al carregar la pàgina",
+              "es": "Se ejecuta solo una vez al cargar la página",
+              "en": "It runs only once when the page loads"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La recursivitat necessita un cas base que aturi la cadena de crides; si no n'hi ha, es produeix un error de pila.",
+            "es": "La recursividad necesita un caso base que detenga la cadena de llamadas; si no existe, se produce un error de pila.",
+            "en": "Recursion needs a base case that stops the chain of calls; without one, a stack overflow occurs."
+          }
+        },
+        {
+          "id": "uf1842-l2-q3",
+          "enunciado": {
+            "ca": "Quin mètode d'array crea un array nou amb el resultat d'aplicar una funció a cada element?",
+            "es": "¿Qué método de array crea un array nuevo con el resultado de aplicar una función a cada elemento?",
+            "en": "Which array method creates a new array with the result of applying a function to every element?"
+          },
+          "opciones": [
+            {
+              "ca": "push",
+              "es": "push",
+              "en": "push"
+            },
+            {
+              "ca": "alert",
+              "es": "alert",
+              "en": "alert"
+            },
+            {
+              "ca": "map",
+              "es": "map",
+              "en": "map"
+            },
+            {
+              "ca": "querySelector",
+              "es": "querySelector",
+              "en": "querySelector"
+            }
+          ],
+          "correcta": 2,
+          "explicacion": {
+            "ca": "map recorre l'array, aplica la funció a cada element i retorna un array nou de la mateixa llargada sense modificar l'original.",
+            "es": "map recorre el array, aplica la función a cada elemento y devuelve un array nuevo de la misma longitud sin modificar el original.",
+            "en": "map walks the array, applies the function to each element and returns a new array of the same length without mutating the original."
+          }
+        },
+        {
+          "id": "uf1842-l2-q4",
+          "enunciado": {
+            "ca": "Per a què serveix JSON en una aplicació web?",
+            "es": "¿Para qué sirve JSON en una aplicación web?",
+            "en": "What is JSON used for in a web application?"
+          },
+          "opciones": [
+            {
+              "ca": "Per pintar la pàgina amb colors i tipografies",
+              "es": "Para pintar la página con colores y tipografías",
+              "en": "To paint the page with colours and fonts"
+            },
+            {
+              "ca": "Per intercanviar dades estructurades entre client i servidor en format de text",
+              "es": "Para intercambiar datos estructurados entre cliente y servidor en formato de texto",
+              "en": "To exchange structured data between client and server as text"
+            },
+            {
+              "ca": "Per compilar JavaScript a codi màquina",
+              "es": "Para compilar JavaScript a código máquina",
+              "en": "To compile JavaScript into machine code"
+            },
+            {
+              "ca": "Per substituir el protocol HTTPS",
+              "es": "Para sustituir el protocolo HTTPS",
+              "en": "To replace the HTTPS protocol"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "JSON (JavaScript Object Notation) és un format de text lleuger, llegible i estàndard per representar objectes, arrays, textos, nombres i booleans.",
+            "es": "JSON (JavaScript Object Notation) es un formato de texto ligero, legible y estándar para representar objetos, arrays, textos, números y booleanos.",
+            "en": "JSON (JavaScript Object Notation) is a lightweight, readable standard text format for objects, arrays, strings, numbers and booleans."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1842-l3",
+      "titulo": {
+        "ca": "DOM, esdeveniments, asincronia i errors",
+        "es": "DOM, eventos, asincronía y errores",
+        "en": "DOM, events, asynchrony and errors"
+      },
+      "refOficial": "UF1842 · C1 / C3 · CE1.1 / CE1.5 / CE3.2 / CE3.3 · Contenido 4",
+      "oficial": {
+        "ca": "El llenguatge de guió pot llegir i modificar el document web (DOM), gestionar esdeveniments des de la càrrega inicial fins a la delegació i propagació, i integrar components de gestió d'errors, validació d'entrades, emmagatzematge, animació, canals RSS i accés asíncron a dades (AJAX). Cal preveure el cas en què el llenguatge de guió no està habilitat (noscript), depurar amb punts de ruptura i verificar que els components no entren en conflicte.",
+        "es": "El lenguaje de guion puede leer y modificar el documento web (DOM), gestionar eventos desde la carga inicial hasta la delegación y propagación, e integrar componentes de gestión de errores, validación de entradas, almacenamiento, animación, canales RSS y acceso asíncrono a datos (AJAX). Hay que prever el caso en que el lenguaje de guion no está habilitado (noscript), depurar con puntos de ruptura y verificar que los componentes no entran en conflicto.",
+        "en": "A scripting language can read and modify the web document (DOM), handle events from initial load to delegation and propagation, and integrate components for error handling, input validation, storage, animation, RSS feeds and asynchronous data access (AJAX). You must plan for scripting being disabled (noscript), debug with breakpoints and verify that components do not conflict."
+      },
+      "explicacion": {
+        "ca": "El DOM és l'arbre que el navegador construeix amb el teu HTML: cada etiqueta és un node que JavaScript pot consultar, crear o modificar. Quan una persona fa clic, prem una tecla o arriba una resposta del servidor, es dispara un esdeveniment. En comptes d'enganxar onclick a cada element, escoltem els esdeveniments des d'un contenidor (delegació) i els gestionem amb addEventListener. Les peticions de xarxa són asíncrones: no bloquegen la pàgina, però poden fallar, per això s'embolcallen amb try/catch i es mostren missatges útils.",
+        "es": "El DOM es el árbol que el navegador construye con tu HTML: cada etiqueta es un nodo que JavaScript puede consultar, crear o modificar. Cuando una persona hace clic, pulsa una tecla o llega una respuesta del servidor, se dispara un evento. En vez de pegar onclick en cada elemento, escuchamos los eventos desde un contenedor (delegación) y los gestionamos con addEventListener. Las peticiones de red son asíncronas: no bloquean la página, pero pueden fallar, por eso se envuelven con try/catch y se muestran mensajes útiles.",
+        "en": "The DOM is the tree the browser builds from your HTML: every tag is a node that JavaScript can query, create or modify. When someone clicks, presses a key or a response arrives from the server, an event fires. Instead of pasting onclick into every element, we listen for events on a container (delegation) and handle them with addEventListener. Network requests are asynchronous: they do not block the page, but they can fail, so they are wrapped in try/catch and show helpful messages."
+      },
+      "moderno": {
+        "ca": "Avui es fan servir document.querySelector, addEventListener, fetch amb async/await, AbortController per cancel·lar peticions i try/catch per als errors. Per seguretat, mai no s'ha d'inserir text de l'usuari amb innerHTML; es fa servir textContent. La CSP bloqueja els scripts inline, els mòduls ES mantenen el codi ordenat i les DevTools permeten punts de ruptura, xarxa i auditoria.",
+        "es": "Hoy se usan document.querySelector, addEventListener, fetch con async/await, AbortController para cancelar peticiones y try/catch para los errores. Por seguridad, nunca se debe insertar texto del usuario con innerHTML; se usa textContent. La CSP bloquea los scripts inline, los módulos ES mantienen el código ordenado y las DevTools permiten puntos de ruptura, red y auditoría.",
+        "en": "Today we use document.querySelector, addEventListener, fetch with async/await, AbortController to cancel requests and try/catch for errors. For security, never insert user text with innerHTML; use textContent instead. CSP blocks inline scripts, ES modules keep code organised and DevTools provide breakpoints, network inspection and auditing."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "onclick i XMLHttpRequest davant addEventListener i fetch asíncron",
+            "es": "onclick y XMLHttpRequest frente a addEventListener y fetch asíncrono",
+            "en": "onclick and XMLHttpRequest vs addEventListener and async fetch"
+          },
+          "antiguo": "<button onclick=\"alert('Hola')\">Saluda</button>\n<script>\n  var xhr = new XMLHttpRequest();\n  xhr.open('GET', '/api/salutacio');\n  xhr.send();\n</script>",
+          "actual": "<button type='button' id='saluda'>Saluda</button>\n<script type='module'>\n  const boto = document.querySelector('#saluda');\n  boto.addEventListener('click', async () => {\n    try {\n      const resposta = await fetch('/api/salutacio');\n      if (!resposta.ok) throw new Error('Error de xarxa');\n      console.log(await resposta.json());\n    } catch (error) {\n      console.error(error);\n    }\n  });\n</script>"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "El DOM és l'arbre de nodes que representa el document i es pot modificar amb JavaScript.",
+          "es": "El DOM es el árbol de nodos que representa el documento y se puede modificar con JavaScript.",
+          "en": "The DOM is the node tree representing the document and can be modified with JavaScript."
+        },
+        {
+          "ca": "addEventListener i la delegació d'esdeveniments centralitzen la resposta a clics i teclat.",
+          "es": "addEventListener y la delegación de eventos centralizan la respuesta a clics y teclado.",
+          "en": "addEventListener and event delegation centralise responses to clicks and keyboard input."
+        },
+        {
+          "ca": "fetch és asíncron: cal gestionar l'èxit, l'error i el temps d'espera.",
+          "es": "fetch es asíncrono: hay que gestionar el éxito, el error y el tiempo de espera.",
+          "en": "fetch is asynchronous: success, errors and timeouts must all be handled."
+        },
+        {
+          "ca": "No s'ha de confiar en innerHTML per a dades de l'usuari; millor textContent i validació.",
+          "es": "No se debe confiar en innerHTML para datos del usuario; mejor textContent y validación.",
+          "en": "Do not trust innerHTML for user data; use textContent and validation instead."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1842-l3-q1",
+          "enunciado": {
+            "ca": "Què és el DOM?",
+            "es": "¿Qué es el DOM?",
+            "en": "What is the DOM?"
+          },
+          "opciones": [
+            {
+              "ca": "Un llenguatge de programació diferent de JavaScript",
+              "es": "Un lenguaje de programación distinto de JavaScript",
+              "en": "A programming language different from JavaScript"
+            },
+            {
+              "ca": "L'arbre de nodes que representa el document HTML i que JavaScript pot llegir i modificar",
+              "es": "El árbol de nodos que representa el documento HTML y que JavaScript puede leer y modificar",
+              "en": "The node tree representing the HTML document that JavaScript can read and modify"
+            },
+            {
+              "ca": "El servidor on s'allotgen les pàgines web",
+              "es": "El servidor donde se alojan las páginas web",
+              "en": "The server hosting the web pages"
+            },
+            {
+              "ca": "Un tipus de full d'estil",
+              "es": "Un tipo de hoja de estilo",
+              "en": "A kind of style sheet"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El DOM (Document Object Model) converteix el document en objectes i nodes enllaçats que es poden consultar i canviar sense reescriure tot l'HTML.",
+            "es": "El DOM (Document Object Model) convierte el documento en objetos y nodos enlazados que se pueden consultar y cambiar sin reescribir todo el HTML.",
+            "en": "The DOM (Document Object Model) turns the document into linked objects and nodes that can be queried and changed without rewriting all the HTML."
+          }
+        },
+        {
+          "id": "uf1842-l3-q2",
+          "enunciado": {
+            "ca": "Quin és un avantatge de delegar esdeveniments a un contenidor?",
+            "es": "¿Cuál es una ventaja de delegar eventos en un contenedor?",
+            "en": "What is an advantage of delegating events to a container?"
+          },
+          "opciones": [
+            {
+              "ca": "S'elimina la necessitat de validar dades",
+              "es": "Se elimina la necesidad de validar datos",
+              "en": "It removes the need to validate data"
+            },
+            {
+              "ca": "Es gestiona l'esdeveniment des d'un contenidor comú i es redueix el nombre d'oients",
+              "es": "Se gestiona el evento desde un contenedor común y se reduce el número de oyentes",
+              "en": "The event is handled from a common container and fewer listeners are needed"
+            },
+            {
+              "ca": "Els esdeveniments deixen de propagar-se",
+              "es": "Los eventos dejan de propagarse",
+              "en": "Events stop propagating"
+            },
+            {
+              "ca": "Desapareix la necessitat de HTML semàntic",
+              "es": "Desaparece la necesidad de HTML semántico",
+              "en": "The need for semantic HTML disappears"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Els esdeveniments pugen pel DOM (bubbling). Un sol oient al contenidor pot atendre els clics de tots els elements fills, inclosos els que s'afegeixin després.",
+            "es": "Los eventos suben por el DOM (bubbling). Un solo oyente en el contenedor puede atender los clics de todos los elementos hijos, incluidos los que se añadan después.",
+            "en": "Events bubble up the DOM. A single listener on the container can handle clicks from all child elements, including ones added later."
+          }
+        },
+        {
+          "id": "uf1842-l3-q3",
+          "enunciado": {
+            "ca": "Què fa l'API fetch?",
+            "es": "¿Qué hace la API fetch?",
+            "en": "What does the fetch API do?"
+          },
+          "opciones": [
+            {
+              "ca": "Dibuixa gràfics vectorials a la pantalla",
+              "es": "Dibuja gráficos vectoriales en la pantalla",
+              "en": "It draws vector graphics on screen"
+            },
+            {
+              "ca": "Fa una petició HTTP asíncrona i retorna una promesa amb la resposta",
+              "es": "Hace una petición HTTP asíncrona y devuelve una promesa con la respuesta",
+              "en": "It makes an asynchronous HTTP request and returns a promise for the response"
+            },
+            {
+              "ca": "Crea fulls d'estil automàticament",
+              "es": "Crea hojas de estilo automáticamente",
+              "en": "It creates style sheets automatically"
+            },
+            {
+              "ca": "Substitueix el llenguatge HTML",
+              "es": "Sustituye al lenguaje HTML",
+              "en": "It replaces HTML"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "fetch retorna una promesa que es resol amb un objecte Response. Cal comprovar resposta.ok abans de llegir resposta.json() o resposta.text().",
+            "es": "fetch devuelve una promesa que se resuelve con un objeto Response. Hay que comprobar respuesta.ok antes de leer respuesta.json() o respuesta.text().",
+            "en": "fetch returns a promise that resolves to a Response object. Check response.ok before reading response.json() or response.text()."
+          }
+        },
+        {
+          "id": "uf1842-l3-q4",
+          "enunciado": {
+            "ca": "Què cal fer si la persona usuària té JavaScript desactivat?",
+            "es": "¿Qué hay que hacer si la persona usuaria tiene JavaScript desactivado?",
+            "en": "What should you do if the user has JavaScript disabled?"
+          },
+          "opciones": [
+            {
+              "ca": "No es pot fer res: la pàgina sempre queda en blanc",
+              "es": "No se puede hacer nada: la página siempre queda en blanco",
+              "en": "Nothing can be done: the page always stays blank"
+            },
+            {
+              "ca": "Oferir contingut o un avís dins de noscript perquè la pàgina segueixi sent comprensible",
+              "es": "Ofrecer contenido o un aviso dentro de noscript para que la página siga siendo comprensible",
+              "en": "Offer content or a notice inside noscript so the page remains understandable"
+            },
+            {
+              "ca": "Carregar un applet de Java",
+              "es": "Cargar un applet de Java",
+              "en": "Load a Java applet"
+            },
+            {
+              "ca": "Mostrar només un missatge d'error tècnic amb el codi font",
+              "es": "Mostrar solo un mensaje de error técnico con el código fuente",
+              "en": "Show only a technical error message with the source code"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La millora progressiva consisteix a tenir contingut útil en HTML i afegir-hi interacció amb JavaScript. L'element noscript cobreix el cas extrem en què els scripts no s'executen.",
+            "es": "La mejora progresiva consiste en tener contenido útil en HTML y añadir interacción con JavaScript. El elemento noscript cubre el caso extremo en que los scripts no se ejecutan.",
+            "en": "Progressive enhancement means having useful content in HTML and adding interaction with JavaScript. The noscript element covers the extreme case where scripts do not run."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1842-l4",
+      "titulo": {
+        "ca": "Multimèdia, animacions i components interactius",
+        "es": "Multimedia, animaciones y componentes interactivos",
+        "en": "Multimedia, animations and interactive components"
+      },
+      "refOficial": "UF1842 · C2 · CE2.1 / CE2.2 / CE2.3 / CE2.4 · Contenido 5",
+      "oficial": {
+        "ca": "Cal identificar els formats estàndard de distribució de gràfics, àudio, vídeo i animacions, i el seu tipus MIME; incrustar-los o enllaçar-los amb les etiquetes adequades, distingint entre càrrega progressiva i streaming; convertir i optimitzar fitxers amb eines específiques; crear animacions i elements interactius (com mapes d'imatge) respectant les bones pràctiques i verificant la integració final al document.",
+        "es": "Hay que identificar los formatos estándar de distribución de gráficos, audio, vídeo y animaciones, y su tipo MIME; incrustarlos o enlazarlos con las etiquetas adecuadas, distinguiendo entre carga progresiva y streaming; convertir y optimizar archivos con herramientas específicas; crear animaciones y elementos interactivos (como mapas de imagen) respetando las buenas prácticas y verificando la integración final en el documento.",
+        "en": "You must identify standard formats for graphics, audio, video and animations and their MIME types; embed or link them with the right elements, distinguishing progressive download from streaming; convert and optimise files with specific tools; create animations and interactive components (such as image maps) following good practice and checking the final integration in the document."
+      },
+      "explicacion": {
+        "ca": "Una pàgina web no només és text: pot portar fotografies, icones vectorials, vídeo, so, animacions i mapes interactius. Cada format té un propòsit: WebP o AVIF comprimeixen bé fotografies; SVG és ideal per a icones i dibuixos que escalen sense perdre qualitat; MP4/H.264 i WebM cobreixen el vídeo; Ogg/Opus i MP3/AAC, l'àudio. Sempre s'ha d'oferir un format alternatiu, un text descriptiu i controls accessibles. Les animacions han de ser suaus i respectar qui prefereix reduir el moviment.",
+        "es": "Una página web no solo es texto: puede llevar fotografías, iconos vectoriales, vídeo, sonido, animaciones y mapas interactivos. Cada formato tiene un propósito: WebP o AVIF comprimen bien fotografías; SVG es ideal para iconos y dibujos que escalan sin perder calidad; MP4/H.264 y WebM cubren el vídeo; Ogg/Opus y MP3/AAC, el audio. Siempre se debe ofrecer un formato alternativo, un texto descriptivo y controles accesibles. Las animaciones deben ser suaves y respetar a quien prefiere reducir el movimiento.",
+        "en": "A web page is not just text: it can include photographs, vector icons, video, sound, animations and interactive maps. Each format has a purpose: WebP or AVIF compress photos well; SVG is ideal for icons and drawings that scale without losing quality; MP4/H.264 and WebM cover video; Ogg/Opus and MP3/AAC cover audio. Always offer an alternative format, descriptive text and accessible controls. Animations should be smooth and respect people who prefer reduced motion."
+      },
+      "moderno": {
+        "ca": "HTML5 substitueix els reproductors propietaris per picture, video, audio i track (subtítols). Es fan servir imatges amb loading lazy, srcset per a diferents pantalles, formats WebP/AVIF/SVG, vídeo amb subtítols i transcripcions, animacions CSS o Web Animations API respectant prefers-reduced-motion. Els mapes interactius es fan amb SVG o Leaflet en un iframe segur, no amb imatges retallades.",
+        "es": "HTML5 sustituye los reproductores propietarios por picture, video, audio y track (subtítulos). Se usan imágenes con loading lazy, srcset para distintas pantallas, formatos WebP/AVIF/SVG, vídeo con subtítulos y transcripciones, animaciones CSS o Web Animations API respetando prefers-reduced-motion. Los mapas interactivos se hacen con SVG o Leaflet en un iframe seguro, no con imágenes recortadas.",
+        "en": "HTML5 replaces proprietary players with picture, video, audio and track (captions). We use images with loading lazy, srcset for different screens, WebP/AVIF/SVG formats, video with captions and transcripts, and CSS or Web Animations API animations that respect prefers-reduced-motion. Interactive maps use SVG or Leaflet in a secure iframe, not sliced images."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Reproductor propietari davant vídeo HTML5 amb alternatives i subtítols",
+            "es": "Reproductor propietario frente a vídeo HTML5 con alternativas y subtítulos",
+            "en": "Proprietary player vs HTML5 video with fallbacks and captions"
+          },
+          "antiguo": "<embed src='intro.flv' width='640' height='360'>\n<object data='intro.swf'></object>",
+          "actual": "<video controls preload='metadata' width='640' height='360'>\n  <source src='intro.webm' type='video/webm'>\n  <source src='intro.mp4' type='video/mp4'>\n  <track kind='captions' src='intro.ca.vtt' srclang='ca' label='Català'>\n  El teu navegador no pot reproduir aquest vídeo.\n</video>"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "Cada recurs multimèdia ha de tenir un format adequat, un tipus MIME correcte i alternatives.",
+          "es": "Cada recurso multimedia debe tener un formato adecuado, un tipo MIME correcto y alternativas.",
+          "en": "Every media asset needs a suitable format, the right MIME type and fallbacks."
+        },
+        {
+          "ca": "Les imatges necessiten text alternatiu; els vídeos, subtítols i, si cal, audiodescripció.",
+          "es": "Las imágenes necesitan texto alternativo; los vídeos, subtítulos y, si hace falta, audiodescripción.",
+          "en": "Images need alternative text; videos need captions and, when required, audio description."
+        },
+        {
+          "ca": "Optimitzar i convertir els fitxers redueix el pes i millora la càrrega en mòbils.",
+          "es": "Optimizar y convertir los archivos reduce el peso y mejora la carga en móviles.",
+          "en": "Optimising and converting files reduces weight and improves loading on mobile devices."
+        },
+        {
+          "ca": "Les animacions han de respectar prefers-reduced-motion i no dependre només del color.",
+          "es": "Las animaciones deben respetar prefers-reduced-motion y no depender solo del color.",
+          "en": "Animations must respect prefers-reduced-motion and must not rely on colour alone."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1842-l4-q1",
+          "enunciado": {
+            "ca": "Quin format és vectorial i escala sense perdre qualitat?",
+            "es": "¿Qué formato es vectorial y escala sin perder calidad?",
+            "en": "Which format is vector-based and scales without losing quality?"
+          },
+          "opciones": [
+            {
+              "ca": "JPEG",
+              "es": "JPEG",
+              "en": "JPEG"
+            },
+            {
+              "ca": "SVG",
+              "es": "SVG",
+              "en": "SVG"
+            },
+            {
+              "ca": "PNG",
+              "es": "PNG",
+              "en": "PNG"
+            },
+            {
+              "ca": "GIF",
+              "es": "GIF",
+              "en": "GIF"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "SVG descriu formes amb matemàtiques (vectors), per això es veu nítid a qualsevol mida i sol ocupar poc espai en icones i logotips.",
+            "es": "SVG describe formas con matemáticas (vectores), por eso se ve nítido a cualquier tamaño y suele ocupar poco espacio en iconos y logotipos.",
+            "en": "SVG describes shapes mathematically (vectors), so it stays sharp at any size and is usually small for icons and logos."
+          }
+        },
+        {
+          "id": "uf1842-l4-q2",
+          "enunciado": {
+            "ca": "Per a què serveix l'atribut alt d'una imatge?",
+            "es": "¿Para qué sirve el atributo alt de una imagen?",
+            "en": "What is an image's alt attribute for?"
+          },
+          "opciones": [
+            {
+              "ca": "Per canviar el color de la imatge",
+              "es": "Para cambiar el color de la imagen",
+              "en": "To change the image colour"
+            },
+            {
+              "ca": "Per descriure'n el contingut a qui no la pot veure",
+              "es": "Para describir su contenido a quien no puede verla",
+              "en": "To describe its content to people who cannot see it"
+            },
+            {
+              "ca": "Per comprimir automàticament el fitxer",
+              "es": "Para comprimir automáticamente el archivo",
+              "en": "To compress the file automatically"
+            },
+            {
+              "ca": "Per indicar el tipus MIME de la imatge",
+              "es": "Para indicar el tipo MIME de la imagen",
+              "en": "To specify the image's MIME type"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El text alternatiu el llegeixen els lectors de pantalla i es mostra si la imatge no carrega. Si la imatge és decorativa, s'ha de deixar buit (alt=\"\").",
+            "es": "El texto alternativo lo leen los lectores de pantalla y se muestra si la imagen no carga. Si la imagen es decorativa, debe dejarse vacío (alt=\"\").",
+            "en": "Alternative text is read by screen readers and shown if the image fails to load. If the image is decorative, it should be left empty (alt=\"\")."
+          }
+        },
+        {
+          "id": "uf1842-l4-q3",
+          "enunciado": {
+            "ca": "Què és la càrrega progressiva d'un recurs multimèdia?",
+            "es": "¿Qué es la carga progresiva de un recurso multimedia?",
+            "en": "What is progressive download of a media asset?"
+          },
+          "opciones": [
+            {
+              "ca": "Reproduir o mostrar el contingut a mesura que arriba, sense esperar el fitxer complet",
+              "es": "Reproducir o mostrar el contenido a medida que llega, sin esperar al archivo completo",
+              "en": "Playing or showing content as it arrives, without waiting for the whole file"
+            },
+            {
+              "ca": "Convertir un vídeo en una imatge fixa",
+              "es": "Convertir un vídeo en una imagen fija",
+              "en": "Turning a video into a still image"
+            },
+            {
+              "ca": "Descarregar només l'àudio d'un vídeo",
+              "es": "Descargar solo el audio de un vídeo",
+              "en": "Downloading only the audio track of a video"
+            },
+            {
+              "ca": "Guardar el fitxer a la memòria cau del navegador per sempre",
+              "es": "Guardar el archivo en la caché del navegador para siempre",
+              "en": "Storing the file in the browser cache forever"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "El navegador descarrega el fitxer per parts i pot començar a reproduir-lo abans que acabi. El streaming, en canvi, envia el contingut des d'un servidor especialitzat sense guardar-lo sencer al dispositiu.",
+            "es": "El navegador descarga el archivo por partes y puede empezar a reproducirlo antes de que termine. El streaming, en cambio, envía el contenido desde un servidor especializado sin guardarlo entero en el dispositivo.",
+            "en": "The browser downloads the file in chunks and can start playing before it finishes. Streaming, by contrast, sends content from a specialised server without storing the whole file on the device."
+          }
+        },
+        {
+          "id": "uf1842-l4-q4",
+          "enunciado": {
+            "ca": "Quina pràctica és correcta en animacions web?",
+            "es": "¿Qué práctica es correcta en animaciones web?",
+            "en": "Which practice is correct for web animations?"
+          },
+          "opciones": [
+            {
+              "ca": "Fer parpellejar el text ràpidament per cridar l'atenció",
+              "es": "Hacer parpadear el texto rápidamente para llamar la atención",
+              "en": "Make text flash quickly to grab attention"
+            },
+            {
+              "ca": "Respectar prefers-reduced-motion i oferir una versió sense moviment",
+              "es": "Respetar prefers-reduced-motion y ofrecer una versión sin movimiento",
+              "en": "Respect prefers-reduced-motion and offer a motion-free version"
+            },
+            {
+              "ca": "Utilitzar només Flash per garantir compatibilitat",
+              "es": "Usar solo Flash para garantizar compatibilidad",
+              "en": "Use only Flash to guarantee compatibility"
+            },
+            {
+              "ca": "Ocultar el botó de pausa perquè no molesti",
+              "es": "Ocultar el botón de pausa para que no moleste",
+              "en": "Hide the pause button so it does not get in the way"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La consulta de mitjans prefers-reduced-motion permet detectar si la persona ha demanat menys moviment al sistema i desactivar o simplificar les animacions.",
+            "es": "La consulta de medios prefers-reduced-motion permite detectar si la persona ha pedido menos movimiento en el sistema y desactivar o simplificar las animaciones.",
+            "en": "The prefers-reduced-motion media query detects whether the person asked for less motion in their system and disables or simplifies animations."
+          }
+        }
+      ]
+    }
+  ]
+}

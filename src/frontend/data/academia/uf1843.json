@@ -1,0 +1,819 @@
+{
+  "uf": "UF1843",
+  "modulo": "MF0491_3",
+  "boe": "BOE-A-2011-19503",
+  "lecciones": [
+    {
+      "id": "uf1843-l1",
+      "titulo": {
+        "ca": "Accessibilitat web: marc, normes i conformitat",
+        "es": "Accesibilidad web: marco, normas y conformidad",
+        "en": "Web accessibility: framework, standards and conformance"
+      },
+      "refOficial": "UF1843 · C1 · CE1.1 / CE1.3 · Contenido 1",
+      "oficial": {
+        "ca": "L'accessibilitat web garanteix que persones amb diversitat funcional puguin percebre, entendre, navegar i interactuar amb la web. Cal conèixer-ne els avantatges i les dificultats d'implantació, les normes i organismes reguladors (W3C/WAI, WCAG, UNE-EN 301 549), les guies de compliment, el procés de conformitat, les tecnologies on s'aplica (HTML, CSS, JavaScript, PDF, XML/XSL, multimèdia) i les eines de validació.",
+        "es": "La accesibilidad web garantiza que personas con diversidad funcional puedan percibir, entender, navegar e interactuar con la web. Hay que conocer sus ventajas y dificultades de implantación, las normas y organismos reguladores (W3C/WAI, WCAG, UNE-EN 301 549), las guías de cumplimiento, el proceso de conformidad, las tecnologías donde se aplica (HTML, CSS, JavaScript, PDF, XML/XSL, multimedia) y las herramientas de validación.",
+        "en": "Web accessibility ensures that people with disabilities can perceive, understand, navigate and interact with the web. You must know its benefits and implementation difficulties, standards and regulatory bodies (W3C/WAI, WCAG, EN 301 549), compliance guidance, the conformance process, the technologies it applies to (HTML, CSS, JavaScript, PDF, XML/XSL, multimedia) and evaluation tools."
+      },
+      "explicacion": {
+        "ca": "Imagina que has de fer servir una web amb els ulls tancats o només amb el teclat: si no pots, la web té barreres. L'accessibilitat no és un extra per a unes poques persones, sinó una manera de dissenyar que beneficia tothom (mòbils, llum del sol, connexions lentes). Es resumeix en quatre principis: perceptible, operable, comprensible i robust. Les WCAG són les pautes del W3C que concreten aquests principis amb criteris verificables.",
+        "es": "Imagina que tienes que usar una web con los ojos cerrados o solo con el teclado: si no puedes, la web tiene barreras. La accesibilidad no es un extra para unas pocas personas, sino una forma de diseñar que beneficia a todo el mundo (móviles, luz del sol, conexiones lentas). Se resume en cuatro principios: perceptible, operable, comprensible y robusto. Las WCAG son las pautas del W3C que concretan estos principios con criterios verificables.",
+        "en": "Imagine using a website with your eyes closed or with the keyboard only: if you cannot, the site has barriers. Accessibility is not an extra for a few people, but a way of designing that benefits everyone (mobile phones, bright sunlight, slow connections). It boils down to four principles: perceivable, operable, understandable and robust. WCAG is the W3C guidance that turns these principles into testable criteria."
+      },
+      "moderno": {
+        "ca": "Avui el referent és WCAG 2.2 (nivells A, AA i AAA) i la norma europea UNE-EN 301 549, alineada amb la Directiva (UE) 2016/2102 i la European Accessibility Act. WCAG 3 encara és un esborrany. Es combinen eines automàtiques (axe, Lighthouse, WAVE) amb revisió manual i proves amb persones i tecnologies d'assistència (NVDA, JAWS, VoiceOver, TalkBack). ARIA s'usa només quan HTML no arriba, i mai no substitueix un bon HTML semàntic.",
+        "es": "Hoy el referente es WCAG 2.2 (niveles A, AA y AAA) y la norma europea UNE-EN 301 549, alineada con la Directiva (UE) 2016/2102 y la European Accessibility Act. WCAG 3 todavía es un borrador. Se combinan herramientas automáticas (axe, Lighthouse, WAVE) con revisión manual y pruebas con personas y tecnologías de asistencia (NVDA, JAWS, VoiceOver, TalkBack). ARIA se usa solo cuando HTML no llega, y nunca sustituye un buen HTML semántico.",
+        "en": "Today the reference is WCAG 2.2 (levels A, AA and AAA) and the European standard EN 301 549, aligned with Directive (EU) 2016/2102 and the European Accessibility Act. WCAG 3 is still a draft. Automated tools (axe, Lighthouse, WAVE) are combined with manual review and testing with people and assistive technologies (NVDA, JAWS, VoiceOver, TalkBack). ARIA is used only when HTML falls short, and never replaces good semantic HTML."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Imatge de menú sense alternativa davant navegació semàntica amb auditoria",
+            "es": "Imagen de menú sin alternativa frente a navegación semántica con auditoría",
+            "en": "Menu image without alternative vs semantic navigation with auditing"
+          },
+          "antiguo": "<!-- Una imatge de text sense alternativa ni declaració de conformitat -->\n<img src='menu.png'>",
+          "actual": "<!-- HTML semàntic + auditoria: axe, teclat i lector de pantalla -->\n<nav aria-label='Menú principal'>\n  <a href='/serveis'>Serveis</a>\n</nav>"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "L'accessibilitat és un requisit legal i de qualitat, no un afegit opcional.",
+          "es": "La accesibilidad es un requisito legal y de calidad, no un añadido opcional.",
+          "en": "Accessibility is a legal and quality requirement, not an optional add-on."
+        },
+        {
+          "ca": "WCAG es basa en quatre principis (POUR) i tres nivells de conformitat: A, AA i AAA.",
+          "es": "WCAG se basa en cuatro principios (POUR) y tres niveles de conformidad: A, AA y AAA.",
+          "en": "WCAG is based on four principles (POUR) and three conformance levels: A, AA and AAA."
+        },
+        {
+          "ca": "A Espanya i la UE, UNE-EN 301 549 i la legislació vigent marquen els requisits mínims.",
+          "es": "En España y la UE, UNE-EN 301 549 y la legislación vigente marcan los requisitos mínimos.",
+          "en": "In Spain and the EU, EN 301 549 and current legislation set the minimum requirements."
+        },
+        {
+          "ca": "Cap eina automàtica no detecta tots els problemes: cal revisió manual i proves amb usuaris.",
+          "es": "Ninguna herramienta automática detecta todos los problemas: hace falta revisión manual y pruebas con usuarios.",
+          "en": "No automated tool catches every problem: manual review and user testing are required."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1843-l1-q1",
+          "enunciado": {
+            "ca": "Quins són els quatre principis de les WCAG?",
+            "es": "¿Cuáles son los cuatro principios de las WCAG?",
+            "en": "What are the four WCAG principles?"
+          },
+          "opciones": [
+            {
+              "ca": "Perceptible, operable, comprensible i robust",
+              "es": "Perceptible, operable, comprensible y robusto",
+              "en": "Perceivable, operable, understandable and robust"
+            },
+            {
+              "ca": "Ràpid, lleuger, responsive i segur",
+              "es": "Rápido, ligero, responsive y seguro",
+              "en": "Fast, lightweight, responsive and secure"
+            },
+            {
+              "ca": "Contingut, presentació, comportament i dades",
+              "es": "Contenido, presentación, comportamiento y datos",
+              "en": "Content, presentation, behaviour and data"
+            },
+            {
+              "ca": "HTML, CSS, JavaScript i ARIA",
+              "es": "HTML, CSS, JavaScript y ARIA",
+              "en": "HTML, CSS, JavaScript and ARIA"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Els quatre principis (POUR) diuen que la informació ha de ser perceptible, els controls operables, el contingut comprensible i el codi robust per funcionar amb diferents tecnologies d'assistència.",
+            "es": "Los cuatro principios (POUR) dicen que la información debe ser perceptible, los controles operables, el contenido comprensible y el código robusto para funcionar con distintas tecnologías de asistencia.",
+            "en": "The four principles (POUR) state that information must be perceivable, controls operable, content understandable and code robust enough to work with different assistive technologies."
+          }
+        },
+        {
+          "id": "uf1843-l1-q2",
+          "enunciado": {
+            "ca": "Quin organisme desenvolupa les WCAG?",
+            "es": "¿Qué organismo desarrolla las WCAG?",
+            "en": "Which organisation develops WCAG?"
+          },
+          "opciones": [
+            {
+              "ca": "ISO",
+              "es": "ISO",
+              "en": "ISO"
+            },
+            {
+              "ca": "El W3C, a través de la WAI (Web Accessibility Initiative)",
+              "es": "El W3C, a través de la WAI (Web Accessibility Initiative)",
+              "en": "The W3C, through the WAI (Web Accessibility Initiative)"
+            },
+            {
+              "ca": "La ITU",
+              "es": "La ITU",
+              "en": "The ITU"
+            },
+            {
+              "ca": "El consorci de navegadors Chromium",
+              "es": "El consorcio de navegadores Chromium",
+              "en": "The Chromium browser consortium"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La WAI és l'àrea del W3C dedicada a l'accessibilitat; hi publica les WCAG, les guies ARIA i altres recursos de referència.",
+            "es": "La WAI es el área del W3C dedicada a la accesibilidad; publica las WCAG, las guías ARIA y otros recursos de referencia.",
+            "en": "The WAI is the W3C group dedicated to accessibility; it publishes WCAG, the ARIA guidance and other reference resources."
+          }
+        },
+        {
+          "id": "uf1843-l1-q3",
+          "enunciado": {
+            "ca": "Quin nivell de conformitat solen exigir les normatives públiques com a mínim?",
+            "es": "¿Qué nivel de conformidad suelen exigir las normativas públicas como mínimo?",
+            "en": "Which conformance level do public regulations usually require as a minimum?"
+          },
+          "opciones": [
+            {
+              "ca": "A",
+              "es": "A",
+              "en": "A"
+            },
+            {
+              "ca": "AA",
+              "es": "AA",
+              "en": "AA"
+            },
+            {
+              "ca": "AAA",
+              "es": "AAA",
+              "en": "AAA"
+            },
+            {
+              "ca": "Cap dels tres",
+              "es": "Ninguno de los tres",
+              "en": "None of the three"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La majoria de normatives públiques i europees exigeixen WCAG 2.1 o 2.2 nivell AA. El nivell AAA és més exigent i no sempre és assolible en tot el lloc.",
+            "es": "La mayoría de normativas públicas y europeas exigen WCAG 2.1 o 2.2 nivel AA. El nivel AAA es más exigente y no siempre es alcanzable en todo el sitio.",
+            "en": "Most public and European regulations require WCAG 2.1 or 2.2 level AA. Level AAA is more demanding and may not be achievable across a whole site."
+          }
+        },
+        {
+          "id": "uf1843-l1-q4",
+          "enunciado": {
+            "ca": "Què cal fer després de passar una eina automàtica d'accessibilitat?",
+            "es": "¿Qué hay que hacer después de pasar una herramienta automática de accesibilidad?",
+            "en": "What must be done after running an automated accessibility tool?"
+          },
+          "opciones": [
+            {
+              "ca": "Nada: l'eina ja ho comprova tot",
+              "es": "Nada: la herramienta ya lo comprueba todo",
+              "en": "Nothing: the tool already checks everything"
+            },
+            {
+              "ca": "Completar amb revisió manual, navegació per teclat i proves amb tecnologies d'assistència",
+              "es": "Completar con revisión manual, navegación por teclado y pruebas con tecnologías de asistencia",
+              "en": "Complete it with manual review, keyboard navigation and assistive technology testing"
+            },
+            {
+              "ca": "Esborrar tots els atributs alt perquè no donin errors",
+              "es": "Borrar todos los atributos alt para que no den errores",
+              "en": "Delete all alt attributes so they stop reporting errors"
+            },
+            {
+              "ca": "Afegir ARIA a tots els elements sense excepció",
+              "es": "Añadir ARIA a todos los elementos sin excepción",
+              "en": "Add ARIA to every element without exception"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Les eines automàtiques detecten una part dels criteris; els problemes de sentit, ordre de focus, contingut o experiència amb lector de pantalla requereixen revisió humana.",
+            "es": "Las herramientas automáticas detectan una parte de los criterios; los problemas de sentido, orden de foco, contenido o experiencia con lector de pantalla requieren revisión humana.",
+            "en": "Automated tools catch only some criteria; problems of meaning, focus order, content or screen-reader experience require human review."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1843-l2",
+      "titulo": {
+        "ca": "Pautes pràctiques: contingut, teclat i tecnologies d'assistència",
+        "es": "Pautas prácticas: contenido, teclado y tecnologías de asistencia",
+        "en": "Practical guidelines: content, keyboard and assistive technologies"
+      },
+      "refOficial": "UF1843 · C1 · CE1.1 / CE1.3 · Contenido 1",
+      "oficial": {
+        "ca": "Cal aplicar les pautes principals d'accessibilitat a les imatges (text alternatiu), enllaços (text descriptiu i enfocament visible), vídeos (subtítols i audiodescripció), taules, formularis (etiquetes associades i missatges d'error), navegació accessible (encapçalaments jeràrquics, salts de contingut, ordre de tabulació lògic), i comprovar-ho amb eines del navegador, d'escriptori i serveis web de validació.",
+        "es": "Hay que aplicar las pautas principales de accesibilidad a las imágenes (texto alternativo), enlaces (texto descriptivo y foco visible), vídeos (subtítulos y audiodescripción), tablas, formularios (etiquetas asociadas y mensajes de error), navegación accesible (encabezados jerárquicos, saltos de contenido, orden de tabulación lógico), y comprobarlo con herramientas del navegador, de escritorio y servicios web de validación.",
+        "en": "You must apply the main accessibility guidelines to images (alternative text), links (descriptive text and visible focus), videos (captions and audio description), tables, forms (associated labels and error messages), accessible navigation (hierarchical headings, skip links, logical tab order), and check them with browser, desktop and online validation tools."
+      },
+      "explicacion": {
+        "ca": "L'accessibilitat es construeix amb detalls concrets: una imatge informativa necessita un text alternatiu que expliqui què aporta; un botó ha de ser un button de debò, no un div amb un clic; un formulari ha de tenir cada camp associat a una label i mostrar els errors amb text clar; el focus del teclat ha de ser sempre visible; i el color no pot ser l'única manera de transmetre informació. Els encapçalaments (h1, h2, h3) formen l'índex que fan servir els lectors de pantalla per saltar de secció.",
+        "es": "La accesibilidad se construye con detalles concretos: una imagen informativa necesita un texto alternativo que explique qué aporta; un botón debe ser un button de verdad, no un div con un clic; un formulario debe tener cada campo asociado a una label y mostrar los errores con texto claro; el foco del teclado debe ser siempre visible; y el color no puede ser la única forma de transmitir información. Los encabezados (h1, h2, h3) forman el índice que usan los lectores de pantalla para saltar de sección.",
+        "en": "Accessibility is built from concrete details: an informative image needs alternative text explaining what it adds; a button must be a real button, not a div with a click handler; every form field must be associated with a label and errors must use clear text; keyboard focus must always be visible; and colour cannot be the only way to convey information. Headings (h1, h2, h3) form the outline screen readers use to jump between sections."
+      },
+      "moderno": {
+        "ca": "HTML semàntic + CSS amb :focus-visible + JavaScript progressiu. Per al moviment es respecta prefers-reduced-motion; per als vídeos es forneixen subtítols WebVTT i transcripció; per als formularis, validació nativa i missatges anunciats amb role=\"alert\" o aria-live. Es prova amb teclat (Tab, Maj+Tab, Enter, Espai, fletxes), amb zoom 200 % i amb NVDA o VoiceOver. Mai no es confia només en el color ni en el ratolí.",
+        "es": "HTML semántico + CSS con :focus-visible + JavaScript progresivo. Para el movimiento se respeta prefers-reduced-motion; para los vídeos se aportan subtítulos WebVTT y transcripción; para los formularios, validación nativa y mensajes anunciados con role=\"alert\" o aria-live. Se prueba con teclado (Tab, Mayús+Tab, Enter, Espacio, flechas), con zoom 200 % y con NVDA o VoiceOver. Nunca se confía solo en el color ni en el ratón.",
+        "en": "Semantic HTML + CSS with :focus-visible + progressive JavaScript. Motion respects prefers-reduced-motion; videos provide WebVTT captions and a transcript; forms use native validation and messages announced with role=\"alert\" or aria-live. Test with a keyboard (Tab, Shift+Tab, Enter, Space, arrow keys), at 200 % zoom and with NVDA or VoiceOver. Never rely on colour or mouse alone."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Div clicable i placeholder davant botó natiu, label i error anunciat",
+            "es": "Div clicable y placeholder frente a botón nativo, label y error anunciado",
+            "en": "Clickable div and placeholder vs native button, label and announced error"
+          },
+          "antiguo": "<div onclick='enviar()'>Enviar</div>\n<input placeholder='Correu'>\n<div class='error'>Error</div>",
+          "actual": "<form novalidate>\n  <label for='correu'>Correu electrònic</label>\n  <input id='correu' name='correu' type='email' autocomplete='email'>\n  <p id='correu-error' role='alert' hidden>Escriu un correu vàlid.</p>\n  <button type='submit'>Enviar</button>\n</form>"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "Tota imatge informativa necessita text alternatiu; les decoratives, alt buit.",
+          "es": "Toda imagen informativa necesita texto alternativo; las decorativas, alt vacío.",
+          "en": "Every informative image needs alternative text; decorative ones need an empty alt."
+        },
+        {
+          "ca": "Les interfícies s'han de poder fer servir només amb teclat i amb focus visible.",
+          "es": "Las interfaces se deben poder usar solo con teclado y con foco visible.",
+          "en": "Interfaces must be usable with the keyboard alone and with visible focus."
+        },
+        {
+          "ca": "Els formularis necessiten etiquetes persistents, no només placeholder, i errors clars.",
+          "es": "Los formularios necesitan etiquetas persistentes, no solo placeholder, y errores claros.",
+          "en": "Forms need persistent labels, not just placeholders, and clear errors."
+        },
+        {
+          "ca": "El color no pot ser l'única pista; cal acompanyar-lo amb text, icones o patrons.",
+          "es": "El color no puede ser la única pista; hay que acompañarlo con texto, iconos o patrones.",
+          "en": "Colour cannot be the only cue; pair it with text, icons or patterns."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1843-l2-q1",
+          "enunciado": {
+            "ca": "Què ha de tenir una imatge decorativa?",
+            "es": "¿Qué debe tener una imagen decorativa?",
+            "en": "What should a decorative image have?"
+          },
+          "opciones": [
+            {
+              "ca": "Un text alternatiu llarg amb tots els detalls",
+              "es": "Un texto alternativo largo con todos los detalles",
+              "en": "A long alternative text with every detail"
+            },
+            {
+              "ca": "alt=\"\" perquè els lectors de pantalla la ignorin",
+              "es": "alt=\"\" para que los lectores de pantalla la ignoren",
+              "en": "alt=\"\" so screen readers ignore it"
+            },
+            {
+              "ca": "Cap atribut i cap descripció",
+              "es": "Ningún atributo ni descripción",
+              "en": "No attribute and no description"
+            },
+            {
+              "ca": "Un enllaç a la imatge original",
+              "es": "Un enlace a la imagen original",
+              "en": "A link to the original image"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Si la imatge no aporta informació, un alt buit indica a les tecnologies d'assistència que la saltin. Ometre l'atribut alt fa que alguns lectors llegeixin el nom del fitxer.",
+            "es": "Si la imagen no aporta información, un alt vacío indica a las tecnologías de asistencia que la salten. Omitir el atributo alt hace que algunos lectores lean el nombre del archivo.",
+            "en": "If the image adds no information, an empty alt tells assistive technology to skip it. Omitting the alt attribute makes some screen readers read the file name."
+          }
+        },
+        {
+          "id": "uf1843-l2-q2",
+          "enunciado": {
+            "ca": "Per què és millor un element button que un div amb onclick?",
+            "es": "¿Por qué es mejor un elemento button que un div con onclick?",
+            "en": "Why is a button element better than a div with onclick?"
+          },
+          "opciones": [
+            {
+              "ca": "Perquè ocupa menys memòria",
+              "es": "Porque ocupa menos memoria",
+              "en": "Because it uses less memory"
+            },
+            {
+              "ca": "Perquè ja és enfocable, s'activa amb Enter/Espai i s'anuncia com a botó",
+              "es": "Porque ya es enfocable, se activa con Enter/Espacio y se anuncia como botón",
+              "en": "Because it is focusable, activates with Enter/Space and is announced as a button"
+            },
+            {
+              "ca": "Perquè no admet esdeveniments de clic",
+              "es": "Porque no admite eventos de clic",
+              "en": "Because it does not support click events"
+            },
+            {
+              "ca": "Perquè és més fàcil d'estilitzar amb style inline",
+              "es": "Porque es más fácil de estilizar con style inline",
+              "en": "Because it is easier to style with inline style"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El comportament del teclat i la semàntica ja venen incorporats en el button natiu. Si cal simular un botó amb un altre element, s'hauria d'afegir role, tabindex i gestió de teclat, cosa que és més fràgil.",
+            "es": "El comportamiento del teclado y la semántica ya vienen incorporados en el button nativo. Si hay que simular un botón con otro elemento, habría que añadir role, tabindex y gestión de teclado, lo que es más frágil.",
+            "en": "Keyboard behaviour and semantics come built into the native button. Simulating a button on another element requires role, tabindex and keyboard handling, which is more fragile."
+          }
+        },
+        {
+          "id": "uf1843-l2-q3",
+          "enunciado": {
+            "ca": "Quin text és més accessible per a un enllaç que diu 'Més informació'?",
+            "es": "¿Qué texto es más accesible para un enlace que dice 'Más información'?",
+            "en": "Which link text is more accessible than 'More info'?"
+          },
+          "opciones": [
+            {
+              "ca": "Més informació",
+              "es": "Más información",
+              "en": "More info"
+            },
+            {
+              "ca": "Fes clic aquí",
+              "es": "Haz clic aquí",
+              "en": "Click here"
+            },
+            {
+              "ca": "Veure la política de privadesa",
+              "es": "Ver la política de privacidad",
+              "en": "Read the privacy policy"
+            },
+            {
+              "ca": "Enllaç",
+              "es": "Enlace",
+              "en": "Link"
+            }
+          ],
+          "correcta": 2,
+          "explicacion": {
+            "ca": "Els lectors de pantalla poden llistar només els enllaços. Un text descriptiu indica la destinació fins i tot fora del context visual.",
+            "es": "Los lectores de pantalla pueden listar solo los enlaces. Un texto descriptivo indica el destino incluso fuera del contexto visual.",
+            "en": "Screen readers can list links on their own. Descriptive link text conveys the destination even outside its visual context."
+          }
+        },
+        {
+          "id": "uf1843-l2-q4",
+          "enunciado": {
+            "ca": "Quin és el contrast mínim de WCAG 2.2 nivell AA per a text normal?",
+            "es": "¿Cuál es el contraste mínimo de WCAG 2.2 nivel AA para texto normal?",
+            "en": "What is the minimum contrast under WCAG 2.2 level AA for normal text?"
+          },
+          "opciones": [
+            {
+              "ca": "1,5:1",
+              "es": "1,5:1",
+              "en": "1.5:1"
+            },
+            {
+              "ca": "3:1",
+              "es": "3:1",
+              "en": "3:1"
+            },
+            {
+              "ca": "4,5:1",
+              "es": "4,5:1",
+              "en": "4.5:1"
+            },
+            {
+              "ca": "7:1",
+              "es": "7:1",
+              "en": "7:1"
+            }
+          ],
+          "correcta": 2,
+          "explicacion": {
+            "ca": "WCAG AA exigeix 4,5:1 per a text normal i 3:1 per a text gran. El nivell AAA puja a 7:1 per a text normal, que és el criteri que aplica aquesta aplicació.",
+            "es": "WCAG AA exige 4,5:1 para texto normal y 3:1 para texto grande. El nivel AAA sube a 7:1 para texto normal, que es el criterio que aplica esta aplicación.",
+            "en": "WCAG AA requires 4.5:1 for normal text and 3:1 for large text. Level AAA raises this to 7:1 for normal text, which is the target this application follows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1843-l3",
+      "titulo": {
+        "ca": "Usabilitat i disseny centrat en l'usuari",
+        "es": "Usabilidad y diseño centrado en el usuario",
+        "en": "Usability and user-centred design"
+      },
+      "refOficial": "UF1843 · C1 · CE1.2 / CE1.3 · Contenido 2",
+      "oficial": {
+        "ca": "La usabilitat mesura la qualitat, l'efectivitat i la satisfacció amb què les persones assoleixen els seus objectius en un lloc web. Cal distingir-la de l'accessibilitat, analitzar-ne els avantatges i dificultats, conèixer els mètodes d'anàlisi de requisits d'usuari, els principis de disseny conceptual, la creació de prototips orientats a l'usuari i les pautes per a llocs web usables.",
+        "es": "La usabilidad mide la calidad, la efectividad y la satisfacción con que las personas alcanzan sus objetivos en un sitio web. Hay que distinguirla de la accesibilidad, analizar sus ventajas y dificultades, conocer los métodos de análisis de requisitos de usuario, los principios de diseño conceptual, la creación de prototipos orientados al usuario y las pautas para sitios web usables.",
+        "en": "Usability measures the quality, effectiveness and satisfaction with which people achieve their goals on a website. You must distinguish it from accessibility, analyse its benefits and difficulties, know methods for analysing user requirements, conceptual design principles, user-centred prototyping and guidelines for usable websites."
+      },
+      "explicacion": {
+        "ca": "Usabilitat vol dir que una persona pot fer el que vol fer, de manera ràpida, entenedora i sense errors. No és el mateix que accessibilitat: l'accessibilitat elimina barreres perquè tothom pugui participar; la usabilitat fa que l'experiència sigui clara i eficaç per a tothom. Abans de programar, s'investiga qui farà servir la web, què necessita i en quin context; després es dibuixen wireframes i prototips que es proven amb persones reals i es van millorant.",
+        "es": "Usabilidad significa que una persona puede hacer lo que quiere hacer, de forma rápida, comprensible y sin errores. No es lo mismo que accesibilidad: la accesibilidad elimina barreras para que todo el mundo pueda participar; la usabilidad hace que la experiencia sea clara y eficaz para todos. Antes de programar, se investiga quién usará la web, qué necesita y en qué contexto; después se dibujan wireframes y prototipos que se prueban con personas reales y se van mejorando.",
+        "en": "Usability means a person can do what they want to do quickly, clearly and without errors. It is not the same as accessibility: accessibility removes barriers so everyone can take part; usability makes the experience clear and effective for everyone. Before coding, you research who will use the site, what they need and in what context; then you draw wireframes and prototypes, test them with real people and keep improving them."
+      },
+      "moderno": {
+        "ca": "Avui es treballa amb disseny centrat en l'usuari (UCD) i Design Thinking: recerca amb persones, mapes d'empatia, arbres de contingut, wireframes de baixa fidelitat i prototips clicables (Figma). Es parteix de principis com les heurístiques de Nielsen, es mesura amb la norma ISO 9241-11 (eficàcia, eficiència i satisfacció) i s'eviten els anomenats dark patterns que enganyen la persona usuària. Tot això es documenta perquè l'equip pugui decidir amb evidències i no per gustos.",
+        "es": "Hoy se trabaja con diseño centrado en el usuario (UCD) y Design Thinking: investigación con personas, mapas de empatía, árboles de contenido, wireframes de baja fidelidad y prototipos clicables (Figma). Se parte de principios como las heurísticas de Nielsen, se mide con la norma ISO 9241-11 (eficacia, eficiencia y satisfacción) y se evitan los llamados dark patterns que engañan a la persona usuaria. Todo se documenta para que el equipo decida con evidencias y no por gustos.",
+        "en": "Today we work with user-centred design (UCD) and Design Thinking: research with people, empathy maps, content trees, low-fidelity wireframes and clickable prototypes (Figma). We start from principles such as Nielsen's heuristics, measure with ISO 9241-11 (effectiveness, efficiency and satisfaction) and avoid so-called dark patterns that mislead users. Everything is documented so the team decides from evidence rather than taste."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Menú sense jerarquia davant navegació agrupada i provada amb usuaris",
+            "es": "Menú sin jerarquía frente a navegación agrupada y probada con usuarios",
+            "en": "Flat menu vs grouped navigation tested with users"
+          },
+          "antiguo": "<ul>\n  <li><a href='/a'>Inici</a></li>\n  <li><a href='/b'>Serveis</a></li>\n  <!-- 40 enllaços més sense agrupar -->\n</ul>",
+          "actual": "<nav aria-label='Principal'>\n  <ul>\n    <li><a href='/serveis'>Serveis</a></li>\n    <li><a href='/contacte'>Contacte</a></li>\n  </ul>\n</nav>\n<!-- Arbre de contingut validat amb 5 persones abans de programar -->"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "La usabilitat és eficàcia, eficiència i satisfacció en l'assoliment d'objectius.",
+          "es": "La usabilidad es eficacia, eficiencia y satisfacción al alcanzar objetivos.",
+          "en": "Usability is effectiveness, efficiency and satisfaction in reaching goals."
+        },
+        {
+          "ca": "Accessibilitat i usabilitat es complementen; no són alternatives.",
+          "es": "Accesibilidad y usabilidad se complementan; no son alternativas.",
+          "en": "Accessibility and usability complement each other; they are not alternatives."
+        },
+        {
+          "ca": "Cal investigar requisits i provar prototips amb persones reals abans de programar.",
+          "es": "Hay que investigar requisitos y probar prototipos con personas reales antes de programar.",
+          "en": "Research requirements and test prototypes with real people before coding."
+        },
+        {
+          "ca": "Una bona navegació és previsible, coherent i mostra sempre on és la persona usuària.",
+          "es": "Una buena navegación es previsible, coherente y muestra siempre dónde está la persona usuaria.",
+          "en": "Good navigation is predictable, consistent and always shows where the user is."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1843-l3-q1",
+          "enunciado": {
+            "ca": "Què mesura principalment la usabilitat segons la norma ISO 9241-11?",
+            "es": "¿Qué mide principalmente la usabilidad según la norma ISO 9241-11?",
+            "en": "What does usability mainly measure under ISO 9241-11?"
+          },
+          "opciones": [
+            {
+              "ca": "El nombre de pàgines del lloc web",
+              "es": "El número de páginas del sitio web",
+              "en": "The number of pages on the website"
+            },
+            {
+              "ca": "L'eficàcia, l'eficiència i la satisfacció en l'assoliment d'objectius",
+              "es": "La eficacia, la eficiencia y la satisfacción al alcanzar objetivos",
+              "en": "Effectiveness, efficiency and satisfaction in reaching goals"
+            },
+            {
+              "ca": "La velocitat del servidor i la mida de les imatges",
+              "es": "La velocidad del servidor y el tamaño de las imágenes",
+              "en": "Server speed and image size"
+            },
+            {
+              "ca": "El nombre de colors i tipografies diferents",
+              "es": "El número de colores y tipografías distintas",
+              "en": "The number of different colours and fonts"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "La usabilitat és la mesura en què un producte es pot fer servir per assolir objectius concrets amb eficàcia, eficiència i satisfacció en un context d'ús determinat.",
+            "es": "La usabilidad es la medida en que un producto se puede usar para alcanzar objetivos concretos con eficacia, eficiencia y satisfacción en un contexto de uso determinado.",
+            "en": "Usability is the extent to which a product can be used to achieve specific goals with effectiveness, efficiency and satisfaction in a given context of use."
+          }
+        },
+        {
+          "id": "uf1843-l3-q2",
+          "enunciado": {
+            "ca": "Quina és la diferència principal entre accessibilitat i usabilitat?",
+            "es": "¿Cuál es la diferencia principal entre accesibilidad y usabilidad?",
+            "en": "What is the main difference between accessibility and usability?"
+          },
+          "opciones": [
+            {
+              "ca": "Són sinònims exactes",
+              "es": "Son sinónimos exactos",
+              "en": "They are exact synonyms"
+            },
+            {
+              "ca": "L'accessibilitat elimina barreres per a persones amb diversitat funcional; la usabilitat busca una experiència eficaç i satisfactòria per a qualsevol usuari",
+              "es": "La accesibilidad elimina barreras para personas con diversidad funcional; la usabilidad busca una experiencia eficaz y satisfactoria para cualquier usuario",
+              "en": "Accessibility removes barriers for people with disabilities; usability seeks an effective and satisfying experience for any user"
+            },
+            {
+              "ca": "La usabilitat només s'aplica a les aplicacions mòbils",
+              "es": "La usabilidad solo se aplica a las aplicaciones móviles",
+              "en": "Usability only applies to mobile apps"
+            },
+            {
+              "ca": "L'accessibilitat només tracta del contrast de colors",
+              "es": "La accesibilidad solo trata del contraste de colores",
+              "en": "Accessibility only deals with colour contrast"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Són conceptes relacionats i complementaris: una interfície inaccessible també és poc usable per a moltes persones, i una interfície accessible pot continuar sent confusa o ineficient.",
+            "es": "Son conceptos relacionados y complementarios: una interfaz inaccesible también es poco usable para muchas personas, y una interfaz accesible puede seguir siendo confusa o ineficiente.",
+            "en": "They are related and complementary: an inaccessible interface is also hard to use for many people, and an accessible interface can still be confusing or inefficient."
+          }
+        },
+        {
+          "id": "uf1843-l3-q3",
+          "enunciado": {
+            "ca": "Què és un wireframe?",
+            "es": "¿Qué es un wireframe?",
+            "en": "What is a wireframe?"
+          },
+          "opciones": [
+            {
+              "ca": "Un esquema bàsic de baixa fidelitat que mostra l'estructura i la jerarquia d'una pantalla",
+              "es": "Un esquema básico de baja fidelidad que muestra la estructura y la jerarquía de una pantalla",
+              "en": "A low-fidelity sketch showing the structure and hierarchy of a screen"
+            },
+            {
+              "ca": "Un fitxer de vídeo comprimit per a mòbils",
+              "es": "Un archivo de vídeo comprimido para móviles",
+              "en": "A compressed video file for mobile devices"
+            },
+            {
+              "ca": "Un component JavaScript que valida formularis",
+              "es": "Un componente JavaScript que valida formularios",
+              "en": "A JavaScript component that validates forms"
+            },
+            {
+              "ca": "Un tipus de llicència de programari",
+              "es": "Un tipo de licencia de software",
+              "en": "A type of software licence"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "El wireframe és un dibuix senzill de l'estructura: blocs, jerarquia, navegació i accions principals, sense colors ni imatges finals. Permet detectar problemes abans de dedicar hores al disseny visual o al codi.",
+            "es": "El wireframe es un dibujo sencillo de la estructura: bloques, jerarquía, navegación y acciones principales, sin colores ni imágenes finales. Permite detectar problemas antes de dedicar horas al diseño visual o al código.",
+            "en": "A wireframe is a simple drawing of the structure: blocks, hierarchy, navigation and main actions, without final colours or images. It helps spot problems before investing hours in visual design or code."
+          }
+        },
+        {
+          "id": "uf1843-l3-q4",
+          "enunciado": {
+            "ca": "Què és un dark pattern?",
+            "es": "¿Qué es un dark pattern?",
+            "en": "What is a dark pattern?"
+          },
+          "opciones": [
+            {
+              "ca": "Un tema fosc d'alt contrast per a la nit",
+              "es": "Un tema oscuro de alto contraste para la noche",
+              "en": "A high-contrast dark theme for night use"
+            },
+            {
+              "ca": "Un disseny que enganya o pressiona la persona usuària perquè faci una acció que no vol",
+              "es": "Un diseño que engaña o presiona a la persona usuaria para que haga una acción que no quiere",
+              "en": "A design that tricks or pressures the user into an action they do not want"
+            },
+            {
+              "ca": "Un error de contrast detectat per axe",
+              "es": "Un error de contraste detectado por axe",
+              "en": "A contrast error detected by axe"
+            },
+            {
+              "ca": "Una plantilla de colors per a la impressió",
+              "es": "Una plantilla de colores para la impresión",
+              "en": "A colour template for printing"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "Els dark patterns són tècniques de disseny que afavoreixen els interessos del lloc web en perjudici de la persona usuària, per exemple subscripcions difícils de cancel·lar o opcions preseleccionades enganyoses.",
+            "es": "Los dark patterns son técnicas de diseño que favorecen los intereses del sitio web en perjuicio de la persona usuaria, por ejemplo suscripciones difíciles de cancelar u opciones preseleccionadas engañosas.",
+            "en": "Dark patterns are design techniques that favour the website's interests at the user's expense, such as hard-to-cancel subscriptions or misleading pre-ticked options."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf1843-l4",
+      "titulo": {
+        "ca": "Avaluació de la usabilitat i millora contínua",
+        "es": "Evaluación de la usabilidad y mejora continua",
+        "en": "Usability evaluation and continuous improvement"
+      },
+      "refOficial": "UF1843 · C1 · CE1.2 / CE1.3 · Contenido 2",
+      "oficial": {
+        "ca": "L'avaluació de la usabilitat permet comprovar si el lloc web compleix els objectius i detectar problemes abans i després de publicar-lo. Cal conèixer els mètodes d'avaluació (avaluació heurística, passeig cognitiu, tests amb usuaris, enquestes, analítica), els criteris per seleccionar-los i com convertir els resultats en accions de millora, així com les eines de validació de l'accessibilitat.",
+        "es": "La evaluación de la usabilidad permite comprobar si el sitio web cumple los objetivos y detectar problemas antes y después de publicarlo. Hay que conocer los métodos de evaluación (evaluación heurística, paseo cognitivo, tests con usuarios, encuestas, analítica), los criterios para seleccionarlos y cómo convertir los resultados en acciones de mejora, así como las herramientas de validación de la accesibilidad.",
+        "en": "Usability evaluation checks whether the website meets its goals and finds problems before and after launch. You must know evaluation methods (heuristic evaluation, cognitive walkthrough, user tests, surveys, analytics), how to choose among them and how to turn findings into improvements, as well as accessibility validation tools."
+      },
+      "explicacion": {
+        "ca": "Provar amb persones és la manera més fiable de saber si una web funciona. En un test d'usabilitat es proposen tasques reals («troba el telèfon de contacte», «sol·licita una cita») i s'observa si es compleixen, quant de temps triga i quins errors apareixen. També s'apliquen mètodes més ràpids com l'avaluació heurística (experts que revisen la interfície amb una llista de principis) o el passeig cognitiu (recórrer una tasca pas a pas preguntant-se si la persona entendrà cada pas).",
+        "es": "Probar con personas es la forma más fiable de saber si una web funciona. En un test de usabilidad se proponen tareas reales («encuentra el teléfono de contacto», «solicita una cita») y se observa si se cumplen, cuánto se tarda y qué errores aparecen. También se aplican métodos más rápidos como la evaluación heurística (expertos que revisan la interfaz con una lista de principios) o el paseo cognitivo (recorrer una tarea paso a paso preguntándose si la persona entenderá cada paso).",
+        "en": "Testing with people is the most reliable way to know whether a website works. In a usability test you set real tasks ('find the contact phone number', 'book an appointment') and observe whether they succeed, how long they take and what errors appear. Faster methods include heuristic evaluation (experts reviewing the interface against a list of principles) and cognitive walkthrough (walking through a task step by step asking whether the person will understand each step)."
+      },
+      "moderno": {
+        "ca": "Es combinen mètodes qualitatius (entrevistes, pensar en veu alta, 5 usuaris solen ser suficients per detectar la majoria de problemes) i quantitatius (taxa d'èxit, temps per tasca, nombre d'errors, qüestionaris com el SUS). L'analítica web ha de respectar la privadesa i el principi Zero-PII: es mesuren esdeveniments agregats, no persones. Els resultats es prioritzen en un tauler i es tornen a provar després de cada canvi, amb proves automàtiques (axe, Lighthouse) i manuals (teclat, lector de pantalla, zoom).",
+        "es": "Se combinan métodos cualitativos (entrevistas, pensar en voz alta, 5 usuarios suelen bastar para detectar la mayoría de problemas) y cuantitativos (tasa de éxito, tiempo por tarea, número de errores, cuestionarios como el SUS). La analítica web debe respetar la privacidad y el principio Zero-PII: se miden eventos agregados, no personas. Los resultados se priorizan en un tablero y se vuelven a probar tras cada cambio, con pruebas automáticas (axe, Lighthouse) y manuales (teclado, lector de pantalla, zoom).",
+        "en": "Qualitative methods (interviews, thinking aloud, where 5 users usually suffice to find most problems) are combined with quantitative ones (success rate, time per task, error count, questionnaires such as SUS). Web analytics must respect privacy and Zero-PII: measure aggregated events, not people. Findings are prioritised on a board and retested after every change, using automated tools (axe, Lighthouse) and manual checks (keyboard, screen reader, zoom)."
+      },
+      "comparativa": [
+        {
+          "etiqueta": {
+            "ca": "Opinió de l'equip davant evidències d'un test amb usuaris",
+            "es": "Opinión del equipo frente a evidencias de un test con usuarios",
+            "en": "Team opinion vs evidence from a user test"
+          },
+          "antiguo": "// Decisió basada només en l'opinió de l'equip\n// 'A mi em sembla bonic i clar; publiquem-ho.'",
+          "actual": "// Evidència obtinguda en un test amb 5 persones\nconst tasques = [\n  { nom: 'Trobar el telèfon', exit: 5, total: 5, tempsMitja: 12 },\n  { nom: 'Sol·licitar cita', exit: 3, total: 5, tempsMitja: 48 },\n];\n// Acció: simplificar el formulari de cita i tornar a provar"
+        }
+      ],
+      "puntosClave": [
+        {
+          "ca": "Cal avaluar la usabilitat abans i després de publicar, amb mètodes adequats al context.",
+          "es": "Hay que evaluar la usabilidad antes y después de publicar, con métodos adecuados al contexto.",
+          "en": "Evaluate usability before and after launch with methods suited to the context."
+        },
+        {
+          "ca": "Un test amb poques persones ben observades detecta ràpidament problemes greus.",
+          "es": "Un test con pocas personas bien observadas detecta rápidamente problemas graves.",
+          "en": "A test with a few well-observed people quickly uncovers serious problems."
+        },
+        {
+          "ca": "Mesures típiques: èxit per tasca, temps, errors i satisfacció (per exemple SUS).",
+          "es": "Medidas típicas: éxito por tarea, tiempo, errores y satisfacción (por ejemplo SUS).",
+          "en": "Typical measures: task success, time, errors and satisfaction (for example SUS)."
+        },
+        {
+          "ca": "Els resultats s'han de prioritzar, corregir i tornar a comprovar; l'analítica ha de ser respectuosa amb la privadesa.",
+          "es": "Los resultados se deben priorizar, corregir y volver a comprobar; la analítica debe respetar la privacidad.",
+          "en": "Findings must be prioritised, fixed and rechecked; analytics must respect privacy."
+        }
+      ],
+      "preguntas": [
+        {
+          "id": "uf1843-l4-q1",
+          "enunciado": {
+            "ca": "Què és un test d'usabilitat?",
+            "es": "¿Qué es un test de usabilidad?",
+            "en": "What is a usability test?"
+          },
+          "opciones": [
+            {
+              "ca": "Una prova unitària del codi JavaScript",
+              "es": "Una prueba unitaria del código JavaScript",
+              "en": "A unit test of JavaScript code"
+            },
+            {
+              "ca": "Observar persones reals mentre intenten completar tasques representatives amb la interfície",
+              "es": "Observar a personas reales mientras intentan completar tareas representativas con la interfaz",
+              "en": "Observing real people as they try to complete representative tasks with the interface"
+            },
+            {
+              "ca": "Un qüestionari automàtic que envia el navegador",
+              "es": "Un cuestionario automático que envía el navegador",
+              "en": "An automatic questionnaire sent by the browser"
+            },
+            {
+              "ca": "Una auditoria només de velocitat de càrrega",
+              "es": "Una auditoría solo de velocidad de carga",
+              "en": "An audit of loading speed only"
+            }
+          ],
+          "correcta": 1,
+          "explicacion": {
+            "ca": "El test d'usabilitat és una tècnica d'avaluació amb usuaris reals: es donen tasques, s'observa el comportament i es recullen dificultats i comentaris per millorar el disseny.",
+            "es": "El test de usabilidad es una técnica de evaluación con usuarios reales: se dan tareas, se observa el comportamiento y se recogen dificultades y comentarios para mejorar el diseño.",
+            "en": "A usability test is an evaluation technique with real users: give tasks, observe behaviour and collect difficulties and comments to improve the design."
+          }
+        },
+        {
+          "id": "uf1843-l4-q2",
+          "enunciado": {
+            "ca": "Què és l'avaluació heurística?",
+            "es": "¿Qué es la evaluación heurística?",
+            "en": "What is heuristic evaluation?"
+          },
+          "opciones": [
+            {
+              "ca": "Una revisió feta per experts amb una llista de principis de usabilitat",
+              "es": "Una revisión hecha por expertos con una lista de principios de usabilidad",
+              "en": "A review by experts against a list of usability principles"
+            },
+            {
+              "ca": "Un càlcul matemàtic del contrast de colors",
+              "es": "Un cálculo matemático del contraste de colores",
+              "en": "A mathematical calculation of colour contrast"
+            },
+            {
+              "ca": "Un test automàtic que mesura la velocitat de la xarxa",
+              "es": "Un test automático que mide la velocidad de la red",
+              "en": "An automated test measuring network speed"
+            },
+            {
+              "ca": "Una enquesta enviada a tots els clients",
+              "es": "Una encuesta enviada a todos los clientes",
+              "en": "A survey sent to all customers"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Dos o més avaluadors experts recorren la interfície aplicant principis reconeguts (per exemple, les heurístiques de Nielsen) i anoten quins incompliments dificulten l'ús.",
+            "es": "Dos o más evaluadores expertos recorren la interfaz aplicando principios reconocidos (por ejemplo, las heurísticas de Nielsen) y anotan qué incumplimientos dificultan el uso.",
+            "en": "Two or more expert evaluators walk through the interface applying recognised principles (for example, Nielsen's heuristics) and note which violations hinder use."
+          }
+        },
+        {
+          "id": "uf1843-l4-q3",
+          "enunciado": {
+            "ca": "Per què és important mesurar èxit, temps i errors en una tasca?",
+            "es": "¿Por qué es importante medir éxito, tiempo y errores en una tarea?",
+            "en": "Why is it important to measure success, time and errors for a task?"
+          },
+          "opciones": [
+            {
+              "ca": "Perquè són evidències objectives per prioritzar millores i comprovar si funcionen",
+              "es": "Porque son evidencias objetivas para priorizar mejoras y comprobar si funcionan",
+              "en": "Because they provide objective evidence to prioritise improvements and check whether they work"
+            },
+            {
+              "ca": "Perquè permeten identificar personalment les persones usuàries",
+              "es": "Porque permiten identificar personalmente a las personas usuarias",
+              "en": "Because they allow users to be personally identified"
+            },
+            {
+              "ca": "Perquè substitueixen qualsevol prova d'accessibilitat",
+              "es": "Porque sustituyen cualquier prueba de accesibilidad",
+              "en": "Because they replace any accessibility test"
+            },
+            {
+              "ca": "Perquè només serveixen per decorar l'informe final",
+              "es": "Porque solo sirven para decorar el informe final",
+              "en": "Because they only decorate the final report"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "Aquestes mètriques mostren si les persones compleixen l'objectiu i on es perden. Comparant abans i després d'un canvi es comprova si la millora és real.",
+            "es": "Estas métricas muestran si las personas cumplen el objetivo y dónde se pierden. Comparando antes y después de un cambio se comprueba si la mejora es real.",
+            "en": "These metrics show whether people achieve the goal and where they get stuck. Comparing before and after a change shows whether the improvement is real."
+          }
+        },
+        {
+          "id": "uf1843-l4-q4",
+          "enunciado": {
+            "ca": "Quina pràctica respecta la privadesa en analítica web?",
+            "es": "¿Qué práctica respeta la privacidad en analítica web?",
+            "en": "Which practice respects privacy in web analytics?"
+          },
+          "opciones": [
+            {
+              "ca": "Recollir mètriques agregades i anònimes sense identificar persones (Zero-PII)",
+              "es": "Recoger métricas agregadas y anónimas sin identificar personas (Zero-PII)",
+              "en": "Collect aggregated, anonymous metrics without identifying people (Zero-PII)"
+            },
+            {
+              "ca": "Guardar el nom i el correu de cada visita",
+              "es": "Guardar el nombre y el correo de cada visita",
+              "en": "Store the name and email of every visit"
+            },
+            {
+              "ca": "Compartir les dades amb tercers sense consentiment",
+              "es": "Compartir los datos con terceros sin consentimiento",
+              "en": "Share data with third parties without consent"
+            },
+            {
+              "ca": "Registrar totes les pulsacions de teclat en un fitxer públic",
+              "es": "Registrar todas las pulsaciones de teclado en un archivo público",
+              "en": "Log every keystroke in a public file"
+            }
+          ],
+          "correcta": 0,
+          "explicacion": {
+            "ca": "El principi Zero-PII evita recollir dades personals. Per millorar la usabilitat n'hi ha prou amb comptadors agregats de tasques completades, errors i temps, sense identificar ningú.",
+            "es": "El principio Zero-PII evita recoger datos personales. Para mejorar la usabilidad basta con contadores agregados de tareas completadas, errores y tiempos, sin identificar a nadie.",
+            "en": "The Zero-PII principle avoids collecting personal data. Aggregated counters of completed tasks, errors and time are enough to improve usability without identifying anyone."
+          }
+        }
+      ]
+    }
+  ]
+}

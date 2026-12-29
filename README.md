@@ -44,8 +44,9 @@ Si el puerto 3000 está ocupado: `$env:PORT=8080; pnpm start` (PowerShell).
 - **Contrato `prompt-contract-v1`:** 12 bloques y 4 fases (explorar, planificar, implementar, revisar) en XML o Markdown, generado en el idioma de la interfaz (CA / ES / EN) y con hash FNV-1a para detectar cambios.
 - **Entrega sin backend:** vista previa, copiar al portapapeles, descargar `.md`, guardar en el dossier del navegador y registro de uso de la IA (resultado y nota, hasta 200 entradas).
 - **Privacidad y estado:** `wizard_state_v2` con detección de PII al validar y al guardar, límite de 20 KB y migración automática desde `wizard_state` v1 **sin borrar ni modificar** la v1.
-- **Verificación:** `pnpm test` (41 pruebas: 21 auditoría + 20 núcleo) y `pnpm audit:ui` (66/66 en Chrome headless + axe-core 4.14.1; requiere Chrome y `axe.min.js`, ver [arnés de UI](docs/05-diseno-mvp1.1/resultados/2026-12-19-auditoria-ui.md)).
-- **Pendiente honesto:** las evals con IA real (E1–E5 + variantes E2-MD / E3-EN) están preparadas pero **no ejecutadas**; ver [paquete de evals](docs/05-diseno-mvp1.1/resultados/evals/LEEME.md).
+- **Módulo 05 — Academia (capa de estudio opcional, ADR-004):** mapa de campaña por regiones y zonas oficiales, **UF1841, UF1842 y UF1843 disponibles** (12 misiones y 48 preguntas en CA/ES/EN), misión con temario oficial explicado en llano y puente a código moderno, test autocorregible (umbral 75 %), insignias por UF, ficha oficial imprimible y progreso local Zero-PII (`ifcd0210_wb_academia_progress_v1`), sin horas ni fechas.
+- **Verificación:** `pnpm test` (63 pruebas: 23 auditoría + 20 núcleo + 20 Academia) y `pnpm audit:ui` (66/66 en Chrome headless + axe-core 4.14.1; requiere Chrome y `axe.min.js`, ver [arnés de UI](docs/05-diseno-mvp1.1/resultados/2026-12-19-auditoria-ui.md)).
+- **Pendiente honesto:** las evals con IA real (E1–E5 + variantes E2-MD / E3-EN) están preparadas pero **no ejecutadas**; ver [paquete de evals](docs/05-diseno-mvp1.1/resultados/evals/LEEME.md). En la Academia faltan MF0492_3, MF0493_3 y MP0391, tema arcade opcional, laboratorio autocorregible y simulacro de examen (ver [ADR-004](docs/01-arquitectura-adr/004-academia-y-campana-gamificada.md)).
 
 ---
 
@@ -68,6 +69,8 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   - [ADR-001: Modernización del Stack frente al BOE (RD 1531/2011)](docs/01-arquitectura-adr/001-arquitectura-y-stack-tecnologico.md)
   - [ADR-002: Adopción de OpenAPI 3.1 (Swagger) frente a WSDL/SOAP](docs/01-arquitectura-adr/002-contrato-api-openapi-vs-wsdl.md)
   - [ADR-003: Briefing de arquitectura con IA, publicación en GitHub y evidencia verificable](docs/01-arquitectura-adr/003-briefing-ia-github-evidencia.md)
+  - [ADR-004: Capa Academia, contenido del temario oficial y modo Campaña gamificado](docs/01-arquitectura-adr/004-academia-y-campana-gamificada.md)
+  - [ADR-005: Backend PHP 8.5 + Docker Compose para MF0492_3 (propuesto)](docs/01-arquitectura-adr/005-backend-php-8.5-docker.md)
 - 📂 **Diseño del MVP 1.1 — Fase 0 (`docs/05-diseno-mvp1.1/`):**
   - [Índice, decisiones canónicas y criterios de aceptación](docs/05-diseno-mvp1.1/00-indice-y-decisiones.md)
   - [Contrato `prompt-contract-v1`](docs/05-diseno-mvp1.1/01-contrato-prompt-v1.md) · [`wizard_state_v2`](docs/05-diseno-mvp1.1/02-wizard-state-v2.md) · [claves i18n CA/ES/EN](docs/05-diseno-mvp1.1/03-claves-i18n.md) · [wireframe de pantallas 0–3](docs/05-diseno-mvp1.1/04-wireframe-pantallas.md) · [arnés de evals](docs/05-diseno-mvp1.1/05-arnes-evals.md)
@@ -78,7 +81,7 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
   - [Especificación OpenAPI 3.1.0 (`openapi.yaml`)](docs/03-api-contract/openapi.yaml)
 - 📂 **Reglas de IA y Calidad (`/.ai` y `/tests`):**
   - [Reglas de Contexto para Agentes IA](.ai/agents/CONTEXT_RULES.md) y [Sistema de Diseño WCAG AAA](.ai/skills/ui-design-system.md).
-  - Arnés de auditoría automática en `tests/harnesses/run-all.mjs` (`pnpm test`): `audit-frontend.mjs` (21) + `test-core.mjs` (20, casos A1–A14 y núcleo). La auditoría real de UI es `tests/harnesses/ui-audit.mjs` (`pnpm audit:ui`, fuera de `pnpm test` porque necesita Chrome + axe-core).
+  - Arnés de auditoría automática en `tests/harnesses/run-all.mjs` (`pnpm test`): `audit-frontend.mjs` (23) + `test-core.mjs` (20, casos A1–A14 y núcleo) + `test-academia.mjs` (20, contenido UF1841–UF1843, progreso, vista e i18n). La auditoría real de UI es `tests/harnesses/ui-audit.mjs` (`pnpm audit:ui`, fuera de `pnpm test` porque necesita Chrome + axe-core).
 
 ---
 
@@ -96,7 +99,9 @@ Este repositorio está diseñado como un **curso práctico replicable**, incluso
 - [x] **Sprint 0:** Arquitectura del repositorio, privacidad Zero-PII, reglas de agentes IA y Skill #01 (Git portátil).
 - [x] **MVP 1 (MF0491_3 - Entorno Cliente):** Consola web estilo Cloud, generador de identidad anónima, tablero Kanban, checklist OWASP/WCAG y formulario de *Change Request*.
 - [x] **MVP 1.1 (Briefing guiado):** diseño de Fase 0 (`docs/05-diseno-mvp1.1/`), núcleo `wizard_state_v2` + motor `prompt-contract-v1`, UI de pantallas 0–3, i18n CA/ES/EN (356 claves), migración v1→v2 y auditoría real de UI (66/66). `pnpm test` en verde (41).
+- [x] **Academia (corte MF0491_3):** capa de estudio opcional (ADR-004) con vista mapa/misión/test/ficha oficial, progreso local Zero-PII, i18n CA/ES/EN (414 claves) y contenido trilingüe de **UF1841, UF1842 y UF1843** (12 misiones, 48 preguntas). `pnpm test` en verde (63).
 - [ ] **MVP 1.1 — cierre:** ejecutar y registrar las evals con IA real (E1–E5 + E2-MD / E3-EN, umbral 12/14) y obtener la firma final del docente sobre Fase 0 y resultados. Paquete listo en `docs/05-diseno-mvp1.1/resultados/evals/`.
+- [ ] **Academia — resto del temario y ampliaciones:** MF0492_3 (UF1844–UF1846 con PHP 8.5), MF0493_3 y MP0391; tema arcade opcional `data-theme`, laboratorio autocorregible, simulacro de examen, validación docente y ampliación de `ui-audit.mjs` a Academia.
 - [ ] **MVP 2 (MF0492_3 - Entorno Servidor):** Backend en Arquitectura Hexagonal, BBDD relacional con transacciones ACID, integración con API de GitHub y colas de eventos (RabbitMQ).
 - [ ] **MVP 3 (MF0493_3 - Implantación):** Despliegue reproducible en 1 comando con Docker Compose, pipeline CI/CD en GitHub Actions y dossier ejecutivo de ROI.
 

@@ -1,7 +1,7 @@
-# Guía de uso: cómo arrancar y recorrer la aplicación (MVP 1.1)
+# Guía de uso: cómo arrancar y recorrer la aplicación (MVP 1.1 + Academia)
 
-- **Estado:** MVP 1.1 — solo frontend (HTML5 + CSS3 + JavaScript ES6 modular).
-- **Última actualización:** 2026-12-19.
+- **Estado:** MVP 1.1 + capa Academia (ADR-004) — solo frontend (HTML5 + CSS3 + JavaScript ES6 modular).
+- **Última actualización:** 2026-12-29.
 - **Para quién es esta guía:** alumnado, profesorado y cualquier persona que clone el repositorio y quiera ver la aplicación funcionando hoy, sin backend ni base de datos.
 
 ![Pantalla inicial del briefing (MVP 1.1)](img/01-wizard.png)
@@ -12,18 +12,19 @@
 
 | ✅ Ya funciona | ⏳ Todavía no existe |
 | :--- | :--- |
-| Interfaz web completa en 3 idiomas (CA / ES / EN), con 356 claves por idioma sincronizadas. | Servidor propio, API o base de datos. |
+| Interfaz web completa en 3 idiomas (CA / ES / EN), con 414 claves por idioma sincronizadas. | Servidor propio, API o base de datos. |
 | Identidad anónima Zero-PII generada en el navegador. | Registro, login o autenticación real. |
 | **Módulo 01 — Briefing profesional:** recorrido guiado en 4 pantallas (0–3) que produce un encargo para IA con el contrato `prompt-contract-v1` (12 bloques, 4 fases, XML o Markdown, en el idioma de la interfaz). | Llamadas reales a una IA (el encargo se copia y se pega en la IA que elija el alumno; la app no pide ni guarda claves de API). |
 | Vista previa del encargo, **copiar**, **descargar `.md`**, **guardar en el dossier** del navegador y **registro de uso de la IA** (resultado y nota). | Proveedor de IA o adaptador real (planificado para el MVP 2). |
 | Detección de PII al validar y al guardar, tope de 20 KB y migración automática `wizard_state` v1 → v2 sin tocar la v1. | Sincronización con GitHub (commits, issues, PRs). |
 | Módulos heredados del MVP 1: tablero Kanban (02), *Change Requests* con exportación XML (03) y Radar ATS con datos de demostración (04). | Envío de los XML a un servidor o correo. |
+| **Módulo 05 — Academia:** mapa de campaña, UF1841, UF1842 y UF1843 con 12 misiones y 48 preguntas en CA/ES/EN, test autocorregible, insignias, ficha oficial imprimible y progreso local Zero-PII. | Resto de UF (MF0492_3, MF0493_3, MP0391), tema arcade opcional, laboratorio de código y simulacro de examen. |
 | Persistencia local con `localStorage`. | Bolsa de empleo real o candidatos reales. |
-| Auditoría automática (`pnpm test`, 41 pruebas) y auditoría real de UI en Chrome headless (`pnpm audit:ui`, 66/66). | Datos compartidos entre dispositivos o usuarios. |
+| Auditoría automática (`pnpm test`, 63 pruebas) y auditoría real de UI en Chrome headless (`pnpm audit:ui`, 66/66). | Datos compartidos entre dispositivos o usuarios. |
 
 Todo lo que hagas se guarda **solo en tu navegador**. No se envía nada a Internet y no se recogen datos personales.
 
-> **Alcance del MVP 1.1:** el eje es el nuevo briefing guiado (Módulo 01, pantallas 0–3). Los módulos 02, 03 y 04 son los heredados del MVP 1 y siguen funcionando, pero quedan fuera del nuevo flujo; en particular, el Radar ATS todavía no lee `wizard_state_v2` (ver §6.5).
+> **Alcance del MVP 1.1 + Academia:** el eje del MVP 1.1 es el briefing guiado (Módulo 01, pantallas 0–3), y desde el corte 2026-12-28 se añade la capa opcional **Academia** (Módulo 05, ADR-004) como apoyo de estudio. Los módulos 02, 03 y 04 son los heredados del MVP 1 y siguen funcionando, pero quedan fuera del nuevo flujo; en particular, el Radar ATS todavía no lee `wizard_state_v2` (ver §6.5).
 
 ---
 
@@ -253,7 +254,19 @@ El módulo 01 ya no es un formulario de dos campos con puntuación: es un **brie
 - **Buscador facetado:** filtra por competencia técnica, idioma del vídeo-pitch y puntuación mínima.
 - Los tres perfiles que no son tuyos son **datos de demostración** incluidos en `ats-radar.js`; sirven para probar los filtros.
 
-### 6.6 Persistencia y cómo borrar los datos
+### 6.6 Módulo 05 — Academia (capa de estudio opcional, ADR-004)
+
+La Academia es una capa de estudio complementaria a los módulos profesionales 01–04: no los sustituye ni envía nada a la red. Se abre desde `05. Acadèmia (Campus)` en la barra lateral y arranca siempre en el **mapa de campaña**.
+
+- **Mapa de campaña:** 4 regiones oficiales (`MF0491_3`, `MF0492_3`, `MF0493_3` y `MP0391`) y 8 zonas. En este corte están disponibles **UF1841, UF1842 y UF1843** (3 zonas, 12 misiones, 48 preguntas); el resto aparece como «próximamente» y no es interactivo. La cabecera muestra la referencia del certificado (BOE-A-2011-19503), las misiones superadas, las insignias obtenidas y el progreso global con `<progress>` etiquetado. **No se usan horas ni fechas** del aula como progreso.
+- **Misión:** cada zona tiene 4 lecciones. Al abrir una lección se marca como leída (sin superar la misión) y se muestran: referencia oficial (C/CE), qué pide el temario, explicación en lenguaje llano, cómo se hace hoy, comparativa de código antiguo frente a moderno, puntos clave y el botón `Fer el test de la missió`.
+- **Test autocorregible:** 4 preguntas tipo test por lección. Si falta alguna respuesta se avisa con un error accesible (no suma intento). Al corregir se guarda el mejor porcentaje, se acumulan los intentos y se aprueba con **75 %** o más; se muestran la respuesta correcta, la elegida y la explicación. Al superar las 4 misiones de una UF se obtiene su insignia.
+- **Ficha oficial:** botón `Mode Ficha oficial` con un resumen sobrio e imprimible (código, referencia BOE con enlace externo validado, módulos y zonas con su estado) y el aviso de que no reproduce horarios ni fechas del aula.
+- **Reiniciar progreso:** pide confirmación con `window.confirm` y solo borra el progreso de la Academia, no el resto de módulos.
+
+> **Privacidad:** el progreso de la Academia es Zero-PII: guarda solo identificadores de lección, porcentajes, intentos y estado de lectura en `ifcd0210_wb_academia_progress_v1`. No guarda nombres, correos ni tokens.
+
+### 6.7 Persistencia y cómo borrar los datos
 
 Todo se guarda en `localStorage` con el prefijo `ifcd0210_wb_`:
 
@@ -266,6 +279,7 @@ Todo se guarda en `localStorage` con el prefijo `ifcd0210_wb_`:
 | `ifcd0210_wb_kanban_tasks` | Tareas del tablero. |
 | `ifcd0210_wb_project_releases` | Releases publicadas. |
 | `ifcd0210_wb_change_requests` | Change Requests registrados. |
+| `ifcd0210_wb_academia_progress_v1` | Progreso de la Academia: lecciones leídas, mejor porcentaje, intentos y superación por lección (Zero-PII, sin horas ni fechas). |
 
 Para empezar de cero: abre las herramientas de desarrollo (F12) → *Application* → *Local Storage* → selecciona el origen → **Clear**, o ejecuta en la consola:
 
@@ -293,18 +307,21 @@ location.reload();
 pnpm test
 ```
 
-Ejecuta dos arneses y debe terminar en verde con **41 pruebas** (21 de auditoría + 20 de núcleo):
+Ejecuta tres arneses y debe terminar en verde con **63 pruebas** (23 de auditoría + 20 de núcleo + 20 de Academia):
 
 ```text
-📊 Resultado Auditoría: 21 pruebas superadas | 0 errores.
+📊 Resultado Auditoría: 23 pruebas superadas | 0 errores.
 ...
 📊 Resultado Núcleo MVP 1.1: 20 pruebas superadas | 0 errores.
+...
+📊 Resultado Academia: 20 pruebas superadas | 0 errores.
 
-✅ Resultado global: 2 harness(es) en verde.
+✅ Resultado global: 3 harness(es) en verde.
 ```
 
-- `tests/harnesses/audit-frontend.mjs` (21): diccionarios i18n CA/ES/EN sincronizados (356 claves), CSP sin estilos inline, estructura semántica, hoja de impresión y ausencia de `style=` en los `.js`/`.html`.
+- `tests/harnesses/audit-frontend.mjs` (23): diccionarios i18n CA/ES/EN sincronizados (414 claves), CSP sin estilos inline, estructura semántica, hoja de impresión y ausencia de `style=` en los `.js`/`.html` (incluida la Academia).
 - `tests/harnesses/test-core.mjs` (20): casos A1–A14 del contrato `prompt-contract-v1` (12 bloques XML, Markdown, 4 fases × 3 idiomas, fallbacks, escapado, hash, PII…) y núcleo `wizard_state_v2` (normalización, validación, migración v1→v2 y resolución de estado).
+- `tests/harnesses/test-academia.mjs` (20): esquema e integridad de `syllabus.json`, `uf1841.json`, `uf1842.json` y `uf1843.json` (12 lecciones, 48 preguntas, filtraciones de castellano en catalán), núcleo puro `academia-progress.js` (normalización, puntuación, mejor resultado, progreso de UF y campaña), integración en `app.js`/`index.html`, seguridad sin `eval` ni estilos inline y claves i18n usadas por la Academia.
 
 ### 7.2 Auditoría real de UI (`pnpm audit:ui`, opcional)
 
@@ -374,8 +391,9 @@ El paquete de evals del MVP 1.1 está preparado en `docs/05-diseno-mvp1.1/result
 4. **Rol sin RBAC:** el selector de rol se guarda, pero aún no restringe vistas.
 5. **Módulos 02–04 heredados:** Kanban, Change Requests y ATS vienen del MVP 1; el ATS todavía usa `wizard_state` v1 y no hay integración con GitHub.
 6. **Evals pendientes:** E1–E5 + E2-MD/E3-EN están preparadas pero no ejecutadas con IA real; falta también la firma final del docente sobre la Fase 0 y los resultados.
-7. **Auditoría de UI:** hecha en Chrome headless (66/66); queda pendiente una pasada manual opcional con lector de pantalla/navegador con interfaz y la revisión del Kanban heredado al 200 % de texto (backlog).
-8. **Tests estáticos + núcleo:** `pnpm test` audita archivos y prueba el núcleo/contrato (41); la auditoría de UI (`pnpm audit:ui`) es manual porque necesita Chrome y axe-core. No hay CI de navegador todavía.
+7. **Auditoría de UI:** hecha en Chrome headless del MVP 1.1 (66/66); la Academia se validó con un smoke y una pasada axe temporales (no versionados). Queda pendiente ampliar `ui-audit.mjs` para cubrir Academia, una pasada manual opcional con lector de pantalla y la revisión del Kanban heredado al 200 % de texto (backlog).
+8. **Academia incompleta:** UF1841, UF1842 y UF1843 disponibles; faltan MF0492_3 (UF1844–UF1846 con PHP 8.5), MF0493_3, MP0391, el tema arcade opcional (`data-theme`), el laboratorio autocorregible y el simulacro de examen. El contenido requiere validación docente.
+9. **Tests estáticos + núcleo + Academia:** `pnpm test` audita archivos y prueba los núcleos/contrato/contenido (63); la auditoría de UI (`pnpm audit:ui`) es manual porque necesita Chrome y axe-core. No hay CI de navegador todavía.
 
 Estas limitaciones están planificadas en el [análisis funcional por MVPs](../00-vision-negocio/01-analisis-funcional-mvp.md), en el [diseño del MVP 1.1](../05-diseno-mvp1.1/00-indice-y-decisiones.md) y en la hoja de ruta del [README](../../README.md#-hoja-de-ruta-desarrollo-iterativo).
 
@@ -391,17 +409,21 @@ ifcd0210-open-workbench/
 ├── src/frontend/                # todo lo que se sirve al navegador
 │   ├── index.html               # estructura semántica y CSP
 │   ├── css/                     # tokens, layout, componentes e impresión
-│   ├── i18n/                    # ca.json, es.json, en.json (356 claves)
+│   ├── i18n/                    # ca.json, es.json, en.json (414 claves)
+│   ├── data/academia/           # syllabus.json, uf1841.json, uf1842.json, uf1843.json
 │   └── js/
 │       ├── app.js               # arranque, navegación y cambio de idioma
 │       ├── core/                # storage, sanitizer, i18n-engine,
-│       │                        # wizard-state (v2) y prompt-contract-v1
+│       │                        # wizard-state (v2), prompt-contract-v1
+│       │                        # y academia-progress (progreso puro)
 │       └── modules/             # identity, cloud-wizard (briefing 0–3),
-│                                # scrum-kanban, change-request y ats-radar
+│                                # scrum-kanban, change-request, ats-radar
+│                                # y academia (mapa, misión, test, ficha)
 ├── tests/harnesses/
 │   ├── run-all.mjs              # ejecutor de pnpm test
-│   ├── audit-frontend.mjs       # auditoría estática (21)
+│   ├── audit-frontend.mjs       # auditoría estática (23)
 │   ├── test-core.mjs            # núcleo y contrato A1–A14 (20)
+│   ├── test-academia.mjs        # contenido, progreso y vista Academia (20)
 │   └── ui-audit.mjs             # auditoría real de UI (pnpm audit:ui)
 ├── docs/
 │   ├── 04-guia-uso/             # esta guía y sus pantallazos
@@ -419,4 +441,4 @@ pnpm start
 # Abre http://127.0.0.1:3000 en el navegador
 ```
 
-Si haces esto, la aplicación funciona tal y como está hoy: sin backend, sin datos personales, con el briefing guiado del MVP 1.1 y toda la información guardada en tu navegador.
+Si haces esto, la aplicación funciona tal y como está hoy: sin backend, sin datos personales, con el briefing guiado del MVP 1.1, la capa Academia (UF1841–UF1843) y toda la información guardada en tu navegador.
