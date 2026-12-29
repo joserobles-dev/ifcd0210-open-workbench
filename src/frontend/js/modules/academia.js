@@ -23,6 +23,7 @@ import {
   computeCampaignProgress,
   PASS_THRESHOLD,
 } from '../core/academia-progress.js';
+import { applyDocumentTheme, getThemePreference } from '../core/theme.js';
 
 const esc = sanitizeText;
 
@@ -121,7 +122,12 @@ function openLesson(container, i18n, content, ufCode, lessonId, focus = true) {
   renderRoute(container, i18n, content, { focus });
 }
 
+function syncAcademiaTheme() {
+  applyDocumentTheme(document, getThemePreference(), route.view === 'official' ? 'official' : 'app');
+}
+
 function renderRoute(container, i18n, content, options = {}) {
+  syncAcademiaTheme();
   if (route.view === 'lesson') {
     const found = resolveLesson(content, route.uf, route.lessonId);
     if (found) {
@@ -651,6 +657,7 @@ export function renderAcademiaModule(container, i18n) {
   renderToken += 1;
   const token = renderToken;
   container.dataset.view = 'academia';
+  syncAcademiaTheme();
   ensureProgress();
 
   container.innerHTML = `

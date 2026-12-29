@@ -81,3 +81,59 @@
 .skip-link:focus {
   top: 12px;
 }
+
+/* ==========================================================================
+   Tema opcional Arcade (ADR-004, A10) - Terminal retro-moderna
+   Tokens oscuros con contraste WCAG 2.2 AAA >= 7:1 medido:
+   - #E6EDF3 sobre #0D1117 = 16.02:1 | sobre #161B22 = 14.64:1 | sobre #21262D = 12.88:1
+   - #CBD5E1 sobre #161B22 = 11.65:1 | sobre #21262D = 10.25:1
+   - #B1BAC4 sobre #21262D = 7.75:1
+   - #38BDF8 sobre #161B22 = 8.07:1 | sobre #0B2233 = 7.59:1
+   - #0D1117 sobre #38BDF8 = 8.83:1 | sobre #7DD3FC = 11.35:1
+   - #4ADE80 sobre #0D2115 = 9.68:1
+   - #F59E0B sobre #1F1703 = 8.27:1
+   - #FCA5A5 sobre #2A1012 = 9.37:1
+   - #FBBF24 sobre #161B22 = 10.36:1 (anillo de foco)
+   Prohibido #8B949E para texto normal. Sin degradados ni sombras difusas.
+   La superficie "ficha" no sobreescribe tokens: usa el modo claro sobrio.
+   ========================================================================== */
+:root[data-theme="arcade"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0d1117;
+  --bg-surface: #161b22;
+  --bg-surface-alt: #21262d;
+  --bg-code: #0b1220;
+
+  --text-primary: #e6edf3;
+  --text-secondary: #cbd5e1;
+  --text-muted: #b1bac4;
+  --text-inverse: #0d1117;
+
+  --accent-primary: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-tint: #0b2233;
+
+  --status-ok-bg: #0d2115;
+  --status-ok-text: #4ade80;
+  --status-warn-bg: #1f1703;
+  --status-warn-text: #f59e0b;
+  --status-err-bg: #2a1012;
+  --status-err-text: #fca5a5;
+
+  --border-subtle: #6e7681;
+  --border-strong: #c9d1d9;
+  --focus-ring: #fbbf24;
+}
+
+/* Respeto global a prefers-reduced-motion (WCAG 2.2 AAA) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

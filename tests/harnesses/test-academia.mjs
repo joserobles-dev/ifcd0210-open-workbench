@@ -22,6 +22,15 @@ import {
   computeUfProgress,
   computeCampaignProgress,
 } from '../../src/frontend/js/core/academia-progress.js';
+import {
+  THEME_ARCADE,
+  THEME_CLASSIC,
+  THEME_FICHA,
+  THEME_STORAGE_KEY,
+  normalizeTheme,
+  resolveTheme,
+  applyDocumentTheme,
+} from '../../src/frontend/js/core/theme.js';
 
 const FRONTEND_DIR = path.resolve('src/frontend');
 const DATA_DIR = path.join(FRONTEND_DIR, 'data', 'academia');
@@ -465,6 +474,137 @@ check('i18n: todas las claves usadas por Academia existen en CA, ES y EN', () =>
     }
   }
   assert.ok(dictionaries.ca.nav_academia && dictionaries.es.nav_academia && dictionaries.en.nav_academia);
+});
+
+// ---------------------------------------------------------------------------
+// 4. Tema arcade opcional (ADR-004, A10) y contraste AAA
+// ---------------------------------------------------------------------------
+const tokensCss = fs.readFileSync(path.join(FRONTEND_DIR, 'css', 'tokens.css'), 'utf8');
+const printCss = fs.readFileSync(path.join(FRONTEND_DIR, 'css', 'print.css'), 'utf8');
+
+function parseThemeTokens(css, theme) {
+  const start = css.indexOf(`:root[data-theme="${theme}"]`);
+  assert.notEqual(start, -1, `No se encontró el bloque :root[data-theme="${theme}"]`);
+  const open = css.indexOf('{', start);
+  const close = css.indexOf('}', open);
+  const block = css.slice(open + 1, close);
+  const tokens = {};
+  for (const match of block.matchAll(/--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+    tokens[match[1]] = match[2].toLowerCase();
+  }
+  return { block, tokens };
+}
+
+function relativeLuminance(hex) {
+  const raw = hex.replace('#', '');
+  const channels = [0, 2, 4]
+    .map((i) => parseInt(raw.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(a, b) {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+check('Tema arcade: normalización y resolución de superficie (app / ficha oficial)', () => {
+  assert.equal(THEME_STORAGE_KEY, 'theme');
+  assert.equal(normalizeTheme('arcade'), THEME_ARCADE);
+  assert.equal(normalizeTheme('classic'), THEME_CLASSIC);
+  for (const invalid of [null, undefined, '', 'oscuro', '__proto__', 'ficha']) {
+    assert.equal(normalizeTheme(invalid), THEME_CLASSIC);
+  }
+  assert.equal(resolveTheme(THEME_ARCADE, 'app'), THEME_ARCADE);
+  assert.equal(resolveTheme(THEME_ARCADE, 'official'), THEME_FICHA);
+  assert.equal(resolveTheme(THEME_CLASSIC, 'app'), THEME_CLASSIC);
+  assert.equal(resolveTheme(THEME_CLASSIC, 'official'), THEME_CLASSIC);
+
+  const fakeDoc = { documentElement: { dataset: {} } };
+  assert.equal(applyDocumentTheme(fakeDoc, THEME_ARCADE, 'app'), THEME_ARCADE);
+  assert.equal(fakeDoc.documentElement.dataset.theme, THEME_ARCADE);
+  assert.equal(applyDocumentTheme(fakeDoc, THEME_ARCADE, 'official'), THEME_FICHA);
+  assert.equal(fakeDoc.documentElement.dataset.theme, THEME_FICHA);
+});
+
+check('Tema arcade: tokens oscuros AAA (>= 7:1) y prohibido #8B949E como texto', () => {
+  const { block, tokens } = parseThemeTokens(tokensCss, 'arcade');
+  assert.equal(block.toLowerCase().includes('#8b949e'), false, '#8B949E prohibido para texto normal');
+  const required = [
+    'bg-canvas',
+    'bg-surface',
+    'bg-surface-alt',
+    'text-primary',
+    'text-secondary',
+    'text-muted',
+    'text-inverse',
+    'accent-primary',
+    'accent-hover',
+    'accent-tint',
+    'status-ok-bg',
+    'status-ok-text',
+    'status-warn-bg',
+    'status-warn-text',
+    'status-err-bg',
+    'status-err-text',
+    'border-subtle',
+    'border-strong',
+    'focus-ring',
+  ];
+  for (const name of required) assert.ok(tokens[name], `Falta el token --${name} en el tema arcade`);
+  const pairs = [
+    ['text-primary', 'bg-canvas'],
+    ['text-primary', 'bg-surface'],
+    ['text-primary', 'bg-surface-alt'],
+    ['text-secondary', 'bg-surface'],
+    ['text-secondary', 'bg-surface-alt'],
+    ['text-muted', 'bg-canvas'],
+    ['text-muted', 'bg-surface'],
+    ['text-muted', 'bg-surface-alt'],
+    ['accent-primary', 'bg-canvas'],
+    ['accent-primary', 'bg-surface'],
+    ['accent-primary', 'bg-surface-alt'],
+    ['accent-primary', 'accent-tint'],
+    ['text-inverse', 'accent-primary'],
+    ['text-inverse', 'accent-hover'],
+    ['status-ok-text', 'status-ok-bg'],
+    ['status-warn-text', 'status-warn-bg'],
+    ['status-err-text', 'status-err-bg'],
+    ['focus-ring', 'bg-surface'],
+    ['focus-ring', 'bg-canvas'],
+  ];
+  for (const [fg, bg] of pairs) {
+    const ratio = contrastRatio(tokens[fg], tokens[bg]);
+    assert.ok(ratio >= 7, `Contraste insuficiente ${fg} sobre ${bg}: ${ratio.toFixed(2)}:1`);
+  }
+  assert.ok(
+    contrastRatio(tokens['text-primary'], tokens['bg-canvas']) >= 16,
+    'El texto principal del tema arcade debe superar 16:1'
+  );
+});
+
+check('Tema arcade: selector, persistencia, prefers-reduced-motion y claves i18n en CA/ES/EN', () => {
+  assert.ok(indexHtml.includes('id="theme-selector"'));
+  assert.ok(indexHtml.includes('value="classic"'));
+  assert.ok(indexHtml.includes('value="arcade"'));
+  assert.equal(indexHtml.includes('data-theme="arcade"'), false, 'El tema arcade no debe activarse por defecto');
+  assert.ok(appJs.includes("from './core/theme.js'"));
+  assert.ok(appJs.includes("getElementById('theme-selector')"));
+  assert.ok(appJs.includes('saveThemePreference'));
+  assert.ok(academiaJs.includes('syncAcademiaTheme'));
+  assert.ok(tokensCss.includes('@media (prefers-reduced-motion: reduce)'));
+  assert.ok(printCss.includes(':root[data-theme]'), 'La impresión debe resetear los tokens de cualquier tema');
+  assert.ok(printCss.includes('--text-primary: #0f172a'), 'La impresión desde arcade debe usar texto oscuro legible');
+  assert.ok(printCss.includes('.prompt-output-box'), 'Los bloques de código deben imprimirse en negro sobre blanco');
+  for (const lang of LANGS) {
+    for (const key of ['theme_label', 'theme_classic', 'theme_arcade']) {
+      assert.ok(
+        typeof dictionaries[lang][key] === 'string' && dictionaries[lang][key].length > 0,
+        `Falta ${key} en ${lang}.json`
+      );
+    }
+  }
 });
 
 console.log(`\n📊 Resultado Academia: ${passed} pruebas superadas | ${errors} errores.\n`);

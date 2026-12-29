@@ -1,6 +1,6 @@
 # ADR-004: Capa Academia, contenido del temario oficial y modo Campaña gamificado
 
-- **Estado:** Propuesto para validación (primera rebanada vertical implementada en el MVP 1.2 como propuesta técnica).
+- **Estado:** Propuesto para validación (MF0491_3 completo y tema arcade opcional implementados en el MVP 1.2 como propuesta técnica).
 - **Fecha:** 2026-12-28
 - **Decisores:** Jose Robles (docente/arquitecto) y alumnado piloto.
 - **Relacionados:** [ADR-003](003-briefing-ia-github-evidencia.md), [ADR-005](005-backend-php-8.5-docker.md), [Programa oficial IFCD0210](../../docs/IFCD0210%20Programa%20oficial.pdf), [Planificación didáctica](../../docs/Planificaci%C3%B3%20did%C3%A0ctica.pdf), [Calendario](../../docs/Calendari%20aula.pdf), [Sistema de diseño](../../.ai/skills/ui-design-system.md).
@@ -36,9 +36,9 @@ La propuesta evaluada el 2026-12-28 convierte el temario en una **campaña de re
 | A7 | **Gamificación opcional y no punitiva** | Modos **Campaña** y **Ficha oficial**. Sin rachas punitivas, urgencias, rankings con datos personales ni recompensas sonoras como única señal. Las insignias se ganan al superar el test de la misión (umbral configurable, 75 %). |
 | A8 | **Accesibilidad WCAG 2.2 AAA** | Se mantiene el mínimo de 7:1 (no se baja a AA como sugería la propuesta inicial). El texto de la paleta arcade principal pasa AAA; los grises apagados tipo `#8B949E` quedan prohibidos para texto normal. Foco visible, teclado completo, sin información solo por color, `prefers-reduced-motion`, zoom 200 %, impresión. |
 | A9 | **Sin fuentes externas** | La CSP es `default-src 'self'`: nada de Google Fonts. Se usa la pila del sistema y monoespaciada existente; si en el futuro se autoalojan WOFF2, irán en el repo. |
-| A10 | **Tema arcade como capa visual opcional** | La estética «terminal retro-moderna» se implementará con tokens `data-theme="arcade"`/`data-theme="ficha"` cuando se aborde el tema visual completo. La primera rebanada usa la identidad actual para no romper contraste ni la auditoría UI. Sin degradados neón ni sombras difusas (coherente con el sistema de diseño). |
+| A10 | **Tema arcade como capa visual opcional (implementado)** | Selector Clásico/Arcade en la barra superior (`ifcd0210_wb_theme` mediante `StorageRepository`), aplicado con `data-theme="arcade"` en `<html>` (por defecto, clásico). La ficha oficial y la impresión usan siempre superficies claras (`data-theme="ficha"`/tokens editoriales). Tokens oscuros AAA ≥7:1 (`#E6EDF3` sobre `#0D1117` = 16:1; cian `#38BDF8` 8,1:1; ámbar `#F59E0B` 8,3:1; verde `#4ADE80` 9,7:1; prohibido `#8B949E` para texto normal), `prefers-reduced-motion` global, sin fuentes externas, degradados neón ni sombras difusas. |
 | A11 | **Prácticas deterministas antes de ejecutar código** | La primera versión de laboratorio usa test, ordenar bloques, completar huecos, predecir salida y revisión de código. La ejecución real de HTML/JS irá en iframe aislado y PHP en backend Docker; prohibido `eval`. |
-| A12 | **Metodología del proyecto** | Test de esquema/contenido/progreso en `tests/harnesses/test-academia.mjs`; `pnpm test` y, si se toca UI, `pnpm audit:ui` deben seguir en verde. |
+| A12 | **Metodología del proyecto** | Test de esquema/contenido/progreso y tema en `tests/harnesses/test-academia.mjs`; `pnpm test` y, si se toca UI, `pnpm audit:ui` deben seguir en verde. |
 
 ---
 
@@ -91,7 +91,7 @@ La propuesta evaluada el 2026-12-28 convierte el temario en una **campaña de re
 
 - **Positivas:** base sólida para exámenes oficiales y para el MVP 2; contenido desacoplado de la UI; fácil añadir nuevas UF; Zero-PII desde el día 1; sin coste ni dependencias.
 - **Riesgos:** la calidad pedagógica de los textos y preguntas requiere revisión docente; el contenido trilingüe multiplica el trabajo editorial; la ejecución de código queda explícitamente para una fase posterior con sandbox/backend.
-- **Pendiente:** MF0492_3 (UF1844–UF1846, con PHP 8.5), MF0493_3 y MP0391; tema arcade opcional, laboratorio autocorregible con ejecución segura, simulador de examen completo, validación docente (firma) y ampliación de `ui-audit.mjs` a Academia.
+- **Pendiente:** MF0492_3 (UF1844–UF1846, con PHP 8.5), MF0493_3 y MP0391; laboratorio autocorregible con ejecución segura, simulador de examen completo, validación docente (firma) y ampliación de `ui-audit.mjs` a Academia.
 
 ---
 
@@ -104,8 +104,8 @@ La propuesta evaluada el 2026-12-28 convierte el temario en una **campaña de re
 - [x] Núcleo puro de progreso `academia-progress.js` + tests.
 - [x] Vista **Academia** en frontend: mapa de campaña, misión, test, ficha oficial, progreso local.
 - [x] `test-academia.mjs` integrado en `pnpm test` y parametrizado para las 3 UF de MF0491_3.
+- [x] Tema arcade opcional `data-theme="arcade"`/`ficha`, selector Clásico/Arcade persistido, `prefers-reduced-motion` global e impresión en tokens claros.
 - [ ] MF0492_3 (UF1844–UF1846 con PHP 8.5), MF0493_3 y MP0391.
-- [ ] Tema arcade `data-theme` completo y toggle visual.
 - [ ] Laboratorio de código editable y simulacro de examen cronometrado.
 - [ ] Firma/validación docente.
 
@@ -122,4 +122,13 @@ La propuesta evaluada el 2026-12-28 convierte el temario en una **campaña de re
 - **Contenido MF0491_3 completo:** `uf1842.json` (arquitectura web y capa cliente, lenguajes de guion, DOM/eventos/asincronía, multimedia y componentes) y `uf1843.json` (marco y conformidad WCAG, pautas prácticas, usabilidad y diseño centrado en usuario, evaluación y mejora), 4 lecciones × 4 preguntas cada uno en CA/ES/EN.
 - `syllabus.json`: UF1841, UF1842 y UF1843 `disponible`; el resto sigue `proximamente` con `archivo: null`.
 - **`pnpm test` en verde: 63/63** (audit-frontend 23 + test-core 20 + test-academia 20), con el harness de Academia ampliado a las 3 UF (esquema, ids, 12 lecciones, 48 preguntas, filtraciones de castellano en CA, campaña de 12 misiones / 3 insignias).
-- `pnpm audit:ui` **no se ha re-ejecutado** en este corte (solo cambian datos JSON y tests, no la UI); el smoke y la pasada axe de Academia siguen siendo scripts temporales fuera del repo.
+- `pnpm audit:ui` **no se ha re-ejecutado** en ese subcorte (solo cambian datos JSON y tests, no la UI); el smoke y la pasada axe de Academia siguen siendo scripts temporales fuera del repo.
+
+### Verificación del corte (2026-12-29, tema arcade opcional)
+
+- **Tema opcional:** `src/frontend/js/core/theme.js` (normalización `classic`/`arcade`, resolución `ficha` en modo oficial, persistencia `ifcd0210_wb_theme`), tokens `:root[data-theme="arcade"]` en `tokens.css`, selector Clásico/Arcade en la barra superior (`index.html` + `app.js` + `academia.js`), claves i18n `theme_label`/`theme_classic`/`theme_arcade` en CA/ES/EN (**417 claves** sincronizadas) y `prefers-reduced-motion` global.
+- **Impresión:** `print.css` resetea los tokens a la paleta clara editorial y los bloques de código a negro sobre blanco, de modo que imprimir desde Arcade o Ficha oficial es legible aunque el navegador no imprima fondos.
+- **`pnpm test` en verde: 67/67** (audit-frontend 24 + test-core 20 + test-academia 23), con 3 pruebas nuevas de tema arcade en `test-academia.mjs`: normalización/superficie, contraste AAA calculado sobre los tokens (≥7:1 en todos los pares, 16:1 en texto principal) y selector/persistencia/impresión/i18n/reduced-motion.
+- **`pnpm audit:ui` en verde: 66/66** sin regresiones en las pantallas 0–3.
+- **Smoke arcade en Chrome headless vía CDP (temporal, no versionado): 26/26** con axe-core 4.14.1: 0 violaciones serious/critical y 0 violaciones totales en wizard, mapa, lección y ficha oficial con tema arcade/ficha; persistencia tras recarga, cambio CA→ES, CSP sin violaciones y consola limpia. La impresión desde arcade se comprobó aparte (tokens claros, código negro sobre blanco, controles ocultos).
+- Limitación consciente: el smoke arcade y la pasada axe de Academia siguen siendo scripts temporales; ampliar `ui-audit.mjs` versionado a Academia y al tema arcade queda pendiente.

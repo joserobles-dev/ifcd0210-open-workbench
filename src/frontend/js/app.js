@@ -6,6 +6,7 @@ import { renderChangeRequestModule } from './modules/change-request.js';
 import { renderAtsRadarModule } from './modules/ats-radar.js';
 import { renderScrumKanbanModule } from './modules/scrum-kanban.js';
 import { renderAcademiaModule } from './modules/academia.js';
+import { applyDocumentTheme, getThemePreference, saveThemePreference } from './core/theme.js';
 
 const i18n = new I18nEngine();
 let currentView = 'wizard';
@@ -15,6 +16,10 @@ function renderCurrentView() {
   const safeView = sanitizeText(currentView);
   const identity = getOrCreateAnonymousIdentity();
   container.dataset.view = safeView;
+
+  if (safeView !== 'academia') {
+    applyDocumentTheme(document, getThemePreference(), 'app');
+  }
 
   if (safeView === 'academia') {
     renderAcademiaModule(container, i18n, identity);
@@ -40,6 +45,7 @@ function renderCurrentView() {
 }
 
 async function initApp() {
+  applyDocumentTheme(document, getThemePreference(), 'app');
   const identity = getOrCreateAnonymousIdentity();
   document.getElementById('active-alias-display').textContent = identity.alias;
 
@@ -57,6 +63,16 @@ async function initApp() {
     await i18n.setLanguage(e.target.value);
     renderCurrentView();
   });
+
+  const themeSelector = document.getElementById('theme-selector');
+  if (themeSelector) {
+    themeSelector.value = getThemePreference();
+    themeSelector.addEventListener('change', (event) => {
+      saveThemePreference(event.target.value);
+      applyDocumentTheme(document, event.target.value, 'app');
+      renderCurrentView();
+    });
+  }
 
   const navButtons = document.querySelectorAll('.nav-btn');
   navButtons.forEach((btn) => {
